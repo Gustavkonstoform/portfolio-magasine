@@ -4,15 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gustav Pregmark — Portfolio</title>
-    
+    <meta name="description" content="Interactive 3D archival showcase for Gustav Pregmark's Industrial Design, Fine Arts, and Pasta Magazine publications.">
+    <meta property="og:title" content="Gustav Pregmark — Portfolio">
+    <meta property="og:description" content="Interactive 3D archival showcase for Gustav Pregmark's Industrial Design, Fine Arts, and Pasta Magazine publications.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
     <style>
         @font-face {
             font-family: 'OCR A Extended';
-            src: local('OCR A Extended'), local('OCRAExtended');
+            src: local('OCR A Extended'), local('OCRAExtended'), local('OCR-A');
+        }
+
+        :root {
+            --bg: #f3f4f6;
+            --fg: #111827;
+            --fg-muted: rgba(17, 24, 39, 0.52);
+            --fg-faint: rgba(17, 24, 39, 0.24);
+            --hairline: rgba(17, 24, 39, 0.12);
+            --hairline-strong: rgba(17, 24, 39, 0.28);
+            --surface: #e5e7eb;
+            --surface-elevated: #eceef1;
+            --paper-edge-a: #f8f8f6;
+            --paper-edge-b: #dcded9;
+            --paper-edge-c: #c9ccc6;
+            --fan-bg-1: #fafaf9;
+            --fan-bg-2: #f1f2ef;
+            --fan-bg-3: #e7e8e4;
+            --fan-border: rgba(17, 24, 39, 0.14);
+            --spine-bg: #1e2229;
+            --spine-fg: rgba(255, 255, 255, 0.72);
+            --shadow-color: rgba(12, 16, 24, 0.22);
+            --shadow-deep: rgba(12, 16, 24, 0.34);
+            --drawer-bg: rgba(243, 244, 246, 0.97);
+            --invert-bg: #111827;
+            --invert-fg: #f3f4f6;
+            --book-depth: 18px;
+            --mono: 'OCR A Extended', 'IBM Plex Mono', monospace;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.dark-theme {
+            --bg: #111111;
+            --fg: #ffffff;
+            --fg-muted: rgba(255, 255, 255, 0.54);
+            --fg-faint: rgba(255, 255, 255, 0.22);
+            --hairline: rgba(255, 255, 255, 0.12);
+            --hairline-strong: rgba(255, 255, 255, 0.3);
+            --surface: #1e1e1e;
+            --surface-elevated: #191919;
+            --paper-edge-a: #dcdcd8;
+            --paper-edge-b: #b3b3ae;
+            --paper-edge-c: #8e8e88;
+            --fan-bg-1: #232323;
+            --fan-bg-2: #1c1c1c;
+            --fan-bg-3: #161616;
+            --fan-border: rgba(255, 255, 255, 0.15);
+            --spine-bg: #080808;
+            --spine-fg: rgba(255, 255, 255, 0.65);
+            --shadow-color: rgba(0, 0, 0, 0.65);
+            --shadow-deep: rgba(0, 0, 0, 0.85);
+            --drawer-bg: rgba(17, 17, 17, 0.97);
+            --invert-bg: #ffffff;
+            --invert-fg: #111111;
         }
 
         * {
@@ -21,100 +81,782 @@
             padding: 0;
         }
 
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
         body {
-            background-color: #f3f4f6;
-            color: #111827;
-            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: 40px;
-            transition: background 0.4s ease, color 0.4s ease;
+            position: relative;
+            transition: background-color 0.4s var(--ease-swiss), color 0.4s var(--ease-swiss);
+            -webkit-font-smoothing: antialiased;
         }
 
-        body.dark-theme {
-            background-color: #111111;
-            color: #ffffff;
+        body.drawer-open {
+            overflow: hidden;
         }
 
+        /* =========================================================
+           SWISS ARCHITECTURAL HUD & REGISTRATION CROSSHAIRS
+        ========================================================= */
+        .hud-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .hud-crosshair {
+            position: fixed;
+            width: 11px;
+            height: 11px;
+            color: var(--fg-faint);
+            transition: color 0.3s ease;
+        }
+
+        .hud-crosshair::before,
+        .hud-crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: currentColor;
+        }
+
+        .hud-crosshair::before {
+            left: 5px;
+            top: 0;
+            width: 1px;
+            height: 11px;
+        }
+
+        .hud-crosshair::after {
+            top: 5px;
+            left: 0;
+            width: 11px;
+            height: 1px;
+        }
+
+        .hud-crosshair.tl { top: 14px; left: 14px; }
+        .hud-crosshair.tr { top: 14px; right: 14px; }
+        .hud-crosshair.bl { bottom: 14px; left: 14px; }
+        .hud-crosshair.br { bottom: 14px; right: 14px; }
+
+        /* Dynamic hairline margin rulers tracking cursor */
+        .hud-tick-x,
+        .hud-tick-y {
+            position: fixed;
+            background-color: var(--hairline-strong);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            will-change: transform;
+        }
+
+        .hud-tick-x {
+            top: 14px;
+            left: 0;
+            width: 1px;
+            height: 7px;
+        }
+
+        .hud-tick-y {
+            left: 14px;
+            top: 0;
+            width: 7px;
+            height: 1px;
+        }
+
+        body.pointer-active .hud-tick-x,
+        body.pointer-active .hud-tick-y {
+            opacity: 1;
+        }
+
+        /* Side margin coordinate readout */
+        .hud-margin-coords {
+            position: fixed;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: center center;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--fg-faint);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 20;
+            user-select: none;
+        }
+
+        .hud-margin-axis {
+            position: fixed;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            transform-origin: center center;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--fg-faint);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 20;
+            user-select: none;
+        }
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: 'OCR A Extended', monospace;
+            font-family: var(--mono);
             font-size: 12px;
             letter-spacing: 1px;
             text-transform: uppercase;
+            position: relative;
+            z-index: 30;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--hairline);
         }
 
+        .brand-mark {
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .index-trigger {
+            appearance: none;
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            font-size: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            cursor: pointer;
+            padding: 8px 0 8px 14px;
+            margin: -8px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            transition: opacity 0.2s ease, transform 0.2s var(--ease-swiss);
+            white-space: nowrap;
+        }
+
+        .index-trigger::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            right: 0;
+            bottom: 4px;
+            height: 1px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.25s var(--ease-swiss);
+        }
+
+        .index-trigger:hover::after,
+        .index-trigger:focus-visible::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .index-trigger:focus-visible {
+            outline: 1px solid var(--fg);
+            outline-offset: 4px;
+        }
+
+        .index-plus {
+            display: inline-block;
+            font-size: 13px;
+            line-height: 1;
+            transition: transform 0.3s var(--ease-swiss);
+        }
+
+        .index-trigger[aria-expanded="true"] .index-plus {
+            transform: rotate(45deg);
+        }
+
+        /* =========================================================
+           MAIN STAGE & TELEMETRY BAR
+        ========================================================= */
         .container {
-            max-width: 1000px;
+            max-width: 1060px;
             margin: 0 auto;
             width: 100%;
-            padding: 60px 0;
+            padding: 44px 0 56px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
         }
 
         h1 {
-            font-family: 'OCR A Extended', monospace;
+            font-family: var(--mono);
             font-size: 14px;
             font-weight: 400;
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 40px;
             opacity: 0.6;
+            white-space: nowrap;
+        }
+
+        .hud-telemetry {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-height: 18px;
+            transition: color 0.2s ease;
+        }
+
+        .hud-telemetry.is-locked {
+            color: var(--fg);
+        }
+
+        .hud-status-text {
+            white-space: nowrap;
+        }
+
+        .hud-coords-inline {
+            color: var(--fg-faint);
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           3D PARALLAX ARCHIVAL STAGE
+        ========================================================= */
+        .stage-viewport {
+            perspective: 1650px;
+            perspective-origin: 50% 48%;
+            width: 100%;
+        }
+
+        .stage-world {
+            transform-style: preserve-3d;
+            will-change: transform;
         }
 
         .magazine-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 44px;
+            transform-style: preserve-3d;
         }
 
+        /* =========================================================
+           MAGAZINE CARD & DEPTH-OF-FIELD FOCUS
+        ========================================================= */
         .magazine-card {
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            transition: transform 0.2s ease;
+            gap: 18px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition:
+                opacity 0.45s var(--ease-swiss),
+                filter 0.45s var(--ease-swiss),
+                transform 0.55s var(--ease-swiss);
+            outline: none;
+            cursor: pointer;
+            will-change: transform, opacity;
         }
 
-        .magazine-card:hover {
-            transform: translateY(-4px);
+        /* Depth-of-field recession for unfocused cards */
+        .magazine-grid.has-focus .magazine-card:not(.is-active) {
+            opacity: 0.36;
+            filter: saturate(0.45) brightness(0.96);
+            transform: translate3d(0, 8px, -48px) scale(0.965);
         }
 
-        .magazine-cover {
+        body.dark-theme .magazine-grid.has-focus .magazine-card:not(.is-active) {
+            opacity: 0.32;
+            filter: saturate(0.4) brightness(0.75);
+        }
+
+        .magazine-grid.has-focus .magazine-card.is-active {
+            z-index: 15;
+            opacity: 1;
+            filter: none;
+            transform: translate3d(0, -10px, 52px);
+        }
+
+        .magazine-card:focus-visible .magazine-info {
+            outline: 1px solid var(--fg);
+            outline-offset: 6px;
+        }
+
+        /* =========================================================
+           PHYSICAL 3D BOOK ASSEMBLY
+        ========================================================= */
+        .book-stage {
+            position: relative;
             width: 100%;
             aspect-ratio: 1 / 1.414;
-            background-color: #e5e7eb;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transform-style: preserve-3d;
+        }
+
+        /* Grounded gallery floor shadow */
+        .book-shadow {
+            position: absolute;
+            inset: 6% 4% -6% 4%;
+            background: radial-gradient(
+                ellipse at 50% 62%,
+                var(--shadow-deep) 0%,
+                var(--shadow-color) 42%,
+                transparent 76%
+            );
+            filter: blur(18px);
+            transform: translate3d(var(--sh-x, 6px), var(--sh-y, 18px), -26px) scale(0.96);
+            opacity: 0.52;
+            transition:
+                opacity 0.45s var(--ease-swiss),
+                filter 0.45s var(--ease-swiss),
+                transform 0.22s ease-out;
+            pointer-events: none;
+        }
+
+        .magazine-card.is-active .book-shadow {
+            opacity: 0.78;
+            filter: blur(26px);
+            transform: translate3d(var(--sh-x, 12px), var(--sh-y, 34px), -54px) scale(1.04);
+        }
+
+        /* Tilted 3D book body */
+        .book-assembly {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -4deg));
+            will-change: transform;
+        }
+
+        /* 3 Tactile Fanned Paper-Card Layers behind cover */
+        .fan-sheet {
+            position: absolute;
+            inset: 2px 1px 2px 3px;
+            border: 1px solid var(--fan-border);
+            transform-origin: left bottom;
+            pointer-events: none;
+            transition:
+                transform 0.52s var(--ease-swiss),
+                box-shadow 0.45s var(--ease-swiss),
+                opacity 0.35s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 8px;
+            font-family: var(--mono);
+            font-size: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+        }
+
+        .fan-sheet-1 {
+            background: var(--fan-bg-1);
+            transform: translate3d(0, 0, -4px) rotateZ(0deg);
+            transition-delay: 0ms;
+        }
+
+        .fan-sheet-2 {
+            background: var(--fan-bg-2);
+            transform: translate3d(0, 0, -9px) rotateZ(0deg);
+            transition-delay: 35ms;
+        }
+
+        .fan-sheet-3 {
+            background: var(--fan-bg-3);
+            transform: translate3d(0, 0, -14px) rotateZ(0deg);
+            transition-delay: 70ms;
+        }
+
+        /* Printed edge markings visible when sheets fan out */
+        .fan-edge-mark {
+            writing-mode: vertical-rl;
+            align-self: flex-end;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            white-space: nowrap;
+        }
+
+        .fan-edge-rule {
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            right: 22px;
+            width: 1px;
+            background: var(--hairline);
+        }
+
+        .magazine-card.is-active .fan-edge-mark {
+            opacity: 0.72;
+        }
+
+        .magazine-card.is-active .fan-sheet-1 {
+            transform: translate3d(calc(11px + var(--fan-shift, 0px) * 0.4), -3px, -5px) rotateZ(1.9deg);
+            box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .magazine-card.is-active .fan-sheet-2 {
+            transform: translate3d(calc(22px + var(--fan-shift, 0px) * 0.75), -6px, -11px) rotateZ(4.1deg);
+            box-shadow: 5px 8px 16px rgba(0, 0, 0, 0.09);
+        }
+
+        .magazine-card.is-active .fan-sheet-3 {
+            transform: translate3d(calc(33px + var(--fan-shift, 0px) * 1.1), -9px, -17px) rotateZ(6.4deg);
+            box-shadow: 6px 10px 18px rgba(0, 0, 0, 0.11);
+        }
+
+        /* Physical Book Thickness Planes (all extending backward from z=0 to z=-var(--book-depth) with outward normals) */
+        /* Right Page-Block Edge (Stacked Paper Sheets) */
+        .book-pages-right {
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            right: calc(var(--book-depth) * -1);
+            width: var(--book-depth);
+            transform-origin: left center;
+            transform: rotateY(90deg);
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    var(--paper-edge-a) 0px,
+                    var(--paper-edge-a) 1.5px,
+                    var(--paper-edge-b) 1.5px,
+                    var(--paper-edge-b) 2.5px,
+                    var(--paper-edge-c) 2.5px,
+                    var(--paper-edge-c) 3px
+                );
+            border-top: 1px solid rgba(0, 0, 0, 0.12);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.12);
+            backface-visibility: hidden;
+        }
+
+        /* Left Bound Spine */
+        .book-spine-left {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc(var(--book-depth) * -1);
+            width: var(--book-depth);
+            transform-origin: right center;
+            transform: rotateY(-90deg);
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.25) 0%,
+                transparent 20%,
+                transparent 80%,
+                rgba(255, 255, 255, 0.08) 100%
+            ), var(--spine-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            backface-visibility: hidden;
+        }
+
+        .book-spine-label {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: var(--mono);
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--spine-fg);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        /* Bottom Page-Block Edge */
+        .book-pages-bottom {
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            bottom: calc(var(--book-depth) * -1);
+            height: var(--book-depth);
+            transform-origin: center top;
+            transform: rotateX(-90deg);
+            background:
+                repeating-linear-gradient(
+                    180deg,
+                    var(--paper-edge-b) 0px,
+                    var(--paper-edge-b) 1.5px,
+                    var(--paper-edge-c) 1.5px,
+                    var(--paper-edge-c) 3px
+                );
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+            backface-visibility: hidden;
+        }
+
+        /* Top Page-Block Edge */
+        .book-pages-top {
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            top: calc(var(--book-depth) * -1);
+            height: var(--book-depth);
+            transform-origin: center bottom;
+            transform: rotateX(90deg);
+            background:
+                repeating-linear-gradient(
+                    180deg,
+                    var(--paper-edge-a) 0px,
+                    var(--paper-edge-a) 1.5px,
+                    var(--paper-edge-b) 1.5px,
+                    var(--paper-edge-b) 3px
+                );
+            backface-visibility: hidden;
+        }
+
+        /* Back Cover Cap */
+        .book-back {
+            position: absolute;
+            inset: 0;
+            background-color: var(--spine-bg);
+            transform: translateZ(calc(var(--book-depth) * -1));
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        /* =========================================================
+           FRONT COVER & SPECULAR LIGHT SHEEN
+        ========================================================= */
+        .magazine-cover {
+            width: 100%;
+            height: 100%;
+            background-color: var(--surface);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transform: translateZ(0.5px);
+            backface-visibility: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.4s var(--ease-swiss);
         }
 
         body.dark-theme .magazine-cover {
             background-color: #222222;
-            border-color: rgba(255,255,255,0.05);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .magazine-card.is-active .magazine-cover {
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.14);
         }
 
         .magazine-cover img {
+            position: relative;
+            z-index: 2;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            display: block;
+            transition: transform 0.55s var(--ease-swiss);
         }
 
-        .magazine-card:hover .magazine-cover img {
-            transform: scale(1.03);
+        .magazine-cover img.img-missing {
+            opacity: 0;
+            pointer-events: none;
         }
 
+        .magazine-card.is-active .magazine-cover img {
+            transform: scale(1.028);
+        }
+
+        /* Spine binding groove on left cover edge */
+        .cover-groove {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 16px;
+            z-index: 4;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.24) 0px,
+                rgba(255, 255, 255, 0.22) 2px,
+                rgba(0, 0, 0, 0.12) 5px,
+                rgba(255, 255, 255, 0.12) 7px,
+                transparent 15px
+            );
+        }
+
+        /* Cursor-reactive specular coated-paper light sheen */
+        .cover-sheen {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            opacity: var(--sheen-op, 0);
+            background:
+                radial-gradient(
+                    circle 240px at var(--sheen-x, 50%) var(--sheen-y, 50%),
+                    rgba(255, 255, 255, 0.34) 0%,
+                    rgba(255, 255, 255, 0.1) 36%,
+                    transparent 72%
+                ),
+                linear-gradient(
+                    118deg,
+                    transparent 28%,
+                    rgba(255, 255, 255, 0.12) 48%,
+                    transparent 66%
+                );
+            mix-blend-mode: soft-light;
+            transition: opacity 0.35s ease;
+        }
+
+        body.dark-theme .cover-sheen {
+            mix-blend-mode: screen;
+            background:
+                radial-gradient(
+                    circle 240px at var(--sheen-x, 50%) var(--sheen-y, 50%),
+                    rgba(255, 255, 255, 0.18) 0%,
+                    rgba(255, 255, 255, 0.05) 38%,
+                    transparent 72%
+                );
+        }
+
+        /* Graceful Swiss Editorial Monograph Plate Fallback (visible only if local webp asset is absent) */
+        .cover-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 18px 18px 24px;
+            font-family: var(--mono);
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .cover-fallback--vol1 {
+            background: linear-gradient(155deg, #e7e9ec 0%, #d5d9df 100%);
+            color: #14181f;
+        }
+
+        .cover-fallback--vol2 {
+            background: linear-gradient(155deg, #1b1c1e 0%, #0e0f11 100%);
+            color: #f3f4f6;
+        }
+
+        .cover-fallback--vol3 {
+            background: linear-gradient(155deg, #ece8df 0%, #ddd6c7 100%);
+            color: #1a1714;
+        }
+
+        body.dark-theme .cover-fallback--vol1 {
+            background: linear-gradient(155deg, #272a30 0%, #191b1f 100%);
+            color: #eceff4;
+        }
+
+        body.dark-theme .cover-fallback--vol3 {
+            background: linear-gradient(155deg, #29251f 0%, #1c1914 100%);
+            color: #f0ebe1;
+        }
+
+        .fallback-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            opacity: 0.65;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 8px;
+        }
+
+        .fallback-graphic {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 0;
+        }
+
+        .fallback-graphic svg {
+            width: 82%;
+            height: auto;
+            max-height: 170px;
+            opacity: 0.85;
+        }
+
+        .fallback-bottom {
+            border-top: 1px solid currentColor;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .fallback-title {
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .fallback-meta {
+            font-size: 9px;
+            letter-spacing: 1.2px;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           MAGAZINE METADATA CAPTION
+        ========================================================= */
         .magazine-info {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-family: 'OCR A Extended', monospace;
+            font-family: var(--mono);
+            padding-top: 10px;
+            border-top: 1px solid var(--hairline);
+            transition: border-color 0.3s ease;
+        }
+
+        .magazine-card.is-active .magazine-info {
+            border-top-color: var(--hairline-strong);
+        }
+
+        .magazine-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .magazine-vol {
+            font-size: 10px;
+            opacity: 0.42;
+            font-variant-numeric: tabular-nums;
         }
 
         .magazine-title {
@@ -126,75 +868,1328 @@
         .magazine-type {
             font-size: 11px;
             opacity: 0.5;
+            white-space: nowrap;
         }
 
+        /* =========================================================
+           FOOTER & TACTILE CONTROLS
+        ========================================================= */
         footer {
-            font-family: 'OCR A Extended', monospace;
+            font-family: var(--mono);
             font-size: 11px;
             letter-spacing: 1px;
-            opacity: 0.5;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--hairline);
+            position: relative;
+            z-index: 30;
+            flex-wrap: wrap;
+        }
+
+        .footer-meta {
+            opacity: 0.5;
+            white-space: nowrap;
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .ctrl-btn {
+            appearance: none;
+            background: none;
+            border: none;
+            color: var(--fg);
+            opacity: 0.62;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 6px 2px;
+            white-space: nowrap;
+            transition: opacity 0.18s ease, transform 0.15s ease;
+        }
+
+        .ctrl-btn:hover,
+        .ctrl-btn:focus-visible {
+            opacity: 1;
+        }
+
+        .ctrl-btn:active {
+            transform: translateY(1px);
+        }
+
+        .ctrl-btn:focus-visible {
+            outline: 1px solid var(--fg);
+            outline-offset: 4px;
+        }
+
+        .ctrl-btn.is-on {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           FULL-SCREEN ARCHIVAL INDEX / LIBRARY DRAWER
+        ========================================================= */
+        .archive-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: var(--drawer-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(14px);
+            transition:
+                opacity 0.34s var(--ease-swiss),
+                transform 0.42s var(--ease-swiss),
+                visibility 0.34s linear;
+            overflow-y: auto;
+        }
+
+        .archive-drawer.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--hairline-strong);
+        }
+
+        .drawer-close {
+            appearance: none;
+            background: none;
+            border: 1px solid var(--hairline-strong);
+            color: var(--fg);
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .drawer-close:hover,
+        .drawer-close:focus-visible {
+            background-color: var(--invert-bg);
+            color: var(--invert-fg);
+            border-color: var(--invert-bg);
+            outline: none;
+        }
+
+        .drawer-body {
+            max-width: 1120px;
+            width: 100%;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .drawer-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-family: var(--mono);
+        }
+
+        .drawer-heading {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .drawer-summary {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+        }
+
+        .drawer-columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 36px;
+            align-items: start;
+        }
+
+        .drawer-volume {
+            border-top: 1px solid var(--hairline-strong);
+            padding-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .drawer-vol-head {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: var(--mono);
+        }
+
+        .drawer-vol-code {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+        }
+
+        .drawer-vol-title {
+            font-size: 15px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: inherit;
+            display: inline-flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: opacity 0.2s ease;
+        }
+
+        .drawer-vol-title:hover {
+            opacity: 0.65;
+        }
+
+        .drawer-vol-sub {
+            font-size: 11px;
+            color: var(--fg-muted);
+            letter-spacing: 0.6px;
+        }
+
+        .drawer-works {
+            list-style: none;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .drawer-works li {
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .drawer-work-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 8px;
+            margin: 0 -8px;
+            text-decoration: none;
+            color: inherit;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.2s var(--ease-swiss);
+        }
+
+        .drawer-work-link:hover,
+        .drawer-work-link:focus-visible {
+            background-color: var(--invert-bg);
+            color: var(--invert-fg);
+            padding-left: 14px;
+            outline: none;
+        }
+
+        .drawer-work-arrow {
+            opacity: 0.45;
+            transition: transform 0.2s var(--ease-swiss), opacity 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .drawer-work-link:hover .drawer-work-arrow,
+        .drawer-work-link:focus-visible .drawer-work-arrow {
+            opacity: 1;
+            transform: translate(2px, -2px);
+        }
+
+        .drawer-open-vol {
+            margin-top: 6px;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border: 1px solid var(--hairline-strong);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .drawer-open-vol:hover,
+        .drawer-open-vol:focus-visible {
+            background-color: var(--invert-bg);
+            color: var(--invert-fg);
+            border-color: var(--invert-bg);
+            outline: none;
+        }
+
+        .drawer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            padding-top: 16px;
+            border-top: 1px solid var(--hairline);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           RESPONSIVE & REDUCED MOTION
+        ========================================================= */
+        @media (max-width: 960px) {
+            .magazine-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 34px;
+            }
+            .drawer-columns {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .hud-margin-coords,
+            .hud-margin-axis {
+                display: none;
+            }
         }
 
         @media (max-width: 768px) {
-            body { padding: 20px; }
-            .container { padding: 30px 0; }
+            body {
+                padding: 20px;
+            }
+            .archive-drawer {
+                padding: 20px;
+            }
+            .container {
+                padding: 28px 0 36px;
+            }
+            .stage-header {
+                margin-bottom: 28px;
+                gap: 10px;
+            }
+            .hud-coords-inline {
+                display: none;
+            }
+            .hud-crosshair.tl { top: 6px; left: 6px; }
+            .hud-crosshair.tr { top: 6px; right: 6px; }
+            .hud-crosshair.bl { bottom: 6px; left: 6px; }
+            .hud-crosshair.br { bottom: 6px; right: 6px; }
+            .hud-tick-x,
+            .hud-tick-y {
+                display: none;
+            }
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .footer-controls {
+                order: -1;
+                width: 100%;
+                justify-content: space-between;
+                padding-bottom: 8px;
+                border-bottom: 1px solid var(--hairline);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+            .magazine-grid.has-focus .magazine-card.is-active,
+            .magazine-grid.has-focus .magazine-card:not(.is-active) {
+                transform: none !important;
+            }
+            .book-assembly {
+                transform: none !important;
+            }
+            .fan-sheet {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Swiss Architectural Registration HUD -->
+    <div class="hud-frame" aria-hidden="true">
+        <span class="hud-crosshair tl"></span>
+        <span class="hud-crosshair tr"></span>
+        <span class="hud-crosshair bl"></span>
+        <span class="hud-crosshair br"></span>
+        <span class="hud-tick-x" id="hudTickX"></span>
+        <span class="hud-tick-y" id="hudTickY"></span>
+        <span class="hud-margin-axis" id="hudMarginAxis">DIN A-SERIES // 1:1.414</span>
+        <span class="hud-margin-coords" id="hudMarginCoords">X: 0000 // Y: 0000</span>
+    </div>
+
     <header>
-        <span>Gustav Pregmark</span>
-        <span>Index / Library</span>
+        <span class="brand-mark">Gustav Pregmark</span>
+        <button type="button" class="index-trigger" id="indexToggle" aria-expanded="false" aria-controls="archiveDrawer">
+            <span>Index / Library</span>
+            <span class="index-plus" aria-hidden="true">+</span>
+        </button>
     </header>
 
     <main class="container">
-        <h1>Choose Magazine</h1>
-        
-        <div class="magazine-grid">
-            
-            <!-- Magasin 1: Industrial Design -->
-            <a href="portfoliodesign.html" class="magazine-card">
-                <div class="magazine-cover">
-                    <img src="images/1_2x.webp" alt="Portfolio Design Cover">
-                </div>
-                <div class="magazine-info">
-                    <span class="magazine-title">Industrial Design</span>
-                    <span class="magazine-type">Portfolio</span>
-                </div>
-            </a>
+        <div class="stage-header">
+            <h1>Choose Magazine</h1>
+            <div class="hud-telemetry" id="hudTelemetry" aria-live="polite">
+                <span class="hud-status-text" id="hudStatus">ARCHIVE // 03 VOLUMES READY</span>
+                <span class="hud-coords-inline" id="hudCoords">X:0000 Y:0000</span>
+            </div>
+        </div>
 
-            <!-- Magasin 2: Art Portfolio -->
-            <a href="artportfolio.html" class="magazine-card">
-                <div class="magazine-cover">
-                    <img src="images-art/art-1_2x.webp" alt="Art Portfolio Cover">
-                </div>
-                <div class="magazine-info">
-                    <span class="magazine-title">Art Portfolio</span>
-                    <span class="magazine-type">Fine Arts</span>
-                </div>
-            </a>
+        <div class="stage-viewport" id="stageViewport">
+            <div class="stage-world" id="stageWorld">
+                <div class="magazine-grid" id="magazineGrid">
 
-            <!-- Magasin 3: Pasta Magazine -->
-            <a href="https://pasta-magazine.vercel.app/" class="magazine-card">
-                <div class="magazine-cover">
-                    <img src="images-pasta/pasta-cover.webp" alt="Pasta Magazine Cover">
-                </div>
-                <div class="magazine-info">
-                    <span class="magazine-title">Pasta Magazine</span>
-                    <span class="magazine-type">Food Design</span>
-                </div>
-            </a>
+                    <!-- Magasin 1: Industrial Design -->
+                    <a
+                        href="portfoliodesign.html"
+                        class="magazine-card"
+                        data-vol="01"
+                        data-readout="VOL.01 // INDUSTRIAL DESIGN // PORTFOLIO"
+                    >
+                        <div class="book-stage">
+                            <div class="book-shadow" aria-hidden="true"></div>
+                            <div class="book-assembly">
+                                <!-- 3 Tactile Paper-Card Layers -->
+                                <div class="fan-sheet fan-sheet-3" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">04 / IKU 01</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-2" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">03 / STEEL PALATE</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-1" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">01 / ABOUT &amp; CV</span>
+                                </div>
 
+                                <!-- 3D Physical Book Edges -->
+                                <div class="book-back" aria-hidden="true"></div>
+                                <div class="book-spine-left" aria-hidden="true">
+                                    <span class="book-spine-label">VOL.01 — INDUSTRIAL DESIGN</span>
+                                </div>
+                                <div class="book-pages-right" aria-hidden="true"></div>
+                                <div class="book-pages-bottom" aria-hidden="true"></div>
+                                <div class="book-pages-top" aria-hidden="true"></div>
+
+                                <!-- Front Cover -->
+                                <div class="magazine-cover">
+                                    <div class="cover-fallback cover-fallback--vol1" aria-hidden="true">
+                                        <div class="fallback-top">
+                                            <span>VOL. 01</span>
+                                            <span>GP — 2026</span>
+                                        </div>
+                                        <div class="fallback-graphic">
+                                            <svg viewBox="0 0 180 200" fill="none" stroke="currentColor" stroke-width="1">
+                                                <rect x="20" y="18" width="140" height="164" stroke-opacity="0.28"/>
+                                                <line x1="20" y1="100" x2="160" y2="100" stroke-opacity="0.25"/>
+                                                <line x1="90" y1="18" x2="90" y2="182" stroke-opacity="0.25"/>
+                                                <circle cx="90" cy="100" r="48" stroke-width="1.2"/>
+                                                <circle cx="90" cy="100" r="18" stroke-dasharray="3 3"/>
+                                                <rect x="52" y="62" width="76" height="76" stroke-opacity="0.45"/>
+                                                <line x1="36" y1="154" x2="144" y2="46" stroke-opacity="0.35"/>
+                                            </svg>
+                                        </div>
+                                        <div class="fallback-bottom">
+                                            <span class="fallback-title">Industrial Design</span>
+                                            <span class="fallback-meta">Objects / Systems / Hardware</span>
+                                        </div>
+                                    </div>
+                                    <img src="images/1_2x.webp" alt="Portfolio Design Cover">
+                                    <div class="cover-groove" aria-hidden="true"></div>
+                                    <div class="cover-sheen" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="magazine-info">
+                            <span class="magazine-title-group">
+                                <span class="magazine-vol">01</span>
+                                <span class="magazine-title">Industrial Design</span>
+                            </span>
+                            <span class="magazine-type">Portfolio</span>
+                        </div>
+                    </a>
+
+                    <!-- Magasin 2: Art Portfolio -->
+                    <a
+                        href="artportfolio.html"
+                        class="magazine-card"
+                        data-vol="02"
+                        data-readout="VOL.02 // ART PORTFOLIO // FINE ARTS"
+                    >
+                        <div class="book-stage">
+                            <div class="book-shadow" aria-hidden="true"></div>
+                            <div class="book-assembly">
+                                <!-- 3 Tactile Paper-Card Layers -->
+                                <div class="fan-sheet fan-sheet-3" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">PLATE 03 / ARCHIVE</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-2" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">PLATE 02 / FORM</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-1" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">FINE ARTS COLLECTION</span>
+                                </div>
+
+                                <!-- 3D Physical Book Edges -->
+                                <div class="book-back" aria-hidden="true"></div>
+                                <div class="book-spine-left" aria-hidden="true">
+                                    <span class="book-spine-label">VOL.02 — ART PORTFOLIO</span>
+                                </div>
+                                <div class="book-pages-right" aria-hidden="true"></div>
+                                <div class="book-pages-bottom" aria-hidden="true"></div>
+                                <div class="book-pages-top" aria-hidden="true"></div>
+
+                                <!-- Front Cover -->
+                                <div class="magazine-cover">
+                                    <div class="cover-fallback cover-fallback--vol2" aria-hidden="true">
+                                        <div class="fallback-top">
+                                            <span>VOL. 02</span>
+                                            <span>MONOGRAPH</span>
+                                        </div>
+                                        <div class="fallback-graphic">
+                                            <svg viewBox="0 0 180 200" fill="none" stroke="currentColor" stroke-width="1">
+                                                <rect x="34" y="24" width="112" height="152" stroke-opacity="0.3"/>
+                                                <path d="M46 154 C62 84, 118 84, 134 154" stroke-width="1.2"/>
+                                                <path d="M58 154 C70 104, 110 104, 122 154" stroke-opacity="0.5"/>
+                                                <circle cx="90" cy="64" r="16" stroke-width="1.2"/>
+                                                <line x1="34" y1="154" x2="146" y2="154" stroke-opacity="0.45"/>
+                                            </svg>
+                                        </div>
+                                        <div class="fallback-bottom">
+                                            <span class="fallback-title">Art Portfolio</span>
+                                            <span class="fallback-meta">Fine Arts / Selected Plates</span>
+                                        </div>
+                                    </div>
+                                    <img src="images-art/art-1_2x.webp" alt="Art Portfolio Cover">
+                                    <div class="cover-groove" aria-hidden="true"></div>
+                                    <div class="cover-sheen" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="magazine-info">
+                            <span class="magazine-title-group">
+                                <span class="magazine-vol">02</span>
+                                <span class="magazine-title">Art Portfolio</span>
+                            </span>
+                            <span class="magazine-type">Fine Arts</span>
+                        </div>
+                    </a>
+
+                    <!-- Magasin 3: Pasta Magazine -->
+                    <a
+                        href="https://pasta-magazine.vercel.app/"
+                        class="magazine-card"
+                        data-vol="03"
+                        data-readout="VOL.03 // PASTA MAGAZINE // PPE01 ENGINE"
+                    >
+                        <div class="book-stage">
+                            <div class="book-shadow" aria-hidden="true"></div>
+                            <div class="book-assembly">
+                                <!-- 3 Tactile Paper-Card Layers -->
+                                <div class="fan-sheet fan-sheet-3" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">ISSUE 01 / ARCHIVE</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-2" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">DIE GEOMETRIES</span>
+                                </div>
+                                <div class="fan-sheet fan-sheet-1" aria-hidden="true">
+                                    <span class="fan-edge-rule"></span>
+                                    <span class="fan-edge-mark">PPE01 ENGINE</span>
+                                </div>
+
+                                <!-- 3D Physical Book Edges -->
+                                <div class="book-back" aria-hidden="true"></div>
+                                <div class="book-spine-left" aria-hidden="true">
+                                    <span class="book-spine-label">VOL.03 — PASTA MAGAZINE</span>
+                                </div>
+                                <div class="book-pages-right" aria-hidden="true"></div>
+                                <div class="book-pages-bottom" aria-hidden="true"></div>
+                                <div class="book-pages-top" aria-hidden="true"></div>
+
+                                <!-- Front Cover -->
+                                <div class="magazine-cover">
+                                    <div class="cover-fallback cover-fallback--vol3" aria-hidden="true">
+                                        <div class="fallback-top">
+                                            <span>VOL. 03</span>
+                                            <span>PPE01</span>
+                                        </div>
+                                        <div class="fallback-graphic">
+                                            <svg viewBox="0 0 180 200" fill="none" stroke="currentColor" stroke-width="1">
+                                                <ellipse cx="90" cy="60" rx="46" ry="16" stroke-width="1.2"/>
+                                                <ellipse cx="90" cy="140" rx="46" ry="16" stroke-width="1.2"/>
+                                                <line x1="44" y1="60" x2="44" y2="140" stroke-width="1.2"/>
+                                                <line x1="136" y1="60" x2="136" y2="140" stroke-width="1.2"/>
+                                                <line x1="58" y1="70" x2="58" y2="150" stroke-opacity="0.45"/>
+                                                <line x1="74" y1="74" x2="74" y2="154" stroke-opacity="0.45"/>
+                                                <line x1="90" y1="76" x2="90" y2="156" stroke-opacity="0.45"/>
+                                                <line x1="106" y1="74" x2="106" y2="154" stroke-opacity="0.45"/>
+                                                <line x1="122" y1="70" x2="122" y2="150" stroke-opacity="0.45"/>
+                                                <ellipse cx="90" cy="60" rx="22" ry="7" stroke-dasharray="3 3"/>
+                                            </svg>
+                                        </div>
+                                        <div class="fallback-bottom">
+                                            <span class="fallback-title">Pasta Magazine</span>
+                                            <span class="fallback-meta">Food Design / PPE01 Engine</span>
+                                        </div>
+                                    </div>
+                                    <img src="images-pasta/pasta-cover.webp" alt="Pasta Magazine Cover">
+                                    <div class="cover-groove" aria-hidden="true"></div>
+                                    <div class="cover-sheen" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="magazine-info">
+                            <span class="magazine-title-group">
+                                <span class="magazine-vol">03</span>
+                                <span class="magazine-title">Pasta Magazine</span>
+                            </span>
+                            <span class="magazine-type">Food Design</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
         </div>
     </main>
 
     <footer>
-        <span>© 2026</span>
-        <span>All Rights Reserved</span>
+        <span class="footer-meta">© 2026</span>
+        <div class="footer-controls">
+            <button type="button" class="ctrl-btn" id="soundToggle" aria-pressed="false">[ SOUND: OFF ]</button>
+            <button type="button" class="ctrl-btn" id="themeToggle" aria-pressed="false">[ THEME: LIGHT ]</button>
+        </div>
+        <span class="footer-meta">All Rights Reserved</span>
     </footer>
 
+    <!-- Full-Screen Archival Index / Library Drawer -->
+    <aside
+        class="archive-drawer"
+        id="archiveDrawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawerHeading"
+        aria-hidden="true"
+    >
+        <div class="drawer-header">
+            <span>Gustav Pregmark — Index / Library</span>
+            <button type="button" class="drawer-close" id="drawerClose">[ CLOSE / ESC ]</button>
+        </div>
+
+        <div class="drawer-body">
+            <div class="drawer-intro">
+                <h2 class="drawer-heading" id="drawerHeading">Archival Volume Catalog</h2>
+                <span class="drawer-summary">03 Volumes / 13 Indexed Entries / Edition 2026</span>
+            </div>
+
+            <div class="drawer-columns">
+                <!-- Volume 01 Index -->
+                <section class="drawer-volume" aria-label="Volume 01 Industrial Design">
+                    <div class="drawer-vol-head">
+                        <span class="drawer-vol-code">VOL.01 // PORTFOLIO</span>
+                        <a href="portfoliodesign.html" class="drawer-vol-title">
+                            <span>Industrial Design</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <span class="drawer-vol-sub">Hardware, Objects &amp; Systems</span>
+                    </div>
+                    <ul class="drawer-works">
+                        <li>
+                            <a href="portfoliodesign.html" class="drawer-work-link">
+                                <span>01 / About &amp; CV</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="portfoliodesign.html" class="drawer-work-link">
+                                <span>03 / Steel Palate Series</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="portfoliodesign.html" class="drawer-work-link">
+                                <span>04 / IKU 01</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="portfoliodesign.html" class="drawer-work-link">
+                                <span>05 / Vortex Systems</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="portfoliodesign.html" class="drawer-work-link">
+                                <span>06 / Public Flatware</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="portfoliodesign.html" class="drawer-open-vol">
+                        <span>Open Volume 01</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </section>
+
+                <!-- Volume 02 Index -->
+                <section class="drawer-volume" aria-label="Volume 02 Art Portfolio">
+                    <div class="drawer-vol-head">
+                        <span class="drawer-vol-code">VOL.02 // FINE ARTS</span>
+                        <a href="artportfolio.html" class="drawer-vol-title">
+                            <span>Art Portfolio</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <span class="drawer-vol-sub">Fine Arts &amp; Sculptural Works</span>
+                    </div>
+                    <ul class="drawer-works">
+                        <li>
+                            <a href="artportfolio.html" class="drawer-work-link">
+                                <span>01 / Fine Arts Collection</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="artportfolio.html" class="drawer-work-link">
+                                <span>02 / Material &amp; Surface Studies</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="artportfolio.html" class="drawer-work-link">
+                                <span>03 / Spatial Monochrome Series</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="artportfolio.html" class="drawer-work-link">
+                                <span>04 / Studio Plates &amp; Archive</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="artportfolio.html" class="drawer-open-vol">
+                        <span>Open Volume 02</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </section>
+
+                <!-- Volume 03 Index -->
+                <section class="drawer-volume" aria-label="Volume 03 Pasta Magazine">
+                    <div class="drawer-vol-head">
+                        <span class="drawer-vol-code">VOL.03 // FOOD DESIGN</span>
+                        <a href="https://pasta-magazine.vercel.app/" class="drawer-vol-title">
+                            <span>Pasta Magazine</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <span class="drawer-vol-sub">Parametric Gastronomy Publication</span>
+                    </div>
+                    <ul class="drawer-works">
+                        <li>
+                            <a href="https://pasta-magazine.vercel.app/" class="drawer-work-link">
+                                <span>01 / PPE01 Parametric Pasta Engine</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://pasta-magazine.vercel.app/" class="drawer-work-link">
+                                <span>02 / Extrusion Die Geometries</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://pasta-magazine.vercel.app/" class="drawer-work-link">
+                                <span>03 / Topology &amp; Sauce Mechanics</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://pasta-magazine.vercel.app/" class="drawer-work-link">
+                                <span>04 / Digital Editorial Issue</span>
+                                <span class="drawer-work-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a href="https://pasta-magazine.vercel.app/" class="drawer-open-vol">
+                        <span>Launch Publication</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </section>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <span>GUSTAV PREGMARK ARCHIVE // STOCKHOLM</span>
+            <span>PRESS [ ESC ] TO RETURN TO STAGE</span>
+        </div>
+    </aside>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const body = document.body;
+            const stageWorld = document.getElementById('stageWorld');
+            const magazineGrid = document.getElementById('magazineGrid');
+            const cards = Array.from(document.querySelectorAll('.magazine-card'));
+            const hudTelemetry = document.getElementById('hudTelemetry');
+            const hudStatus = document.getElementById('hudStatus');
+            const hudCoords = document.getElementById('hudCoords');
+            const hudMarginCoords = document.getElementById('hudMarginCoords');
+            const hudTickX = document.getElementById('hudTickX');
+            const hudTickY = document.getElementById('hudTickY');
+            const indexToggle = document.getElementById('indexToggle');
+            const archiveDrawer = document.getElementById('archiveDrawer');
+            const drawerClose = document.getElementById('drawerClose');
+            const soundToggle = document.getElementById('soundToggle');
+            const themeToggle = document.getElementById('themeToggle');
+            const drawerLinks = Array.from(document.querySelectorAll('.drawer-work-link, .drawer-open-vol, .drawer-vol-title'));
+
+            const DEFAULT_STATUS = 'ARCHIVE // 03 VOLUMES READY';
+
+            /* =========================================================
+               1. RESILIENT COVER IMAGE HANDLER
+               Keeps exact <img src="..."> paths untouched; hides only the
+               native broken-image chrome if local assets aren't present.
+            ========================================================= */
+            cards.forEach((card) => {
+                const img = card.querySelector('.magazine-cover img');
+                if (!img) return;
+                const markMissing = () => img.classList.add('img-missing');
+                const markLoaded = () => img.classList.remove('img-missing');
+                img.addEventListener('error', markMissing);
+                img.addEventListener('load', markLoaded);
+                if (img.complete && img.naturalWidth === 0) {
+                    markMissing();
+                }
+            });
+
+            /* =========================================================
+               2. TACTILE WEB AUDIO SYNTHESIS ENGINE
+               Ultra-crisp dry mechanical clicks & subtle paper-slide Foley.
+            ========================================================= */
+            const AudioEngine = (() => {
+                let ctx = null;
+                let noiseBuffer = null;
+                let enabled = false;
+
+                try {
+                    enabled = localStorage.getItem('gp_archive_sound') === 'on';
+                } catch (_) {
+                    enabled = false;
+                }
+
+                function ensureContext() {
+                    if (!ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return null;
+                        ctx = new AudioCtx();
+                    }
+                    if (ctx.state === 'suspended') {
+                        ctx.resume().catch(() => {});
+                    }
+                    if (!noiseBuffer && ctx) {
+                        const length = Math.floor(ctx.sampleRate * 0.18);
+                        noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
+                        const data = noiseBuffer.getChannelData(0);
+                        for (let i = 0; i < length; i++) {
+                            data[i] = (Math.random() * 2 - 1);
+                        }
+                    }
+                    return ctx;
+                }
+
+                function playPaperSlide() {
+                    if (!enabled) return;
+                    const ac = ensureContext();
+                    if (!ac || !noiseBuffer) return;
+                    const now = ac.currentTime;
+
+                    // Soft matte paper-fan brush (bandpass filtered short noise)
+                    const noise = ac.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const filter = ac.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(1900, now);
+                    filter.frequency.exponentialRampToValueAtTime(3400, now + 0.055);
+                    filter.Q.value = 1.6;
+
+                    const gain = ac.createGain();
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(0.055, now + 0.008);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.072);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ac.destination);
+                    noise.start(now);
+                    noise.stop(now + 0.08);
+
+                    // Dry tactile micro-detent transient
+                    const osc = ac.createOscillator();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(1150, now);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.016);
+
+                    const oscGain = ac.createGain();
+                    oscGain.gain.setValueAtTime(0.045, now);
+                    oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+
+                    osc.connect(oscGain);
+                    oscGain.connect(ac.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.02);
+                }
+
+                function playMechanicalClick(heavy = false) {
+                    if (!enabled) return;
+                    const ac = ensureContext();
+                    if (!ac || !noiseBuffer) return;
+                    const now = ac.currentTime;
+
+                    // Highpass impulse snap
+                    const snap = ac.createBufferSource();
+                    snap.buffer = noiseBuffer;
+
+                    const hp = ac.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.setValueAtTime(heavy ? 1800 : 2800, now);
+
+                    const snapGain = ac.createGain();
+                    snapGain.gain.setValueAtTime(heavy ? 0.08 : 0.045, now);
+                    snapGain.gain.exponentialRampToValueAtTime(0.0001, now + (heavy ? 0.022 : 0.011));
+
+                    snap.connect(hp);
+                    hp.connect(snapGain);
+                    snapGain.connect(ac.destination);
+                    snap.start(now);
+                    snap.stop(now + 0.026);
+
+                    // Low dry chassis body click
+                    const bodyOsc = ac.createOscillator();
+                    bodyOsc.type = 'sine';
+                    bodyOsc.frequency.setValueAtTime(heavy ? 420 : 720, now);
+                    bodyOsc.frequency.exponentialRampToValueAtTime(heavy ? 95 : 180, now + 0.018);
+
+                    const bodyGain = ac.createGain();
+                    bodyGain.gain.setValueAtTime(heavy ? 0.07 : 0.032, now);
+                    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+
+                    bodyOsc.connect(bodyGain);
+                    bodyGain.connect(ac.destination);
+                    bodyOsc.start(now);
+                    bodyOsc.stop(now + 0.022);
+                }
+
+                function playDrawerSweep(opening) {
+                    if (!enabled) return;
+                    const ac = ensureContext();
+                    if (!ac || !noiseBuffer) return;
+                    const now = ac.currentTime;
+
+                    const noise = ac.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const filter = ac.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(opening ? 900 : 2400, now);
+                    filter.frequency.exponentialRampToValueAtTime(opening ? 2500 : 750, now + 0.11);
+                    filter.Q.value = 1.3;
+
+                    const gain = ac.createGain();
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(0.055, now + 0.018);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.125);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ac.destination);
+                    noise.start(now);
+                    noise.stop(now + 0.13);
+
+                    playMechanicalClick(true);
+                }
+
+                function syncButton() {
+                    soundToggle.textContent = enabled ? '[ SOUND: ON ]' : '[ SOUND: OFF ]';
+                    soundToggle.setAttribute('aria-pressed', String(enabled));
+                    soundToggle.classList.toggle('is-on', enabled);
+                }
+
+                function toggle() {
+                    enabled = !enabled;
+                    try {
+                        localStorage.setItem('gp_archive_sound', enabled ? 'on' : 'off');
+                    } catch (_) {}
+                    syncButton();
+                    if (enabled) {
+                        ensureContext();
+                        playMechanicalClick(true);
+                    }
+                }
+
+                syncButton();
+
+                return {
+                    toggle,
+                    playPaperSlide,
+                    playMechanicalClick,
+                    playDrawerSweep
+                };
+            })();
+
+            soundToggle.addEventListener('click', () => AudioEngine.toggle());
+
+            /* =========================================================
+               3. THEME TOGGLE (#f3f4f6 <-> #111111)
+            ========================================================= */
+            function applyTheme(isDark, persist = true) {
+                body.classList.toggle('dark-theme', isDark);
+                themeToggle.textContent = isDark ? '[ THEME: DARK ]' : '[ THEME: LIGHT ]';
+                themeToggle.setAttribute('aria-pressed', String(isDark));
+                themeToggle.classList.toggle('is-on', isDark);
+                if (persist) {
+                    try {
+                        localStorage.setItem('gp_archive_theme', isDark ? 'dark' : 'light');
+                    } catch (_) {}
+                }
+            }
+
+            try {
+                const savedTheme = localStorage.getItem('gp_archive_theme');
+                if (savedTheme === 'dark') {
+                    applyTheme(true, false);
+                } else {
+                    applyTheme(false, false);
+                }
+            } catch (_) {
+                applyTheme(false, false);
+            }
+
+            themeToggle.addEventListener('click', () => {
+                AudioEngine.playMechanicalClick(true);
+                applyTheme(!body.classList.contains('dark-theme'));
+            });
+
+            /* =========================================================
+               4. MECHANICAL TELEMETRY READOUT SCRAMBLE
+            ========================================================= */
+            const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.';
+            let statusTimer = null;
+
+            function setTelemetryStatus(targetText, locked) {
+                hudTelemetry.classList.toggle('is-locked', locked);
+                if (reducedMotion) {
+                    hudStatus.textContent = targetText;
+                    return;
+                }
+                if (statusTimer) cancelAnimationFrame(statusTimer);
+                const startTime = performance.now();
+                const duration = 175;
+
+                function frame(now) {
+                    const progress = Math.min(1, (now - startTime) / duration);
+                    const revealCount = Math.floor(progress * targetText.length);
+                    let output = '';
+                    for (let i = 0; i < targetText.length; i++) {
+                        const ch = targetText[i];
+                        if (ch === ' ' || ch === '/' || ch === '.' || i < revealCount) {
+                            output += ch;
+                        } else {
+                            output += GLYPHS[(i * 7 + Math.floor(now * 0.06)) % GLYPHS.length];
+                        }
+                    }
+                    hudStatus.textContent = output;
+                    if (progress < 1) {
+                        statusTimer = requestAnimationFrame(frame);
+                    } else {
+                        hudStatus.textContent = targetText;
+                        statusTimer = null;
+                    }
+                }
+                statusTimer = requestAnimationFrame(frame);
+            }
+
+            /* =========================================================
+               5. 3D PARALLAX STAGE, CARD TILT & SPECULAR SHEEN
+            ========================================================= */
+            const stageState = {
+                targetX: 0,
+                targetY: 0,
+                currX: 0,
+                currY: 0
+            };
+
+            const cardStates = cards.map((card) => {
+                const assembly = card.querySelector('.book-assembly');
+                const shadow = card.querySelector('.book-shadow');
+                const sheen = card.querySelector('.cover-sheen');
+                return {
+                    card,
+                    assembly,
+                    shadow,
+                    sheen,
+                    active: false,
+                    targetRx: 0,
+                    targetRy: -4,
+                    currRx: 0,
+                    currRy: -4,
+                    targetFan: 0,
+                    currFan: 0,
+                    sheenX: 50,
+                    sheenY: 50
+                };
+            });
+
+            function pad4(n) {
+                return String(Math.max(0, Math.round(n))).padStart(4, '0');
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                const vw = window.innerWidth || 1;
+                const vh = window.innerHeight || 1;
+                const nx = (e.clientX / vw) * 2 - 1;
+                const ny = (e.clientY / vh) * 2 - 1;
+
+                stageState.targetX = nx;
+                stageState.targetY = ny;
+
+                body.classList.add('pointer-active');
+
+                // Update hairline ticks
+                hudTickX.style.transform = `translate3d(${Math.round(e.clientX)}px, 0, 0)`;
+                hudTickY.style.transform = `translate3d(0, ${Math.round(e.clientY)}px, 0)`;
+
+                // Update live coordinates
+                const xStr = pad4(e.clientX);
+                const yStr = pad4(e.clientY);
+                hudCoords.textContent = `X:${xStr} Y:${yStr}`;
+                hudMarginCoords.textContent = `X: ${xStr} // Y: ${yStr}`;
+            }, { passive: true });
+
+            document.addEventListener('pointerleave', () => {
+                stageState.targetX = 0;
+                stageState.targetY = 0;
+                body.classList.remove('pointer-active');
+            });
+
+            let activeCardState = null;
+
+            function activateCard(state, triggerSound) {
+                if (activeCardState === state) return;
+                if (activeCardState) {
+                    activeCardState.active = false;
+                    activeCardState.card.classList.remove('is-active');
+                    activeCardState.targetRx = 0;
+                    activeCardState.targetRy = -4;
+                    activeCardState.targetFan = 0;
+                    activeCardState.sheen.style.setProperty('--sheen-op', '0');
+                }
+                activeCardState = state;
+                state.active = true;
+                state.card.classList.add('is-active');
+                magazineGrid.classList.add('has-focus');
+                state.sheen.style.setProperty('--sheen-op', '1');
+
+                const readout = state.card.dataset.readout || DEFAULT_STATUS;
+                setTelemetryStatus(readout, true);
+
+                if (triggerSound) {
+                    AudioEngine.playPaperSlide();
+                }
+            }
+
+            function deactivateCard(state) {
+                state.active = false;
+                state.card.classList.remove('is-active');
+                state.targetRx = 0;
+                state.targetRy = -4;
+                state.targetFan = 0;
+                state.sheen.style.setProperty('--sheen-op', '0');
+
+                if (activeCardState === state) {
+                    activeCardState = null;
+                    magazineGrid.classList.remove('has-focus');
+                    setTelemetryStatus(DEFAULT_STATUS, false);
+                }
+            }
+
+            cardStates.forEach((state) => {
+                const { card, sheen } = state;
+
+                card.addEventListener('pointerenter', () => {
+                    activateCard(state, true);
+                });
+
+                card.addEventListener('pointermove', (e) => {
+                    if (reducedMotion) return;
+                    const rect = card.getBoundingClientRect();
+                    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+
+                    // Tilts up to ±12.5° smoothly with slight resting spine reveal bias
+                    state.targetRy = (px - 0.5) * 24 - 2;
+                    state.targetRx = (0.5 - py) * 20;
+                    state.targetFan = (px - 0.5) * 14;
+
+                    // Specular light sheen tracks pointer
+                    sheen.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+                    sheen.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+                    sheen.style.setProperty('--sheen-op', '1');
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    deactivateCard(state);
+                });
+
+                card.addEventListener('focus', () => {
+                    state.targetRx = 3;
+                    state.targetRy = -9;
+                    state.targetFan = 4;
+                    activateCard(state, true);
+                });
+
+                card.addEventListener('blur', () => {
+                    deactivateCard(state);
+                });
+
+                card.addEventListener('click', () => {
+                    AudioEngine.playMechanicalClick(true);
+                });
+            });
+
+            // Smooth spring-damped animation loop
+            function animateStage() {
+                if (!reducedMotion) {
+                    // Stage parallax damping
+                    stageState.currX += (stageState.targetX - stageState.currX) * 0.065;
+                    stageState.currY += (stageState.targetY - stageState.currY) * 0.065;
+
+                    const stageRotY = stageState.currX * 3.2;
+                    const stageRotX = -stageState.currY * 2.4;
+                    const stageTx = -stageState.currX * 10;
+                    const stageTy = -stageState.currY * 7;
+
+                    stageWorld.style.transform =
+                        `translate3d(${stageTx.toFixed(2)}px, ${stageTy.toFixed(2)}px, 0px) ` +
+                        `rotateX(${stageRotX.toFixed(3)}deg) rotateY(${stageRotY.toFixed(3)}deg)`;
+
+                    // Per-book 3D tilt, shadow parallax, and subtle paper fan shift
+                    for (let i = 0; i < cardStates.length; i++) {
+                        const s = cardStates[i];
+                        const ease = s.active ? 0.14 : 0.09;
+                        s.currRx += (s.targetRx - s.currRx) * ease;
+                        s.currRy += (s.targetRy - s.currRy) * ease;
+                        s.currFan += (s.targetFan - s.currFan) * 0.12;
+
+                        s.assembly.style.transform =
+                            `rotateX(${s.currRx.toFixed(3)}deg) rotateY(${s.currRy.toFixed(3)}deg)`;
+                        s.assembly.style.setProperty('--fan-shift', `${s.currFan.toFixed(2)}px`);
+
+                        const shX = (-s.currRy * 1.45 + 6).toFixed(1);
+                        const shY = (s.currRx * 1.2 + (s.active ? 32 : 18)).toFixed(1);
+                        s.shadow.style.setProperty('--sh-x', `${shX}px`);
+                        s.shadow.style.setProperty('--sh-y', `${shY}px`);
+                    }
+                }
+                requestAnimationFrame(animateStage);
+            }
+
+            if (!reducedMotion) {
+                requestAnimationFrame(animateStage);
+            }
+
+            /* =========================================================
+               6. FULL-SCREEN INDEX / LIBRARY DRAWER
+            ========================================================= */
+            let drawerOpen = false;
+
+            function setDrawerState(open) {
+                if (drawerOpen === open) return;
+                drawerOpen = open;
+
+                archiveDrawer.classList.toggle('is-open', open);
+                archiveDrawer.setAttribute('aria-hidden', String(!open));
+                indexToggle.setAttribute('aria-expanded', String(open));
+                body.classList.toggle('drawer-open', open);
+
+                AudioEngine.playDrawerSweep(open);
+
+                if (open) {
+                    setTimeout(() => drawerClose.focus(), 60);
+                } else {
+                    indexToggle.focus();
+                }
+            }
+
+            indexToggle.addEventListener('click', () => setDrawerState(!drawerOpen));
+            drawerClose.addEventListener('click', () => setDrawerState(false));
+
+            archiveDrawer.addEventListener('click', (e) => {
+                if (e.target === archiveDrawer) {
+                    setDrawerState(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawerOpen) {
+                    e.preventDefault();
+                    setDrawerState(false);
+                }
+            });
+
+            drawerLinks.forEach((link) => {
+                link.addEventListener('pointerenter', () => AudioEngine.playMechanicalClick(false));
+                link.addEventListener('click', () => AudioEngine.playMechanicalClick(true));
+            });
+        })();
+    </script>
 </body>
 </html>
