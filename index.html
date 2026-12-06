@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gustav Pregmark — Portfolio</title>
-    <meta name="description" content="Interactive spatial archival showcase for Gustav Pregmark's Industrial Design, Fine Arts, Pasta Magazine, and design services.">
+    <meta name="description" content="Gustav Pregmark — Industrial Design, Fine Arts, and Pasta Magazine.">
     <meta property="og:title" content="Gustav Pregmark — Portfolio">
-    <meta property="og:description" content="Interactive spatial archival showcase for Gustav Pregmark's Industrial Design, Fine Arts, Pasta Magazine, and design services.">
+    <meta property="og:description" content="Gustav Pregmark — Industrial Design, Fine Arts, and Pasta Magazine.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -21,58 +21,56 @@
         }
 
         :root {
-            --bg: #0d0e11;
-            --fg: #e5e7eb;
-            --fg-strong: #ffffff;
-            --fg-muted: rgba(229, 231, 235, 0.54);
-            --fg-faint: rgba(229, 231, 235, 0.28);
-            --grid-line: #1b1d24;
-            --grid-cross: rgba(229, 231, 235, 0.14);
-            --watermark: #ffffff0f;
-            --hairline: rgba(229, 231, 235, 0.14);
-            --hairline-strong: rgba(229, 231, 235, 0.34);
-            --node-bg: #14161c;
-            --node-bg-elevated: #1a1d25;
-            --node-border: rgba(229, 231, 235, 0.18);
-            --node-border-active: rgba(255, 255, 255, 0.78);
-            --node-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-            --node-shadow-active: 0 24px 56px rgba(0, 0, 0, 0.78);
-            --edge-stroke: rgba(229, 231, 235, 0.2);
-            --edge-stroke-active: rgba(255, 255, 255, 0.88);
-            --edge-label-bg: #0d0e11;
-            --chrome-bg: rgba(13, 14, 17, 0.84);
-            --drawer-bg: rgba(13, 14, 17, 0.96);
-            --invert-bg: #e5e7eb;
-            --invert-fg: #0d0e11;
+            --bg: #f3f4f6;
+            --fg: #111827;
+            --fg-muted: rgba(17, 24, 39, 0.52);
+            --grid-line: rgba(17, 24, 39, 0.05);
+            --grid-cross: rgba(17, 24, 39, 0.16);
+            --watermark: #0000000d;
+            --hairline: rgba(17, 24, 39, 0.12);
+            --hairline-strong: rgba(17, 24, 39, 0.3);
+            --edge-stroke: rgba(17, 24, 39, 0.18);
+            --edge-stroke-active: rgba(17, 24, 39, 0.65);
+            --cover-bg: #e5e7eb;
+            --cover-border: rgba(17, 24, 39, 0.08);
+            --paper-1: #ffffff;
+            --paper-2: #f7f7f5;
+            --paper-3: #eeeeeb;
+            --paper-border: rgba(17, 24, 39, 0.14);
+            --shadow-rest: 0 14px 32px rgba(17, 24, 39, 0.1);
+            --shadow-hover: 0 26px 52px rgba(17, 24, 39, 0.18);
+            --chrome-bg: rgba(243, 244, 246, 0.86);
+            --drawer-bg: rgba(243, 244, 246, 0.97);
+            --invert-bg: #111827;
+            --invert-fg: #f3f4f6;
             --mono: 'OCR A Extended', 'IBM Plex Mono', monospace;
             --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        body.light-theme {
-            --bg: #f3f4f6;
-            --fg: #111827;
-            --fg-strong: #000000;
-            --fg-muted: rgba(17, 24, 39, 0.56);
-            --fg-faint: rgba(17, 24, 39, 0.3);
-            --grid-line: rgba(17, 24, 39, 0.06);
-            --grid-cross: rgba(17, 24, 39, 0.18);
-            --watermark: #0000000d;
-            --hairline: rgba(17, 24, 39, 0.12);
-            --hairline-strong: rgba(17, 24, 39, 0.3);
-            --node-bg: #ffffff;
-            --node-bg-elevated: #fafbfc;
-            --node-border: rgba(17, 24, 39, 0.16);
-            --node-border-active: rgba(17, 24, 39, 0.85);
-            --node-shadow: 0 14px 34px rgba(17, 24, 39, 0.09);
-            --node-shadow-active: 0 22px 48px rgba(17, 24, 39, 0.18);
-            --edge-stroke: rgba(17, 24, 39, 0.22);
-            --edge-stroke-active: rgba(17, 24, 39, 0.9);
-            --edge-label-bg: #f3f4f6;
-            --chrome-bg: rgba(243, 244, 246, 0.86);
-            --drawer-bg: rgba(243, 244, 246, 0.97);
-            --invert-bg: #111827;
-            --invert-fg: #f3f4f6;
+        body.dark-theme {
+            --bg: #111111;
+            --fg: #ffffff;
+            --fg-muted: rgba(255, 255, 255, 0.52);
+            --grid-line: rgba(255, 255, 255, 0.04);
+            --grid-cross: rgba(255, 255, 255, 0.16);
+            --watermark: #ffffff0f;
+            --hairline: rgba(255, 255, 255, 0.12);
+            --hairline-strong: rgba(255, 255, 255, 0.32);
+            --edge-stroke: rgba(255, 255, 255, 0.18);
+            --edge-stroke-active: rgba(255, 255, 255, 0.68);
+            --cover-bg: #1e1e1e;
+            --cover-border: rgba(255, 255, 255, 0.1);
+            --paper-1: #2a2a2a;
+            --paper-2: #222222;
+            --paper-3: #1b1b1b;
+            --paper-border: rgba(255, 255, 255, 0.16);
+            --shadow-rest: 0 18px 42px rgba(0, 0, 0, 0.55);
+            --shadow-hover: 0 28px 60px rgba(0, 0, 0, 0.78);
+            --chrome-bg: rgba(17, 17, 17, 0.86);
+            --drawer-bg: rgba(17, 17, 17, 0.97);
+            --invert-bg: #ffffff;
+            --invert-fg: #111111;
         }
 
         * {
@@ -98,7 +96,7 @@
         }
 
         /* =========================================================
-           ARCHITECTURAL GRID & REGISTRATION CROSSHAIRS
+           SUBTLE ARCHITECTURAL GRID & CORNER CROSSHAIRS
         ========================================================= */
         .arch-grid {
             position: fixed;
@@ -112,18 +110,13 @@
             background-position: center center;
         }
 
-        .hud-frame {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 40;
-        }
-
         .hud-crosshair {
             position: fixed;
             width: 11px;
             height: 11px;
             color: var(--grid-cross);
+            pointer-events: none;
+            z-index: 40;
         }
 
         .hud-crosshair::before,
@@ -153,7 +146,7 @@
         .hud-crosshair.br { bottom: 14px; right: 14px; }
 
         /* =========================================================
-           FIXED HEADER & FOOTER CHROME
+           FIXED HEADER & FOOTER
         ========================================================= */
         header,
         footer {
@@ -164,10 +157,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 40px;
+            padding: 24px 40px;
             font-family: var(--mono);
             text-transform: uppercase;
-            background: linear-gradient(to bottom, var(--chrome-bg) 0%, transparent 100%);
             pointer-events: none;
         }
 
@@ -175,10 +167,10 @@
             top: 0;
             font-size: 12px;
             letter-spacing: 1px;
+            background: linear-gradient(to bottom, var(--chrome-bg) 0%, transparent 100%);
         }
 
         footer {
-            top: auto;
             bottom: 0;
             font-size: 11px;
             letter-spacing: 1px;
@@ -192,21 +184,6 @@
         }
 
         .brand-mark {
-            white-space: nowrap;
-            letter-spacing: 1.2px;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .hud-readout {
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            color: var(--fg-muted);
-            font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
 
@@ -227,7 +204,6 @@
             gap: 8px;
             position: relative;
             white-space: nowrap;
-            transition: opacity 0.2s ease;
         }
 
         .index-trigger::after {
@@ -273,7 +249,7 @@
         .footer-controls {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 20px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -296,7 +272,7 @@
         .ctrl-btn:hover,
         .ctrl-btn:focus-visible,
         .ctrl-btn.is-on {
-            color: var(--fg-strong);
+            color: var(--fg);
         }
 
         .ctrl-btn:active {
@@ -309,40 +285,15 @@
         }
 
         /* =========================================================
-           HORIZONTAL VIEW SLIDER (PROJECTS <-> SERVICES)
+           SPATIAL ZOOMABLE & PANNABLE ARCHIVE CANVAS
         ========================================================= */
-        .views-track {
-            position: fixed;
-            inset: 0;
-            width: 200vw;
-            height: 100vh;
-            display: flex;
-            z-index: 10;
-            transform: translate3d(0, 0, 0);
-            transition: transform 0.72s var(--ease-swiss);
-            will-change: transform;
-        }
-
-        body.view-services .views-track {
-            transform: translate3d(-100vw, 0, 0);
-        }
-
-        .view-panel {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        /* Architectural Background Watermark */
         .view-watermark {
-            position: absolute;
+            position: fixed;
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
             font-family: var(--mono);
-            font-size: clamp(64px, 13vw, 210px);
+            font-size: clamp(68px, 13.5vw, 220px);
             font-weight: 400;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -350,77 +301,12 @@
             pointer-events: none;
             white-space: nowrap;
             z-index: 2;
-            user-select: none;
         }
 
-        /* =========================================================
-           EDGE NAVIGATION TABS (SERVICES -> / <- PROJECTS)
-        ========================================================= */
-        .edge-nav {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 48;
-            appearance: none;
-            background: var(--node-bg);
-            border: 1px solid var(--node-border);
-            color: var(--fg);
-            font-family: var(--mono);
-            font-size: 11px;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            padding: 16px 10px;
-            writing-mode: vertical-rl;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: var(--node-shadow);
-            transition:
-                background-color 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease,
-                opacity 0.35s ease,
-                transform 0.35s var(--ease-swiss);
-        }
-
-        .edge-nav--right {
-            right: 22px;
-        }
-
-        .edge-nav--left {
-            left: 22px;
-            transform: translateY(-50%) rotate(180deg);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        body.view-services .edge-nav--right {
-            opacity: 0;
-            pointer-events: none;
-            transform: translate(16px, -50%);
-        }
-
-        body.view-services .edge-nav--left {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .edge-nav:hover,
-        .edge-nav:focus-visible {
-            background-color: var(--invert-bg);
-            color: var(--invert-fg);
-            border-color: var(--invert-bg);
-            outline: none;
-        }
-
-        /* =========================================================
-           VIEW 1: PROJECTS SPATIAL PAN/ZOOM NODE GRAPH
-        ========================================================= */
         .graph-viewport {
-            position: absolute;
+            position: fixed;
             inset: 0;
-            z-index: 5;
+            z-index: 10;
             cursor: grab;
             touch-action: none;
         }
@@ -433,18 +319,17 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 1400px;
-            height: 920px;
+            width: 1200px;
+            height: 760px;
             transform-origin: 0 0;
             will-change: transform;
         }
 
-        /* SVG Connecting Lines Layer */
         .graph-edges {
             position: absolute;
             inset: 0;
-            width: 1400px;
-            height: 920px;
+            width: 1200px;
+            height: 760px;
             overflow: visible;
             pointer-events: none;
             z-index: 1;
@@ -454,163 +339,143 @@
             stroke: var(--edge-stroke);
             stroke-width: 1;
             fill: none;
-            transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
+            transition: stroke 0.3s ease, opacity 0.3s ease;
         }
 
-        .graph-edge-line.is-cross {
-            stroke-dasharray: 3 4;
-            opacity: 0.72;
+        .graph-edges.has-focus .graph-edge-line {
+            opacity: 0.38;
         }
 
-        .graph-edges.has-highlight .graph-edge-line {
-            opacity: 0.24;
-        }
-
-        .graph-edges.has-highlight .graph-edge-line.is-lit {
+        .graph-edges.has-focus .graph-edge-line.is-lit {
             stroke: var(--edge-stroke-active);
-            stroke-width: 1.35;
             opacity: 1;
-        }
-
-        .graph-edge-label-group {
-            transition: opacity 0.28s ease;
-        }
-
-        .graph-edges.has-highlight .graph-edge-label-group {
-            opacity: 0.24;
-        }
-
-        .graph-edges.has-highlight .graph-edge-label-group.is-lit {
-            opacity: 1;
-        }
-
-        .graph-edge-pill {
-            fill: var(--edge-label-bg);
-            stroke: var(--hairline);
-            stroke-width: 1;
-            transition: stroke 0.28s ease;
-        }
-
-        .graph-edge-label-group.is-lit .graph-edge-pill {
-            stroke: var(--edge-stroke-active);
-        }
-
-        .graph-edge-text {
-            font-family: var(--mono);
-            font-size: 8.5px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            fill: var(--fg-muted);
-            dominant-baseline: central;
-            text-anchor: middle;
-            transition: fill 0.28s ease;
-        }
-
-        .graph-edge-label-group.is-lit .graph-edge-text {
-            fill: var(--fg-strong);
         }
 
         .graph-edge-dot {
             fill: var(--edge-stroke);
-            transition: fill 0.28s ease;
+            transition: fill 0.3s ease, opacity 0.3s ease;
         }
 
         .graph-edge-dot.is-lit {
             fill: var(--edge-stroke-active);
         }
 
-        /* Floating Node Cards */
+        /* =========================================================
+           THREE ULTRA-CLEAN FLOATING MAGAZINE CARDS
+        ========================================================= */
         .graph-nodes {
             position: absolute;
             inset: 0;
             z-index: 2;
         }
 
-        .arch-node {
+        .magazine-node {
             position: absolute;
+            width: 264px;
+            margin-left: -132px;
+            margin-top: -198px;
             transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0);
-            margin-left: calc(var(--nw) * -0.5);
-            margin-top: calc(var(--nh) * -0.5);
-            width: var(--nw);
-            background-color: var(--node-bg);
-            border: 1px solid var(--node-border);
-            box-shadow: var(--node-shadow);
-            color: var(--fg);
             text-decoration: none;
+            color: inherit;
             display: flex;
             flex-direction: column;
-            padding: 8px;
-            gap: 8px;
+            gap: 12px;
             cursor: pointer;
-            transition:
-                border-color 0.26s ease,
-                box-shadow 0.26s ease,
-                opacity 0.26s ease,
-                background-color 0.26s ease;
-            will-change: transform;
-        }
-
-        .arch-node--primary {
-            --nw: 224px;
-            --nh: 332px;
-            z-index: 6;
-        }
-
-        .arch-node--satellite {
-            --nw: 146px;
-            --nh: 214px;
-            padding: 6px;
-            gap: 6px;
-            z-index: 4;
-        }
-
-        .graph-nodes.has-highlight .arch-node {
-            opacity: 0.34;
-        }
-
-        .graph-nodes.has-highlight .arch-node.is-lit {
-            opacity: 1;
-            border-color: var(--node-border-active);
-            background-color: var(--node-bg-elevated);
-            box-shadow: var(--node-shadow-active);
-            z-index: 12;
-        }
-
-        .arch-node:hover,
-        .arch-node:focus-visible {
-            border-color: var(--node-border-active);
             outline: none;
+            perspective: 1100px;
+            transition: opacity 0.35s var(--ease-swiss);
+            will-change: transform, opacity;
         }
 
-        .node-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 9px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--fg-muted);
-            white-space: nowrap;
+        .graph-nodes.has-focus .magazine-node:not(.is-active) {
+            opacity: 0.45;
         }
 
-        .node-code {
-            color: var(--fg);
+        .magazine-node.is-active {
+            z-index: 10;
+            opacity: 1;
         }
 
-        .node-media {
+        .magazine-node:focus-visible .magazine-info {
+            outline: 1px solid var(--fg);
+            outline-offset: 6px;
+        }
+
+        .book-tilt {
             position: relative;
             width: 100%;
-            aspect-ratio: 1 / 1.32;
-            background-color: var(--bg);
-            border: 1px solid var(--hairline);
+            aspect-ratio: 1 / 1.414;
+            transform-style: preserve-3d;
+            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+            transition: transform 0.38s var(--ease-swiss);
+        }
+
+        .magazine-node.is-active .book-tilt {
+            --sc: 1.04;
+        }
+
+        /* Clean blank fanned-out paper pages behind hovered magazine */
+        .fan-page {
+            position: absolute;
+            inset: 2px 1px 2px 3px;
+            border: 1px solid var(--paper-border);
+            transform-origin: left bottom;
+            pointer-events: none;
+            transition:
+                transform 0.45s var(--ease-swiss),
+                box-shadow 0.45s var(--ease-swiss);
+        }
+
+        .fan-page-1 {
+            background-color: var(--paper-1);
+            transform: translate3d(0, 0, -3px) rotateZ(0deg);
+            transition-delay: 0ms;
+        }
+
+        .fan-page-2 {
+            background-color: var(--paper-2);
+            transform: translate3d(0, 0, -6px) rotateZ(0deg);
+            transition-delay: 35ms;
+        }
+
+        .fan-page-3 {
+            background-color: var(--paper-3);
+            transform: translate3d(0, 0, -9px) rotateZ(0deg);
+            transition-delay: 70ms;
+        }
+
+        .magazine-node.is-active .fan-page-1 {
+            transform: translate3d(12px, -3px, -4px) rotateZ(4deg);
+            box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .magazine-node.is-active .fan-page-2 {
+            transform: translate3d(24px, -6px, -8px) rotateZ(8deg);
+            box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .magazine-node.is-active .fan-page-3 {
+            transform: translate3d(36px, -9px, -12px) rotateZ(12deg);
+            box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .magazine-cover {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cover-bg);
+            border: 1px solid var(--cover-border);
+            box-shadow: var(--shadow-rest);
             overflow: hidden;
+            transform: translateZ(1px);
+            transition: box-shadow 0.4s var(--ease-swiss);
         }
 
-        .arch-node--satellite .node-media {
-            aspect-ratio: 1 / 1.28;
+        .magazine-node.is-active .magazine-cover {
+            box-shadow: var(--shadow-hover);
         }
 
-        .node-media img {
+        .magazine-cover img {
             position: relative;
             z-index: 2;
             width: 100%;
@@ -620,357 +485,81 @@
             transition: transform 0.45s var(--ease-swiss);
         }
 
-        .node-media img.img-missing {
+        .magazine-cover img.img-missing {
             opacity: 0;
         }
 
-        .arch-node.is-lit .node-media img {
+        .magazine-node.is-active .magazine-cover img {
             transform: scale(1.03);
         }
 
-        .node-foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 8px;
-            font-size: 11px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            padding-top: 2px;
-        }
-
-        .arch-node--satellite .node-foot {
-            font-size: 9px;
-            letter-spacing: 0.7px;
-        }
-
-        .node-title {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .node-type {
-            font-size: 9.5px;
-            color: var(--fg-muted);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        /* Graceful fallback plate (visible only if local webp isn't present in preview) */
-        .plate-fallback {
+        /* Clean fallback plate shown only if local webp assets aren't present in preview */
+        .cover-fallback {
             position: absolute;
             inset: 0;
             z-index: 1;
-            padding: 12px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            font-size: 8px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            padding: 18px;
+            font-family: var(--mono);
             color: var(--fg-muted);
             background:
                 linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
                 linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-size: 24px 24px;
         }
 
-        .plate-fallback svg {
-            width: 78%;
-            max-height: 110px;
+        .cover-fallback svg {
+            width: 72%;
+            max-height: 140px;
             align-self: center;
-            opacity: 0.75;
             stroke: currentColor;
             fill: none;
+            opacity: 0.7;
         }
 
-        /* =========================================================
-           VIEW 2: SERVICES NODE GRAPH
-        ========================================================= */
-        .services-stage {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 90px;
-            z-index: 5;
-        }
-
-        .services-graph-box {
-            position: relative;
-            width: 100%;
-            max-width: 1080px;
-            height: 540px;
-        }
-
-        .services-edges {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: visible;
-        }
-
-        .service-node {
-            position: absolute;
-            width: 290px;
-            background-color: var(--node-bg);
-            border: 1px solid var(--node-border);
-            box-shadow: var(--node-shadow);
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 3;
-            transition:
-                border-color 0.25s ease,
-                box-shadow 0.25s ease,
-                transform 0.35s var(--ease-swiss),
-                opacity 0.25s ease;
-        }
-
-        .service-node:hover {
-            border-color: var(--node-border-active);
-            box-shadow: var(--node-shadow-active);
-            transform: translateY(-4px);
-            z-index: 8;
-        }
-
-        .service-node--1 { left: 2%; top: 8%; }
-        .service-node--2 { right: 2%; top: 8%; }
-        .service-node--3 { left: 2%; bottom: 8%; }
-        .service-node--4 { right: 2%; bottom: 8%; }
-
-        .service-hub {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 276px;
-            background-color: var(--node-bg-elevated);
-            border: 1px solid var(--hairline-strong);
-            box-shadow: var(--node-shadow);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 5;
-            text-align: center;
-        }
-
-        .service-code {
+        .cover-fallback-label {
             font-size: 10px;
             letter-spacing: 1.2px;
-            color: var(--fg-muted);
             text-transform: uppercase;
         }
 
-        .service-title {
+        .magazine-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-family: var(--mono);
+            gap: 12px;
+        }
+
+        .magazine-title {
             font-size: 13px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: var(--fg-strong);
-            line-height: 1.35;
+            white-space: nowrap;
         }
 
-        .service-desc {
-            font-family: var(--sans);
-            font-size: 12.5px;
-            line-height: 1.5;
-            color: var(--fg-muted);
-        }
-
-        .service-tags {
-            font-size: 9.5px;
-            letter-spacing: 0.9px;
-            color: var(--fg-faint);
-            text-transform: uppercase;
-            border-top: 1px solid var(--hairline);
-            padding-top: 8px;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border: 1px solid var(--hairline-strong);
-            background: transparent;
-            color: var(--fg-strong);
-            font-family: var(--mono);
+        .magazine-type {
             font-size: 11px;
-            letter-spacing: 1px;
-            text-decoration: none;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .contact-btn:hover,
-        .contact-btn:focus-visible {
-            background-color: var(--invert-bg);
-            color: var(--invert-fg);
-            border-color: var(--invert-bg);
-            outline: none;
-        }
-
-        .copy-email-btn {
-            appearance: none;
-            background: none;
-            border: none;
             color: var(--fg-muted);
-            font-family: var(--mono);
-            font-size: 9.5px;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            padding: 2px;
-            transition: color 0.2s ease;
-        }
-
-        .copy-email-btn:hover {
-            color: var(--fg-strong);
+            white-space: nowrap;
         }
 
         /* =========================================================
-           SATELLITE PREVIEW LIGHTBOX MODAL
-        ========================================================= */
-        .sat-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 110;
-            background-color: rgba(10, 11, 14, 0.86);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 36px;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.26s ease, visibility 0.26s linear;
-        }
-
-        body.light-theme .sat-modal {
-            background-color: rgba(243, 244, 246, 0.88);
-        }
-
-        .sat-modal.is-open {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .sat-modal-card {
-            width: min(640px, 100%);
-            max-height: 88vh;
-            background-color: var(--node-bg);
-            border: 1px solid var(--hairline-strong);
-            box-shadow: var(--node-shadow-active);
-            display: flex;
-            flex-direction: column;
-            padding: 14px;
-            gap: 12px;
-            transform: scale(0.96);
-            transition: transform 0.3s var(--ease-swiss);
-        }
-
-        .sat-modal.is-open .sat-modal-card {
-            transform: scale(1);
-        }
-
-        .sat-modal-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .sat-modal-close {
-            appearance: none;
-            background: none;
-            border: 1px solid var(--hairline-strong);
-            color: var(--fg);
-            font-family: var(--mono);
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 6px 10px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .sat-modal-close:hover,
-        .sat-modal-close:focus-visible {
-            background-color: var(--invert-bg);
-            color: var(--invert-fg);
-            outline: none;
-        }
-
-        .sat-modal-media {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            max-height: 64vh;
-            background-color: var(--bg);
-            border: 1px solid var(--hairline);
-            overflow: hidden;
-        }
-
-        .sat-modal-media img {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .sat-modal-media img.img-missing {
-            opacity: 0;
-        }
-
-        .sat-modal-foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10px;
-            letter-spacing: 1px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-            gap: 12px;
-        }
-
-        .sat-modal-link {
-            color: var(--fg-strong);
-            text-decoration: none;
-            border-bottom: 1px solid var(--hairline-strong);
-            padding-bottom: 2px;
-        }
-
-        /* =========================================================
-           FULL-SCREEN INDEX / LIBRARY MATRIX DRAWER
+           INDEX / LIBRARY DRAWER
         ========================================================= */
         .archive-drawer {
             position: fixed;
             inset: 0;
-            z-index: 120;
+            z-index: 100;
             background-color: var(--drawer-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 28px 40px;
+            padding: 24px 40px;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -1007,7 +596,7 @@
             color: var(--fg);
             font-family: var(--mono);
             font-size: 11px;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             padding: 7px 14px;
             cursor: pointer;
@@ -1022,20 +611,12 @@
         }
 
         .drawer-body {
-            max-width: 1160px;
+            max-width: 1080px;
             width: 100%;
-            margin: 36px auto;
+            margin: 40px auto;
             display: flex;
             flex-direction: column;
             gap: 32px;
-        }
-
-        .drawer-intro {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 20px;
-            flex-wrap: wrap;
         }
 
         .drawer-heading {
@@ -1043,22 +624,16 @@
             font-weight: 400;
             letter-spacing: 2px;
             text-transform: uppercase;
-        }
-
-        .drawer-summary {
-            font-size: 11px;
             color: var(--fg-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
 
-        .drawer-matrix {
+        .drawer-columns {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 36px;
         }
 
-        .drawer-col {
+        .drawer-volume {
             border-top: 1px solid var(--hairline-strong);
             padding-top: 16px;
             display: flex;
@@ -1066,22 +641,20 @@
             gap: 14px;
         }
 
-        .drawer-col-code {
-            font-size: 10px;
-            letter-spacing: 1.4px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-        }
-
-        .drawer-col-title {
+        .drawer-vol-title {
             font-size: 14px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: var(--fg-strong);
+            color: var(--fg);
             text-decoration: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .drawer-vol-sub {
+            font-size: 11px;
+            color: var(--fg-muted);
         }
 
         .drawer-works {
@@ -1094,23 +667,15 @@
         }
 
         .drawer-work-link {
-            width: 100%;
-            appearance: none;
-            background: none;
-            border: none;
-            text-align: left;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
             padding: 10px 6px;
             color: var(--fg);
             text-decoration: none;
-            font-family: var(--mono);
-            font-size: 10.5px;
-            letter-spacing: 0.7px;
+            font-size: 11px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            cursor: pointer;
             transition: background-color 0.16s ease, color 0.16s ease, padding-left 0.2s var(--ease-swiss);
         }
 
@@ -1127,51 +692,27 @@
             justify-content: space-between;
             align-items: center;
             font-size: 10px;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             color: var(--fg-muted);
             text-transform: uppercase;
             padding-top: 16px;
             border-top: 1px solid var(--hairline);
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
-        /* =========================================================
-           RESPONSIVE & REDUCED MOTION
-        ========================================================= */
-        @media (max-width: 1024px) {
-            .drawer-matrix {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .services-stage {
-                padding: 84px 48px;
-                overflow-y: auto;
-                align-items: flex-start;
-            }
-            .services-graph-box {
-                height: auto;
-                display: grid;
+        @media (max-width: 900px) {
+            .drawer-columns {
                 grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            .services-edges {
-                display: none;
-            }
-            .service-node,
-            .service-hub {
-                position: static;
-                transform: none;
-                width: 100%;
+                gap: 28px;
             }
         }
 
         @media (max-width: 768px) {
             header,
-            footer {
-                padding: 14px 20px;
-            }
-            .hud-readout {
-                display: none;
+            footer,
+            .archive-drawer {
+                padding: 16px 20px;
             }
             footer {
                 flex-direction: column;
@@ -1179,19 +720,7 @@
             }
             .footer-controls {
                 order: -1;
-                gap: 12px;
-            }
-            .edge-nav {
-                padding: 12px 7px;
-                font-size: 10px;
-            }
-            .edge-nav--right { right: 8px; }
-            .edge-nav--left { left: 8px; }
-            .drawer-matrix {
-                grid-template-columns: 1fr;
-            }
-            .archive-drawer {
-                padding: 20px;
+                gap: 14px;
             }
         }
 
@@ -1202,504 +731,152 @@
                 transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;
             }
+            .book-tilt {
+                transform: none !important;
+            }
+            .fan-page {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="arch-grid" aria-hidden="true"></div>
-
-    <div class="hud-frame" aria-hidden="true">
-        <span class="hud-crosshair tl"></span>
-        <span class="hud-crosshair tr"></span>
-        <span class="hud-crosshair bl"></span>
-        <span class="hud-crosshair br"></span>
-    </div>
+    <span class="hud-crosshair tl" aria-hidden="true"></span>
+    <span class="hud-crosshair tr" aria-hidden="true"></span>
+    <span class="hud-crosshair bl" aria-hidden="true"></span>
+    <span class="hud-crosshair br" aria-hidden="true"></span>
 
     <header>
         <span class="brand-mark">GUSTAV PREGMARK</span>
-        <div class="header-right">
-            <span class="hud-readout" id="hudStatus">PROJECTS // ZOOM 1.00X // X:0000 Y:0000</span>
-            <button type="button" class="index-trigger" id="indexToggle" aria-expanded="false" aria-controls="archiveDrawer">
-                <span>INDEX / LIBRARY</span>
-                <span class="index-plus" aria-hidden="true">+</span>
-            </button>
-        </div>
+        <button type="button" class="index-trigger" id="indexToggle" aria-expanded="false" aria-controls="archiveDrawer">
+            <span>INDEX / LIBRARY</span>
+            <span class="index-plus" aria-hidden="true">+</span>
+        </button>
     </header>
 
-    <!-- Edge Horizontal View Controls -->
-    <button type="button" class="edge-nav edge-nav--right" id="toServicesBtn" aria-label="Switch to Services view">
-        SERVICES →
-    </button>
-    <button type="button" class="edge-nav edge-nav--left" id="toProjectsBtn" aria-label="Switch to Projects view">
-        ← PROJECTS
-    </button>
+    <div class="view-watermark" aria-hidden="true">PROJECTS</div>
 
-    <!-- Horizontal 2-View Track -->
-    <main class="views-track" id="viewsTrack">
+    <main class="graph-viewport" id="graphViewport" aria-label="Projects Archive">
+        <div class="graph-world" id="graphWorld">
+            <svg class="graph-edges" id="graphEdges" viewBox="0 0 1200 760" aria-hidden="true"></svg>
 
-        <!-- =====================================================
-             VIEW 1: PROJECTS (SPATIAL PAN/ZOOM NODE GRAPH)
-        ===================================================== -->
-        <section class="view-panel" id="projectsView" aria-label="Projects Archive Graph">
-            <div class="view-watermark" aria-hidden="true">PROJECTS</div>
+            <div class="graph-nodes" id="graphNodes">
 
-            <div class="graph-viewport" id="graphViewport">
-                <div class="graph-world" id="graphWorld">
-
-                    <!-- Dynamic 1px SVG Edges + Micro-labels -->
-                    <svg class="graph-edges" id="graphEdges" viewBox="0 0 1400 920" aria-hidden="true"></svg>
-
-                    <!-- Floating Anchor & Satellite Cards -->
-                    <div class="graph-nodes" id="graphNodes">
-
-                        <!-- PRIMARY NODE 1: INDUSTRIAL DESIGN -->
-                        <a
-                            href="portfoliodesign.html"
-                            class="arch-node arch-node--primary"
-                            id="node-vol1"
-                            data-group="vol1"
-                            data-x="360"
-                            data-y="320"
-                            data-phase="0.2"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">01 // VOL.01</span>
-                                <span>ARCHIVE</span>
+                <!-- Magazine 1: Industrial Design -->
+                <a
+                    href="portfoliodesign.html"
+                    class="magazine-node"
+                    id="mag-1"
+                    data-x="230"
+                    data-y="395"
+                    data-phase="0.2"
+                >
+                    <div class="book-tilt">
+                        <div class="fan-page fan-page-3" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-2" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-1" aria-hidden="true"></div>
+                        <div class="magazine-cover">
+                            <div class="cover-fallback" aria-hidden="true">
+                                <span class="cover-fallback-label">01</span>
+                                <svg viewBox="0 0 120 120" stroke-width="1">
+                                    <rect x="16" y="16" width="88" height="88" stroke-opacity="0.35"/>
+                                    <circle cx="60" cy="60" r="30"/>
+                                    <line x1="16" y1="60" x2="104" y2="60" stroke-opacity="0.35"/>
+                                    <line x1="60" y1="16" x2="60" y2="104" stroke-opacity="0.35"/>
+                                </svg>
+                                <span class="cover-fallback-label">INDUSTRIAL DESIGN</span>
                             </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>VOL.01</span>
-                                    <svg viewBox="0 0 120 120" stroke-width="1">
-                                        <rect x="14" y="14" width="92" height="92" stroke-opacity="0.35"/>
-                                        <circle cx="60" cy="60" r="32"/>
-                                        <line x1="14" y1="60" x2="106" y2="60" stroke-opacity="0.35"/>
-                                        <line x1="60" y1="14" x2="60" y2="106" stroke-opacity="0.35"/>
-                                    </svg>
-                                    <span>INDUSTRIAL DESIGN</span>
-                                </div>
-                                <img src="images/1_2x.webp" alt="Portfolio Design Cover">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">INDUSTRIAL DESIGN</span>
-                                <span class="node-type">Portfolio</span>
-                            </div>
-                        </a>
-
-                        <!-- SATELLITES FOR VOL.01 -->
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol1-s1"
-                            data-group="vol1"
-                            data-x="130"
-                            data-y="185"
-                            data-phase="1.3"
-                            data-src="images/3_2x.webp"
-                            data-caption="01 // INDUSTRIAL DESIGN — PLATE 03"
-                            data-parent-href="portfoliodesign.html"
-                            data-parent-label="OPEN INDUSTRIAL DESIGN"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">01.A</span>
-                                <span>PLATE 03</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>03_2X</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <rect x="18" y="18" width="64" height="64"/>
-                                        <line x1="18" y1="82" x2="82" y2="18" stroke-opacity="0.4"/>
-                                    </svg>
-                                    <span>STEEL PALATE</span>
-                                </div>
-                                <img src="images/3_2x.webp" alt="Industrial Design Spread 03">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">STEEL PALATE</span>
-                                <span class="node-type">3_2x</span>
-                            </div>
-                        </button>
-
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol1-s2"
-                            data-group="vol1"
-                            data-x="155"
-                            data-y="495"
-                            data-phase="2.4"
-                            data-src="images/7_2x.webp"
-                            data-caption="01 // INDUSTRIAL DESIGN — PLATE 07"
-                            data-parent-href="portfoliodesign.html"
-                            data-parent-label="OPEN INDUSTRIAL DESIGN"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">01.B</span>
-                                <span>PLATE 07</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>07_2X</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <circle cx="50" cy="50" r="28"/>
-                                        <circle cx="50" cy="50" r="10" stroke-dasharray="2 2"/>
-                                    </svg>
-                                    <span>IKU 01</span>
-                                </div>
-                                <img src="images/7_2x.webp" alt="Industrial Design Spread 07">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">IKU 01</span>
-                                <span class="node-type">7_2x</span>
-                            </div>
-                        </button>
-
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol1-s3"
-                            data-group="vol1"
-                            data-x="455"
-                            data-y="135"
-                            data-phase="3.5"
-                            data-src="images/14_2x.webp"
-                            data-caption="01 // INDUSTRIAL DESIGN — PLATE 14"
-                            data-parent-href="portfoliodesign.html"
-                            data-parent-label="OPEN INDUSTRIAL DESIGN"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">01.C</span>
-                                <span>PLATE 14</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>14_2X</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <polygon points="50,16 84,78 16,78"/>
-                                        <line x1="50" y1="16" x2="50" y2="78" stroke-opacity="0.4"/>
-                                    </svg>
-                                    <span>VORTEX SYSTEMS</span>
-                                </div>
-                                <img src="images/14_2x.webp" alt="Industrial Design Spread 14">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">VORTEX SYSTEMS</span>
-                                <span class="node-type">14_2x</span>
-                            </div>
-                        </button>
-
-                        <!-- PRIMARY NODE 2: ART PORTFOLIO -->
-                        <a
-                            href="artportfolio.html"
-                            class="arch-node arch-node--primary"
-                            id="node-vol2"
-                            data-group="vol2"
-                            data-x="725"
-                            data-y="610"
-                            data-phase="0.9"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">02 // VOL.02</span>
-                                <span>MONOGRAPH</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>VOL.02</span>
-                                    <svg viewBox="0 0 120 120" stroke-width="1">
-                                        <rect x="22" y="18" width="76" height="84" stroke-opacity="0.35"/>
-                                        <path d="M30 92 C44 42, 76 42, 90 92"/>
-                                        <circle cx="60" cy="38" r="10"/>
-                                    </svg>
-                                    <span>ART PORTFOLIO</span>
-                                </div>
-                                <img src="images-art/art-1_2x.webp" alt="Art Portfolio Cover">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">ART PORTFOLIO</span>
-                                <span class="node-type">Fine Arts</span>
-                            </div>
-                        </a>
-
-                        <!-- SATELLITES FOR VOL.02 -->
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol2-s1"
-                            data-group="vol2"
-                            data-x="465"
-                            data-y="745"
-                            data-phase="2.1"
-                            data-src="images-art/art-2_2x.webp"
-                            data-caption="02 // ART PORTFOLIO — STUDY 02"
-                            data-parent-href="artportfolio.html"
-                            data-parent-label="OPEN ART PORTFOLIO"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">02.A</span>
-                                <span>STUDY 02</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>ART-2</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <path d="M20 75 Q50 20 80 75"/>
-                                        <line x1="20" y1="75" x2="80" y2="75" stroke-opacity="0.4"/>
-                                    </svg>
-                                    <span>FINE ARTS</span>
-                                </div>
-                                <img src="images-art/art-2_2x.webp" alt="Art Portfolio Spread 02">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">SURFACE STUDY</span>
-                                <span class="node-type">art-2</span>
-                            </div>
-                        </button>
-
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol2-s2"
-                            data-group="vol2"
-                            data-x="975"
-                            data-y="745"
-                            data-phase="4.1"
-                            data-src="images-art/art-3_2x.webp"
-                            data-caption="02 // ART PORTFOLIO — STUDY 03"
-                            data-parent-href="artportfolio.html"
-                            data-parent-label="OPEN ART PORTFOLIO"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">02.B</span>
-                                <span>STUDY 03</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>ART-3</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <rect x="26" y="20" width="48" height="60"/>
-                                        <circle cx="50" cy="50" r="14"/>
-                                    </svg>
-                                    <span>MONOCHROME</span>
-                                </div>
-                                <img src="images-art/art-3_2x.webp" alt="Art Portfolio Spread 03">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">MONOCHROME</span>
-                                <span class="node-type">art-3</span>
-                            </div>
-                        </button>
-
-                        <!-- PRIMARY NODE 3: PASTA MAGAZINE -->
-                        <a
-                            href="https://pasta-magazine.vercel.app/"
-                            class="arch-node arch-node--primary"
-                            id="node-vol3"
-                            data-group="vol3"
-                            data-x="1055"
-                            data-y="325"
-                            data-phase="1.7"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">03 // VOL.03</span>
-                                <span>PPE01</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>VOL.03</span>
-                                    <svg viewBox="0 0 120 120" stroke-width="1">
-                                        <ellipse cx="60" cy="34" rx="34" ry="11"/>
-                                        <ellipse cx="60" cy="86" rx="34" ry="11"/>
-                                        <line x1="26" y1="34" x2="26" y2="86"/>
-                                        <line x1="94" y1="34" x2="94" y2="86"/>
-                                        <line x1="60" y1="45" x2="60" y2="97" stroke-opacity="0.4"/>
-                                    </svg>
-                                    <span>PASTA MAGAZINE</span>
-                                </div>
-                                <img src="images-pasta/pasta-cover.webp" alt="Pasta Magazine Cover">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">PASTA MAGAZINE</span>
-                                <span class="node-type">Food Design</span>
-                            </div>
-                        </a>
-
-                        <!-- SATELLITES FOR VOL.03 -->
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol3-s1"
-                            data-group="vol3"
-                            data-x="885"
-                            data-y="135"
-                            data-phase="2.8"
-                            data-src="images-pasta/pasta-1.webp"
-                            data-caption="03 // PASTA MAGAZINE — PPE01 SPREAD 01"
-                            data-parent-href="https://pasta-magazine.vercel.app/"
-                            data-parent-label="LAUNCH PASTA MAGAZINE"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">03.A</span>
-                                <span>PPE01</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>PASTA-1</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <ellipse cx="50" cy="50" rx="28" ry="18"/>
-                                        <ellipse cx="50" cy="50" rx="12" ry="7" stroke-dasharray="2 2"/>
-                                    </svg>
-                                    <span>DIE GEOMETRY</span>
-                                </div>
-                                <img src="images-pasta/pasta-1.webp" alt="Pasta Magazine Spread 01">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">DIE GEOMETRY</span>
-                                <span class="node-type">pasta-1</span>
-                            </div>
-                        </button>
-
-                        <button
-                            type="button"
-                            class="arch-node arch-node--satellite"
-                            id="node-vol3-s2"
-                            data-group="vol3"
-                            data-x="1285"
-                            data-y="475"
-                            data-phase="4.9"
-                            data-src="images-pasta/pasta-2.webp"
-                            data-caption="03 // PASTA MAGAZINE — PPE01 SPREAD 02"
-                            data-parent-href="https://pasta-magazine.vercel.app/"
-                            data-parent-label="LAUNCH PASTA MAGAZINE"
-                        >
-                            <div class="node-head">
-                                <span class="node-code">03.B</span>
-                                <span>ISSUE 01</span>
-                            </div>
-                            <div class="node-media">
-                                <div class="plate-fallback" aria-hidden="true">
-                                    <span>PASTA-2</span>
-                                    <svg viewBox="0 0 100 100" stroke-width="1">
-                                        <path d="M22 65 C35 30, 65 30, 78 65"/>
-                                        <path d="M22 45 C35 75, 65 75, 78 45" stroke-opacity="0.45"/>
-                                    </svg>
-                                    <span>EXTRUSION</span>
-                                </div>
-                                <img src="images-pasta/pasta-2.webp" alt="Pasta Magazine Spread 02">
-                            </div>
-                            <div class="node-foot">
-                                <span class="node-title">EXTRUSION</span>
-                                <span class="node-type">pasta-2</span>
-                            </div>
-                        </button>
-
+                            <img src="images/1_2x.webp" alt="Portfolio Design Cover">
+                        </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             VIEW 2: SERVICES (HORIZONTAL SLIDE TO THE RIGHT)
-        ===================================================== -->
-        <section class="view-panel" id="servicesView" aria-label="Design Services">
-            <div class="view-watermark" aria-hidden="true">SERVICES</div>
-
-            <div class="services-stage">
-                <div class="services-graph-box" id="servicesGraphBox">
-                    <svg class="services-edges" viewBox="0 0 1080 540" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="18%" y1="22%" x2="50%" y2="50%" class="graph-edge-line"/>
-                        <line x1="82%" y1="22%" x2="50%" y2="50%" class="graph-edge-line"/>
-                        <line x1="18%" y1="78%" x2="50%" y2="50%" class="graph-edge-line"/>
-                        <line x1="82%" y1="78%" x2="50%" y2="50%" class="graph-edge-line"/>
-                        <line x1="18%" y1="22%" x2="82%" y2="22%" class="graph-edge-line is-cross"/>
-                        <line x1="18%" y1="78%" x2="82%" y2="78%" class="graph-edge-line is-cross"/>
-                    </svg>
-
-                    <article class="service-node service-node--1">
-                        <span class="service-code">01 // INDUSTRIAL &amp; PRODUCT DESIGN</span>
-                        <h2 class="service-title">Objects, Hardware &amp; Systems</h2>
-                        <p class="service-desc">End-to-end physical product development from initial ergonomic research and form studies to DFM-ready production hardware.</p>
-                        <span class="service-tags">Hardware · Flatware · Consumer Objects</span>
-                    </article>
-
-                    <article class="service-node service-node--2">
-                        <span class="service-code">02 // CULINARY TOOLS &amp; FOOD DESIGN</span>
-                        <h2 class="service-title">Gastronomic Instruments &amp; Dies</h2>
-                        <p class="service-desc">Custom extrusion dies, table vessels, and culinary systems bridging precision metallurgy with sensory food architecture.</p>
-                        <span class="service-tags">PPE01 · Bronze Dies · Tableware</span>
-                    </article>
-
-                    <div class="service-hub">
-                        <span class="service-code">STUDIO PRACTICE // STOCKHOLM</span>
-                        <h2 class="service-title">Direct Inquiries &amp; Commissions</h2>
-                        <a href="mailto:gustav@pregmark.com" class="contact-btn" id="contactMailBtn">gustav@pregmark.com ↗</a>
-                        <button type="button" class="copy-email-btn" id="copyEmailBtn">[ COPY EMAIL ADDRESS ]</button>
+                    <div class="magazine-info">
+                        <span class="magazine-title">INDUSTRIAL DESIGN</span>
+                        <span class="magazine-type">Portfolio</span>
                     </div>
+                </a>
 
-                    <article class="service-node service-node--3">
-                        <span class="service-code">03 // PARAMETRIC CAD &amp; PROTOTYPING</span>
-                        <h2 class="service-title">Algorithmic Geometry &amp; Testing</h2>
-                        <p class="service-desc">Computational surface modeling, custom Grasshopper/CAD pipelines, rapid CNC machining, and iterative physical prototyping.</p>
-                        <span class="service-tags">Parametric CAD · CNC · Rapid Tooling</span>
-                    </article>
+                <!-- Magazine 2: Art Portfolio -->
+                <a
+                    href="artportfolio.html"
+                    class="magazine-node"
+                    id="mag-2"
+                    data-x="600"
+                    data-y="325"
+                    data-phase="2.1"
+                >
+                    <div class="book-tilt">
+                        <div class="fan-page fan-page-3" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-2" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-1" aria-hidden="true"></div>
+                        <div class="magazine-cover">
+                            <div class="cover-fallback" aria-hidden="true">
+                                <span class="cover-fallback-label">02</span>
+                                <svg viewBox="0 0 120 120" stroke-width="1">
+                                    <rect x="24" y="16" width="72" height="88" stroke-opacity="0.35"/>
+                                    <path d="M32 92 C46 44, 74 44, 88 92"/>
+                                    <circle cx="60" cy="38" r="10"/>
+                                </svg>
+                                <span class="cover-fallback-label">ART PORTFOLIO</span>
+                            </div>
+                            <img src="images-art/art-1_2x.webp" alt="Art Portfolio Cover">
+                        </div>
+                    </div>
+                    <div class="magazine-info">
+                        <span class="magazine-title">ART PORTFOLIO</span>
+                        <span class="magazine-type">Fine Arts</span>
+                    </div>
+                </a>
 
-                    <article class="service-node service-node--4">
-                        <span class="service-code">04 // CMF &amp; MATERIAL STRATEGY</span>
-                        <h2 class="service-title">Tactile Surfaces &amp; Finishes</h2>
-                        <p class="service-desc">Material specification, stainless and brushed metal treatment, sustainable polymer selection, and cohesive visual identity systems.</p>
-                        <span class="service-tags">Metallurgy · Surface Spec · Editorial</span>
-                    </article>
-                </div>
+                <!-- Magazine 3: Pasta Magazine -->
+                <a
+                    href="https://pasta-magazine.vercel.app/"
+                    class="magazine-node"
+                    id="mag-3"
+                    data-x="970"
+                    data-y="410"
+                    data-phase="4.0"
+                >
+                    <div class="book-tilt">
+                        <div class="fan-page fan-page-3" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-2" aria-hidden="true"></div>
+                        <div class="fan-page fan-page-1" aria-hidden="true"></div>
+                        <div class="magazine-cover">
+                            <div class="cover-fallback" aria-hidden="true">
+                                <span class="cover-fallback-label">03</span>
+                                <svg viewBox="0 0 120 120" stroke-width="1">
+                                    <ellipse cx="60" cy="34" rx="34" ry="11"/>
+                                    <ellipse cx="60" cy="86" rx="34" ry="11"/>
+                                    <line x1="26" y1="34" x2="26" y2="86"/>
+                                    <line x1="94" y1="34" x2="94" y2="86"/>
+                                </svg>
+                                <span class="cover-fallback-label">PASTA MAGAZINE</span>
+                            </div>
+                            <img src="images-pasta/pasta-cover.webp" alt="Pasta Magazine Cover">
+                        </div>
+                    </div>
+                    <div class="magazine-info">
+                        <span class="magazine-title">PASTA MAGAZINE</span>
+                        <span class="magazine-type">Food Design</span>
+                    </div>
+                </a>
+
             </div>
-        </section>
-
+        </div>
     </main>
 
     <footer>
         <span class="footer-meta">© 2026</span>
         <div class="footer-controls">
             <button type="button" class="ctrl-btn" id="soundToggle" aria-pressed="false">[ SOUND: OFF ]</button>
-            <button type="button" class="ctrl-btn" id="themeToggle" aria-pressed="false">[ THEME: DARK ]</button>
+            <button type="button" class="ctrl-btn" id="themeToggle" aria-pressed="false">[ THEME: LIGHT ]</button>
             <button type="button" class="ctrl-btn" id="resetViewBtn">[ RESET VIEW ]</button>
         </div>
         <span class="footer-meta">All Rights Reserved</span>
     </footer>
 
-    <!-- Satellite Image Preview Modal -->
-    <div
-        class="sat-modal"
-        id="satModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="satModalCaption"
-        aria-hidden="true"
-    >
-        <div class="sat-modal-card">
-            <div class="sat-modal-head">
-                <span id="satModalCaption">ARCHIVE PLATE</span>
-                <button type="button" class="sat-modal-close" id="satModalClose">[ CLOSE / ESC ]</button>
-            </div>
-            <div class="sat-modal-media">
-                <div class="plate-fallback" aria-hidden="true">
-                    <span>ARCHIVAL SPREAD PREVIEW</span>
-                    <svg viewBox="0 0 120 120" stroke-width="1">
-                        <rect x="14" y="14" width="92" height="92" stroke-opacity="0.35"/>
-                        <circle cx="60" cy="60" r="28"/>
-                        <line x1="14" y1="60" x2="106" y2="60" stroke-opacity="0.3"/>
-                        <line x1="60" y1="14" x2="60" y2="106" stroke-opacity="0.3"/>
-                    </svg>
-                    <span id="satModalFallbackName">PLATE</span>
-                </div>
-                <img src="" alt="Archival spread preview" id="satModalImg">
-            </div>
-            <div class="sat-modal-foot">
-                <span id="satModalPath">PATH</span>
-                <a href="#" class="sat-modal-link" id="satModalParentLink">OPEN VOLUME ↗</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Full-Screen Archival Index / Library Matrix -->
+    <!-- Full-Screen Index / Library Drawer -->
     <aside
         class="archive-drawer"
         id="archiveDrawer"
@@ -1714,18 +891,15 @@
         </div>
 
         <div class="drawer-body">
-            <div class="drawer-intro">
-                <h2 class="drawer-heading" id="drawerHeading">Archival Index Matrix</h2>
-                <span class="drawer-summary">03 Volumes · 04 Services · Edition 2026</span>
-            </div>
+            <h2 class="drawer-heading" id="drawerHeading">Index / Library</h2>
 
-            <div class="drawer-matrix">
-                <section class="drawer-col">
-                    <span class="drawer-col-code">01 // INDUSTRIAL DESIGN</span>
-                    <a href="portfoliodesign.html" class="drawer-col-title">
-                        <span>Portfolio</span>
+            <div class="drawer-columns">
+                <section class="drawer-volume">
+                    <a href="portfoliodesign.html" class="drawer-vol-title">
+                        <span>Industrial Design</span>
                         <span aria-hidden="true">↗</span>
                     </a>
+                    <span class="drawer-vol-sub">Portfolio</span>
                     <ul class="drawer-works">
                         <li><a href="portfoliodesign.html" class="drawer-work-link"><span>01 / About &amp; CV</span><span>↗</span></a></li>
                         <li><a href="portfoliodesign.html" class="drawer-work-link"><span>03 / Steel Palate Series</span><span>↗</span></a></li>
@@ -1735,53 +909,32 @@
                     </ul>
                 </section>
 
-                <section class="drawer-col">
-                    <span class="drawer-col-code">02 // ART PORTFOLIO</span>
-                    <a href="artportfolio.html" class="drawer-col-title">
-                        <span>Fine Arts</span>
+                <section class="drawer-volume">
+                    <a href="artportfolio.html" class="drawer-vol-title">
+                        <span>Art Portfolio</span>
                         <span aria-hidden="true">↗</span>
                     </a>
+                    <span class="drawer-vol-sub">Fine Arts</span>
                     <ul class="drawer-works">
-                        <li><a href="artportfolio.html" class="drawer-work-link"><span>01 / Fine Arts Collection</span><span>↗</span></a></li>
-                        <li><a href="artportfolio.html" class="drawer-work-link"><span>02 / Material Studies</span><span>↗</span></a></li>
-                        <li><a href="artportfolio.html" class="drawer-work-link"><span>03 / Monochrome Plates</span><span>↗</span></a></li>
-                        <li><a href="artportfolio.html" class="drawer-work-link"><span>04 / Spatial Works</span><span>↗</span></a></li>
+                        <li><a href="artportfolio.html" class="drawer-work-link"><span>Fine Arts Collection</span><span>↗</span></a></li>
                     </ul>
                 </section>
 
-                <section class="drawer-col">
-                    <span class="drawer-col-code">03 // PASTA MAGAZINE</span>
-                    <a href="https://pasta-magazine.vercel.app/" class="drawer-col-title">
-                        <span>Food Design</span>
+                <section class="drawer-volume">
+                    <a href="https://pasta-magazine.vercel.app/" class="drawer-vol-title">
+                        <span>Pasta Magazine</span>
                         <span aria-hidden="true">↗</span>
                     </a>
+                    <span class="drawer-vol-sub">Food Design</span>
                     <ul class="drawer-works">
-                        <li><a href="https://pasta-magazine.vercel.app/" class="drawer-work-link"><span>01 / PPE01 Pasta Engine</span><span>↗</span></a></li>
-                        <li><a href="https://pasta-magazine.vercel.app/" class="drawer-work-link"><span>02 / Die Geometries</span><span>↗</span></a></li>
-                        <li><a href="https://pasta-magazine.vercel.app/" class="drawer-work-link"><span>03 / Sauce Topology</span><span>↗</span></a></li>
-                        <li><a href="https://pasta-magazine.vercel.app/" class="drawer-work-link"><span>04 / Issue 01 Publication</span><span>↗</span></a></li>
-                    </ul>
-                </section>
-
-                <section class="drawer-col">
-                    <span class="drawer-col-code">04 // STUDIO SERVICES</span>
-                    <button type="button" class="drawer-work-link" id="drawerGoServices" style="padding-left:0;border-bottom:1px solid var(--hairline);">
-                        <span>Open Services View</span>
-                        <span>→</span>
-                    </button>
-                    <ul class="drawer-works">
-                        <li><button type="button" class="drawer-work-link drawer-service-jump"><span>01 / Industrial Design</span><span>→</span></button></li>
-                        <li><button type="button" class="drawer-work-link drawer-service-jump"><span>02 / Culinary Tools</span><span>→</span></button></li>
-                        <li><button type="button" class="drawer-work-link drawer-service-jump"><span>03 / Parametric CAD</span><span>→</span></button></li>
-                        <li><button type="button" class="drawer-work-link drawer-service-jump"><span>04 / CMF Strategy</span><span>→</span></button></li>
-                        <li><a href="mailto:gustav@pregmark.com" class="drawer-work-link"><span>gustav@pregmark.com</span><span>↗</span></a></li>
+                        <li><a href="https://pasta-magazine.vercel.app/" class="drawer-work-link"><span>PPE01 Parametric Pasta Engine</span><span>↗</span></a></li>
                     </ul>
                 </section>
             </div>
         </div>
 
         <div class="drawer-footer">
-            <span>WHEEL TO ZOOM · DRAG CANVAS TO PAN · ARROWS TO SWITCH VIEW</span>
+            <span>SCROLL TO ZOOM · DRAG TO PAN</span>
             <span>PRESS [ ESC ] TO CLOSE</span>
         </div>
     </aside>
@@ -1792,57 +945,42 @@
 
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const body = document.body;
-            const hudStatus = document.getElementById('hudStatus');
             const graphViewport = document.getElementById('graphViewport');
             const graphWorld = document.getElementById('graphWorld');
             const graphEdgesSvg = document.getElementById('graphEdges');
             const graphNodesEl = document.getElementById('graphNodes');
-            const nodes = Array.from(document.querySelectorAll('.arch-node'));
-            const toServicesBtn = document.getElementById('toServicesBtn');
-            const toProjectsBtn = document.getElementById('toProjectsBtn');
+            const nodeEls = Array.from(document.querySelectorAll('.magazine-node'));
             const soundToggle = document.getElementById('soundToggle');
             const themeToggle = document.getElementById('themeToggle');
             const resetViewBtn = document.getElementById('resetViewBtn');
             const indexToggle = document.getElementById('indexToggle');
             const archiveDrawer = document.getElementById('archiveDrawer');
             const drawerClose = document.getElementById('drawerClose');
-            const satModal = document.getElementById('satModal');
-            const satModalImg = document.getElementById('satModalImg');
-            const satModalCaption = document.getElementById('satModalCaption');
-            const satModalPath = document.getElementById('satModalPath');
-            const satModalFallbackName = document.getElementById('satModalFallbackName');
-            const satModalParentLink = document.getElementById('satModalParentLink');
-            const satModalClose = document.getElementById('satModalClose');
-            const copyEmailBtn = document.getElementById('copyEmailBtn');
-            const contactMailBtn = document.getElementById('contactMailBtn');
-            const drawerGoServices = document.getElementById('drawerGoServices');
-            const drawerServiceJumps = Array.from(document.querySelectorAll('.drawer-service-jump'));
+            const drawerLinks = Array.from(document.querySelectorAll('.drawer-work-link, .drawer-vol-title'));
 
             /* =========================================================
-               1. RESILIENT IMAGE FALLBACKS
+               1. RESILIENT COVER IMAGE HANDLER
             ========================================================= */
-            function bindResilientImg(img) {
+            nodeEls.forEach((node) => {
+                const img = node.querySelector('.magazine-cover img');
                 if (!img) return;
                 img.addEventListener('error', () => img.classList.add('img-missing'));
                 img.addEventListener('load', () => img.classList.remove('img-missing'));
                 if (img.complete && img.naturalWidth === 0) {
                     img.classList.add('img-missing');
                 }
-            }
-            document.querySelectorAll('.node-media img').forEach(bindResilientImg);
-            bindResilientImg(satModalImg);
+            });
 
             /* =========================================================
-               2. TACTILE WEB AUDIO ENGINE
+               2. TACTILE WEB AUDIO FEEDBACK
             ========================================================= */
             const AudioEngine = (() => {
                 let ctx = null;
-                let noiseBuffer = null;
                 let enabled = false;
                 let lastZoomTick = 0;
 
                 try {
-                    enabled = localStorage.getItem('gp_node_sound') === 'on';
+                    enabled = localStorage.getItem('gp_clean_sound') === 'on';
                 } catch (_) {
                     enabled = false;
                 }
@@ -1856,19 +994,13 @@
                     if (ctx.state === 'suspended') {
                         ctx.resume().catch(() => {});
                     }
-                    if (!noiseBuffer && ctx) {
-                        const len = Math.floor(ctx.sampleRate * 0.14);
-                        noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
-                        const data = noiseBuffer.getChannelData(0);
-                        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-                    }
                     return ctx;
                 }
 
-                function tick(freq = 920, dur = 0.014, vol = 0.035) {
+                function tick(freq = 920, dur = 0.014, vol = 0.032) {
                     if (!enabled) return;
                     const ac = ensureContext();
-                    if (!ac || !noiseBuffer) return;
+                    if (!ac) return;
                     const now = ac.currentTime;
 
                     const osc = ac.createOscillator();
@@ -1888,37 +1020,9 @@
 
                 function zoomTick() {
                     const nowMs = performance.now();
-                    if (nowMs - lastZoomTick < 65) return;
+                    if (nowMs - lastZoomTick < 75) return;
                     lastZoomTick = nowMs;
-                    tick(1350, 0.009, 0.02);
-                }
-
-                function sweep(highToLow = false) {
-                    if (!enabled) return;
-                    const ac = ensureContext();
-                    if (!ac || !noiseBuffer) return;
-                    const now = ac.currentTime;
-
-                    const src = ac.createBufferSource();
-                    src.buffer = noiseBuffer;
-
-                    const filter = ac.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.frequency.setValueAtTime(highToLow ? 2200 : 850, now);
-                    filter.frequency.exponentialRampToValueAtTime(highToLow ? 750 : 2400, now + 0.1);
-                    filter.Q.value = 1.4;
-
-                    const g = ac.createGain();
-                    g.gain.setValueAtTime(0.0001, now);
-                    g.gain.linearRampToValueAtTime(0.048, now + 0.015);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-
-                    src.connect(filter);
-                    filter.connect(g);
-                    g.connect(ac.destination);
-                    src.start(now);
-                    src.stop(now + 0.12);
-                    tick(640, 0.02, 0.045);
+                    tick(1280, 0.009, 0.018);
                 }
 
                 function syncBtn() {
@@ -1929,134 +1033,92 @@
 
                 function toggle() {
                     enabled = !enabled;
-                    try { localStorage.setItem('gp_node_sound', enabled ? 'on' : 'off'); } catch (_) {}
+                    try { localStorage.setItem('gp_clean_sound', enabled ? 'on' : 'off'); } catch (_) {}
                     syncBtn();
                     if (enabled) {
                         ensureContext();
-                        tick(720, 0.02, 0.05);
+                        tick(720, 0.018, 0.045);
                     }
                 }
 
                 syncBtn();
-                return { toggle, tick, zoomTick, sweep };
+                return { toggle, tick, zoomTick };
             })();
 
             soundToggle.addEventListener('click', () => AudioEngine.toggle());
 
             /* =========================================================
-               3. THEME TOGGLE (DEFAULT DARK #0d0e11 <-> LIGHT #f3f4f6)
+               3. THEME TOGGLE (LIGHT #f3f4f6 DEFAULT <-> DARK #111111)
             ========================================================= */
-            function applyTheme(isLight, persist = true) {
-                body.classList.toggle('light-theme', isLight);
-                themeToggle.textContent = isLight ? '[ THEME: LIGHT ]' : '[ THEME: DARK ]';
-                themeToggle.setAttribute('aria-pressed', String(isLight));
-                themeToggle.classList.toggle('is-on', isLight);
+            function applyTheme(isDark, persist = true) {
+                body.classList.toggle('dark-theme', isDark);
+                themeToggle.textContent = isDark ? '[ THEME: DARK ]' : '[ THEME: LIGHT ]';
+                themeToggle.setAttribute('aria-pressed', String(isDark));
+                themeToggle.classList.toggle('is-on', isDark);
                 if (persist) {
-                    try { localStorage.setItem('gp_node_theme', isLight ? 'light' : 'dark'); } catch (_) {}
+                    try { localStorage.setItem('gp_clean_theme', isDark ? 'dark' : 'light'); } catch (_) {}
                 }
             }
 
             try {
-                applyTheme(localStorage.getItem('gp_node_theme') === 'light', false);
+                applyTheme(localStorage.getItem('gp_clean_theme') === 'dark', false);
             } catch (_) {
                 applyTheme(false, false);
             }
 
             themeToggle.addEventListener('click', () => {
-                AudioEngine.tick(680, 0.02, 0.045);
-                applyTheme(!body.classList.contains('light-theme'));
+                AudioEngine.tick(680, 0.018, 0.04);
+                applyTheme(!body.classList.contains('dark-theme'));
             });
 
             /* =========================================================
-               4. HORIZONTAL VIEW SWITCH (PROJECTS <-> SERVICES)
+               4. THREE-NODE GRAPH & 1PX ARCHITECTURAL HAIRLINES
             ========================================================= */
-            let currentView = 'projects';
-
-            function setView(viewName) {
-                if (currentView === viewName) return;
-                currentView = viewName;
-                body.classList.toggle('view-services', viewName === 'services');
-                AudioEngine.sweep(viewName === 'projects');
-                updateHudReadout();
-            }
-
-            toServicesBtn.addEventListener('click', () => setView('services'));
-            toProjectsBtn.addEventListener('click', () => setView('projects'));
-
-            /* =========================================================
-               5. SPATIAL NODE GRAPH: EDGES, PAN/ZOOM & ZERO-G DRIFT
-            ========================================================= */
-            const WORLD_W = 1400;
-            const WORLD_H = 920;
+            const WORLD_W = 1200;
+            const WORLD_H = 760;
             const SVG_NS = 'http://www.w3.org/2000/svg';
 
-            const edgeSpecs = [
-                { from: 'node-vol1', to: 'node-vol1-s1', label: '01 // INDUSTRIAL', group: 'vol1', cross: false },
-                { from: 'node-vol1', to: 'node-vol1-s2', label: '01 // INDUSTRIAL', group: 'vol1', cross: false },
-                { from: 'node-vol1', to: 'node-vol1-s3', label: '01 // INDUSTRIAL', group: 'vol1', cross: false },
-
-                { from: 'node-vol2', to: 'node-vol2-s1', label: '02 // FINE ARTS', group: 'vol2', cross: false },
-                { from: 'node-vol2', to: 'node-vol2-s2', label: '02 // FINE ARTS', group: 'vol2', cross: false },
-
-                { from: 'node-vol3', to: 'node-vol3-s1', label: '03 // FOOD DESIGN', group: 'vol3', cross: false },
-                { from: 'node-vol3', to: 'node-vol3-s2', label: '03 // FOOD DESIGN', group: 'vol3', cross: false },
-
-                // Subtle architectural cross-links uniting the archive graph
-                { from: 'node-vol1', to: 'node-vol2', label: 'FORM / ARCHIVE', group: 'bridge-12', cross: true },
-                { from: 'node-vol2', to: 'node-vol3', label: 'SYSTEM / TOOL', group: 'bridge-23', cross: true },
-                { from: 'node-vol1', to: 'node-vol3', label: 'DESIGN / PPE01', group: 'bridge-13', cross: true }
-            ];
-
             const nodeMap = new Map();
-            const nodeStates = nodes.map((el) => {
+            const nodeStates = nodeEls.map((el) => {
                 const state = {
                     el,
                     id: el.id,
-                    group: el.dataset.group,
+                    tiltEl: el.querySelector('.book-tilt'),
                     baseX: parseFloat(el.dataset.x),
                     baseY: parseFloat(el.dataset.y),
                     phase: parseFloat(el.dataset.phase || '0'),
                     x: parseFloat(el.dataset.x),
-                    y: parseFloat(el.dataset.y)
+                    y: parseFloat(el.dataset.y),
+                    active: false,
+                    targetRx: 0,
+                    targetRy: 0,
+                    currRx: 0,
+                    currRy: 0
                 };
                 nodeMap.set(state.id, state);
                 return state;
             });
 
+            const edgeSpecs = [
+                { from: 'mag-1', to: 'mag-2' },
+                { from: 'mag-2', to: 'mag-3' },
+                { from: 'mag-1', to: 'mag-3' }
+            ];
+
             const edgeObjects = edgeSpecs.map((spec) => {
                 const line = document.createElementNS(SVG_NS, 'line');
                 line.classList.add('graph-edge-line');
-                if (spec.cross) line.classList.add('is-cross');
                 graphEdgesSvg.appendChild(line);
 
                 const dotA = document.createElementNS(SVG_NS, 'circle');
-                dotA.setAttribute('r', '2.2');
+                dotA.setAttribute('r', '2');
                 dotA.classList.add('graph-edge-dot');
                 graphEdgesSvg.appendChild(dotA);
 
                 const dotB = document.createElementNS(SVG_NS, 'circle');
-                dotB.setAttribute('r', '2.2');
+                dotB.setAttribute('r', '2');
                 dotB.classList.add('graph-edge-dot');
                 graphEdgesSvg.appendChild(dotB);
-
-                const labelGroup = document.createElementNS(SVG_NS, 'g');
-                labelGroup.classList.add('graph-edge-label-group');
-
-                const pillWidth = spec.label.length * 6.4 + 14;
-                const rect = document.createElementNS(SVG_NS, 'rect');
-                rect.setAttribute('width', String(pillWidth));
-                rect.setAttribute('height', '16');
-                rect.setAttribute('x', String(-pillWidth / 2));
-                rect.setAttribute('y', '-8');
-                rect.classList.add('graph-edge-pill');
-
-                const text = document.createElementNS(SVG_NS, 'text');
-                text.textContent = spec.label;
-                text.classList.add('graph-edge-text');
-
-                labelGroup.appendChild(rect);
-                labelGroup.appendChild(text);
-                graphEdgesSvg.appendChild(labelGroup);
 
                 return {
                     ...spec,
@@ -2064,17 +1126,18 @@
                     toState: nodeMap.get(spec.to),
                     line,
                     dotA,
-                    dotB,
-                    labelGroup
+                    dotB
                 };
             });
 
-            // Camera Pan & Zoom State
+            /* =========================================================
+               5. PAN & ZOOM CAMERA
+            ========================================================= */
             function getDefaultScale() {
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
-                const fit = Math.min((vw - 90) / 1380, (vh - 140) / 860);
-                return Math.max(0.54, Math.min(1.04, fit));
+                const fit = Math.min((vw - 80) / 1140, (vh - 140) / 680);
+                return Math.max(0.55, Math.min(1.06, fit));
             }
 
             const cam = {
@@ -2086,74 +1149,42 @@
                 targetScale: getDefaultScale()
             };
 
-            let pointerWorldX = 0;
-            let pointerWorldY = 0;
-
-            function pad4(n) {
-                const abs = Math.min(9999, Math.abs(Math.round(n)));
-                return (n < 0 ? '-' : '') + String(abs).padStart(4, '0');
-            }
-
-            function updateHudReadout() {
-                if (currentView === 'services') {
-                    hudStatus.textContent = 'SERVICES // 04 OFFERINGS // STOCKHOLM';
-                    return;
-                }
-                hudStatus.textContent = `PROJECTS // ZOOM ${cam.targetScale.toFixed(2)}X // X:${pad4(pointerWorldX)} Y:${pad4(pointerWorldY)}`;
-            }
-
-            function resetCamera(playSound = true) {
+            resetViewBtn.addEventListener('click', () => {
                 const def = getDefaultScale();
                 cam.targetX = 0;
                 cam.targetY = 0;
                 cam.targetScale = def;
-                if (currentView !== 'projects') {
-                    setView('projects');
-                }
-                if (playSound) AudioEngine.sweep(true);
-                updateHudReadout();
-            }
+                AudioEngine.tick(740, 0.02, 0.04);
+            });
 
-            resetViewBtn.addEventListener('click', () => resetCamera(true));
-
-            // Wheel Zoom (0.5x to 2.2x) anchored around cursor
             graphViewport.addEventListener('wheel', (e) => {
-                if (currentView !== 'projects' || drawerOpen || satModalOpen) return;
+                if (drawerOpen) return;
                 e.preventDefault();
 
                 const factor = Math.exp(-e.deltaY * 0.0014);
                 const nextScale = Math.min(2.2, Math.max(0.5, cam.targetScale * factor));
                 if (nextScale === cam.targetScale) return;
 
-                const vw = window.innerWidth * 0.5;
-                const vh = window.innerHeight * 0.5;
-                const cx = e.clientX - vw;
-                const cy = e.clientY - vh;
-
+                const cx = e.clientX - window.innerWidth * 0.5;
+                const cy = e.clientY - window.innerHeight * 0.5;
                 const ratio = nextScale / cam.targetScale;
+
                 cam.targetX = cx - (cx - cam.targetX) * ratio;
                 cam.targetY = cy - (cy - cam.targetY) * ratio;
                 cam.targetScale = nextScale;
 
                 AudioEngine.zoomTick();
-                updateHudReadout();
             }, { passive: false });
 
-            // Drag empty space to pan
             let isDragging = false;
-            let didDragMove = false;
             let dragStartX = 0;
             let dragStartY = 0;
             let camStartX = 0;
             let camStartY = 0;
 
             graphViewport.addEventListener('pointerdown', (e) => {
-                if (e.button !== 0 || currentView !== 'projects') return;
-                // Don't hijack clicks directly on nodes unless user drags significantly
-                if (e.target.closest('.arch-node')) return;
-
+                if (e.button !== 0 || e.target.closest('.magazine-node')) return;
                 isDragging = true;
-                didDragMove = false;
                 dragStartX = e.clientX;
                 dragStartY = e.clientY;
                 camStartX = cam.targetX;
@@ -2163,21 +1194,9 @@
             });
 
             window.addEventListener('pointermove', (e) => {
-                const vw = window.innerWidth * 0.5;
-                const vh = window.innerHeight * 0.5;
-                pointerWorldX = (e.clientX - vw - cam.x) / cam.scale + WORLD_W * 0.5;
-                pointerWorldY = (e.clientY - vh - cam.y) / cam.scale + WORLD_H * 0.5;
-
-                if (isDragging) {
-                    const dx = e.clientX - dragStartX;
-                    const dy = e.clientY - dragStartY;
-                    if (Math.hypot(dx, dy) > 3) didDragMove = true;
-                    cam.targetX = camStartX + dx;
-                    cam.targetY = camStartY + dy;
-                }
-                if (currentView === 'projects') {
-                    updateHudReadout();
-                }
+                if (!isDragging) return;
+                cam.targetX = camStartX + (e.clientX - dragStartX);
+                cam.targetY = camStartY + (e.clientY - dragStartY);
             }, { passive: true });
 
             function endDrag() {
@@ -2189,125 +1208,77 @@
             window.addEventListener('pointercancel', endDrag);
 
             /* =========================================================
-               6. NODE HOVER ILLUMINATION & SATELLITE MODAL
+               6. HOVER 3D TILT, FANNED PAGES & HAIRLINE ILLUMINATION
             ========================================================= */
-            let activeNodeId = null;
+            let activeState = null;
 
-            function setHighlight(nodeState) {
-                if (!nodeState) {
-                    activeNodeId = null;
-                    graphNodesEl.classList.remove('has-highlight');
-                    graphEdgesSvg.classList.remove('has-highlight');
-                    nodeStates.forEach((n) => n.el.classList.remove('is-lit'));
+            function setFocus(state) {
+                if (activeState === state) return;
+                if (activeState) {
+                    activeState.active = false;
+                    activeState.el.classList.remove('is-active');
+                    activeState.targetRx = 0;
+                    activeState.targetRy = 0;
+                }
+                activeState = state;
+                if (state) {
+                    state.active = true;
+                    state.el.classList.add('is-active');
+                    graphNodesEl.classList.add('has-focus');
+                    graphEdgesSvg.classList.add('has-focus');
+                    edgeObjects.forEach((edge) => {
+                        const lit = edge.from === state.id || edge.to === state.id;
+                        edge.line.classList.toggle('is-lit', lit);
+                        edge.dotA.classList.toggle('is-lit', lit);
+                        edge.dotB.classList.toggle('is-lit', lit);
+                    });
+                    AudioEngine.tick(1040, 0.011, 0.025);
+                } else {
+                    graphNodesEl.classList.remove('has-focus');
+                    graphEdgesSvg.classList.remove('has-focus');
                     edgeObjects.forEach((edge) => {
                         edge.line.classList.remove('is-lit');
                         edge.dotA.classList.remove('is-lit');
                         edge.dotB.classList.remove('is-lit');
-                        edge.labelGroup.classList.remove('is-lit');
                     });
-                    return;
                 }
-
-                if (activeNodeId === nodeState.id) return;
-                activeNodeId = nodeState.id;
-
-                graphNodesEl.classList.add('has-highlight');
-                graphEdgesSvg.classList.add('has-highlight');
-
-                const litNodeIds = new Set([nodeState.id]);
-
-                edgeObjects.forEach((edge) => {
-                    const isPrimaryOfGroup = !nodeState.el.classList.contains('arch-node--satellite') && edge.group === nodeState.group;
-                    const touchesNode = edge.from === nodeState.id || edge.to === nodeState.id;
-                    const lit = isPrimaryOfGroup || touchesNode;
-
-                    edge.line.classList.toggle('is-lit', lit);
-                    edge.dotA.classList.toggle('is-lit', lit);
-                    edge.dotB.classList.toggle('is-lit', lit);
-                    edge.labelGroup.classList.toggle('is-lit', lit);
-
-                    if (lit) {
-                        litNodeIds.add(edge.from);
-                        litNodeIds.add(edge.to);
-                    }
-                });
-
-                nodeStates.forEach((n) => {
-                    n.el.classList.toggle('is-lit', litNodeIds.has(n.id));
-                });
-
-                AudioEngine.tick(1060, 0.011, 0.024);
             }
-
-            let satModalOpen = false;
-            let lastFocusedEl = null;
-
-            function openSatelliteModal(nodeEl) {
-                satModalOpen = true;
-                lastFocusedEl = nodeEl;
-                const src = nodeEl.dataset.src || '';
-                const caption = nodeEl.dataset.caption || 'ARCHIVAL SPREAD';
-                const parentHref = nodeEl.dataset.parentHref || '#';
-                const parentLabel = nodeEl.dataset.parentLabel || 'OPEN VOLUME';
-
-                satModalImg.classList.remove('img-missing');
-                satModalImg.src = src;
-                satModalCaption.textContent = caption;
-                satModalPath.textContent = src;
-                satModalFallbackName.textContent = src;
-                satModalParentLink.href = parentHref;
-                satModalParentLink.textContent = `${parentLabel} ↗`;
-
-                satModal.classList.add('is-open');
-                satModal.setAttribute('aria-hidden', 'false');
-                AudioEngine.sweep(false);
-                setTimeout(() => satModalClose.focus(), 40);
-            }
-
-            function closeSatelliteModal() {
-                if (!satModalOpen) return;
-                satModalOpen = false;
-                satModal.classList.remove('is-open');
-                satModal.setAttribute('aria-hidden', 'true');
-                AudioEngine.sweep(true);
-                if (lastFocusedEl) lastFocusedEl.focus();
-            }
-
-            satModalClose.addEventListener('click', closeSatelliteModal);
-            satModal.addEventListener('click', (e) => {
-                if (e.target === satModal) closeSatelliteModal();
-            });
 
             nodeStates.forEach((state) => {
                 const { el } = state;
-                el.addEventListener('pointerenter', () => setHighlight(state));
-                el.addEventListener('pointerleave', () => setHighlight(null));
-                el.addEventListener('focus', () => setHighlight(state));
-                el.addEventListener('blur', () => setHighlight(null));
 
-                el.addEventListener('click', (e) => {
-                    if (didDragMove) {
-                        e.preventDefault();
-                        return;
-                    }
-                    if (el.classList.contains('arch-node--satellite')) {
-                        e.preventDefault();
-                        openSatelliteModal(el);
-                    } else {
-                        AudioEngine.tick(620, 0.02, 0.05);
-                    }
+                el.addEventListener('pointerenter', () => setFocus(state));
+
+                el.addEventListener('pointermove', (e) => {
+                    if (reducedMotion) return;
+                    const rect = el.getBoundingClientRect();
+                    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+                    state.targetRy = (px - 0.5) * 18;
+                    state.targetRx = (0.5 - py) * 14;
                 });
+
+                el.addEventListener('pointerleave', () => setFocus(null));
+
+                el.addEventListener('focus', () => {
+                    state.targetRx = 3;
+                    state.targetRy = -6;
+                    setFocus(state);
+                });
+
+                el.addEventListener('blur', () => setFocus(null));
+
+                el.addEventListener('click', () => AudioEngine.tick(640, 0.02, 0.045));
             });
 
             /* =========================================================
-               7. ANIMATION LOOP (PAN/ZOOM DAMPING + ZERO-G DRIFT + SVG SYNC)
+               7. ANIMATION LOOP (CAMERA, DRIFT, 3D TILT, HAIRLINES)
             ========================================================= */
             const startTime = performance.now();
 
             function renderFrame(now) {
                 const t = (now - startTime) * 0.001;
 
-                // Smooth camera interpolation
                 cam.x += (cam.targetX - cam.x) * 0.14;
                 cam.y += (cam.targetY - cam.y) * 0.14;
                 cam.scale += (cam.targetScale - cam.scale) * 0.14;
@@ -2317,25 +1288,23 @@
                     `scale(${cam.scale.toFixed(4)}) ` +
                     `translate3d(${-WORLD_W * 0.5}px, ${-WORLD_H * 0.5}px, 0)`;
 
-                // Zero-gravity floating drift on nodes
                 for (let i = 0; i < nodeStates.length; i++) {
                     const n = nodeStates[i];
                     if (reducedMotion) {
                         n.x = n.baseX;
                         n.y = n.baseY;
                     } else {
-                        const isPrimary = n.el.classList.contains('arch-node--primary');
-                        const ampX = isPrimary ? 5.5 : 8.5;
-                        const ampY = isPrimary ? 7.0 : 10.0;
-                        const speed = isPrimary ? 0.55 : 0.72;
-                        n.x = n.baseX + Math.sin(t * speed + n.phase) * ampX;
-                        n.y = n.baseY + Math.cos(t * (speed * 0.85) + n.phase * 1.3) * ampY;
+                        n.x = n.baseX + Math.sin(t * 0.55 + n.phase) * 6;
+                        n.y = n.baseY + Math.cos(t * 0.48 + n.phase * 1.2) * 8;
+                        n.currRx += (n.targetRx - n.currRx) * 0.14;
+                        n.currRy += (n.targetRy - n.currRy) * 0.14;
+                        n.tiltEl.style.setProperty('--rx', `${n.currRx.toFixed(2)}deg`);
+                        n.tiltEl.style.setProperty('--ry', `${n.currRy.toFixed(2)}deg`);
                     }
                     n.el.style.setProperty('--nx', `${n.x.toFixed(2)}px`);
                     n.el.style.setProperty('--ny', `${n.y.toFixed(2)}px`);
                 }
 
-                // Lock SVG connecting lines & micro-labels to live drifting coordinates
                 for (let i = 0; i < edgeObjects.length; i++) {
                     const edge = edgeObjects[i];
                     const x1 = edge.fromState.x;
@@ -2348,20 +1317,15 @@
                     edge.line.setAttribute('x2', x2.toFixed(1));
                     edge.line.setAttribute('y2', y2.toFixed(1));
 
-                    const mx = (x1 + x2) * 0.5;
-                    const my = (y1 + y2) * 0.5;
-                    edge.labelGroup.setAttribute('transform', `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
-
-                    // Endpoint anchor markers slightly inset from centers
                     const dx = x2 - x1;
                     const dy = y2 - y1;
                     const len = Math.hypot(dx, dy) || 1;
                     const ux = dx / len;
                     const uy = dy / len;
-                    edge.dotA.setAttribute('cx', (x1 + ux * 42).toFixed(1));
-                    edge.dotA.setAttribute('cy', (y1 + uy * 42).toFixed(1));
-                    edge.dotB.setAttribute('cx', (x2 - ux * 42).toFixed(1));
-                    edge.dotB.setAttribute('cy', (y2 - uy * 42).toFixed(1));
+                    edge.dotA.setAttribute('cx', (x1 + ux * 140).toFixed(1));
+                    edge.dotA.setAttribute('cy', (y1 + uy * 140).toFixed(1));
+                    edge.dotB.setAttribute('cx', (x2 - ux * 140).toFixed(1));
+                    edge.dotB.setAttribute('cy', (y2 - uy * 140).toFixed(1));
                 }
 
                 requestAnimationFrame(renderFrame);
@@ -2373,11 +1337,10 @@
                 if (Math.abs(cam.targetX) < 4 && Math.abs(cam.targetY) < 4) {
                     cam.targetScale = getDefaultScale();
                 }
-                updateHudReadout();
             });
 
             /* =========================================================
-               8. INDEX / LIBRARY DRAWER & KEYBOARD NAVIGATION
+               8. INDEX / LIBRARY DRAWER
             ========================================================= */
             let drawerOpen = false;
 
@@ -2387,7 +1350,7 @@
                 archiveDrawer.classList.toggle('is-open', open);
                 archiveDrawer.setAttribute('aria-hidden', String(!open));
                 indexToggle.setAttribute('aria-expanded', String(open));
-                AudioEngine.sweep(!open);
+                AudioEngine.tick(open ? 820 : 540, 0.022, 0.045);
                 if (open) {
                     setTimeout(() => drawerClose.focus(), 40);
                 } else {
@@ -2400,55 +1363,17 @@
             archiveDrawer.addEventListener('click', (e) => {
                 if (e.target === archiveDrawer) setDrawerState(false);
             });
-
-            function jumpToServicesFromDrawer() {
-                setDrawerState(false);
-                setView('services');
-            }
-            drawerGoServices.addEventListener('click', jumpToServicesFromDrawer);
-            drawerServiceJumps.forEach((btn) => btn.addEventListener('click', jumpToServicesFromDrawer));
-
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    if (satModalOpen) {
-                        e.preventDefault();
-                        closeSatelliteModal();
-                        return;
-                    }
-                    if (drawerOpen) {
-                        e.preventDefault();
-                        setDrawerState(false);
-                        return;
-                    }
-                }
-                if (drawerOpen || satModalOpen) return;
-                if (e.key === 'ArrowRight') {
+                if (e.key === 'Escape' && drawerOpen) {
                     e.preventDefault();
-                    setView('services');
-                } else if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    setView('projects');
+                    setDrawerState(false);
                 }
             });
 
-            /* =========================================================
-               9. SERVICES CONTACT EMAIL COPY
-            ========================================================= */
-            contactMailBtn.addEventListener('click', () => AudioEngine.tick(640, 0.02, 0.05));
-            copyEmailBtn.addEventListener('click', () => {
-                AudioEngine.tick(980, 0.015, 0.04);
-                const email = 'gustav@pregmark.com';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).then(() => {
-                        copyEmailBtn.textContent = '[ COPIED: GUSTAV@PREGMARK.COM ]';
-                        setTimeout(() => {
-                            copyEmailBtn.textContent = '[ COPY EMAIL ADDRESS ]';
-                        }, 1800);
-                    }).catch(() => {});
-                }
+            drawerLinks.forEach((link) => {
+                link.addEventListener('pointerenter', () => AudioEngine.tick(1060, 0.01, 0.02));
+                link.addEventListener('click', () => AudioEngine.tick(640, 0.02, 0.04));
             });
-
-            updateHudReadout();
         })();
     </script>
 </body>
