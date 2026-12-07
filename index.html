@@ -349,6 +349,16 @@
             transition: opacity 0.35s var(--ease-swiss);
         }
 
+        .magazine-node.is-landscape {
+            width: 340px;
+            margin-left: -170px;
+            margin-top: -138px;
+        }
+
+        .magazine-node.is-landscape .book-tilt {
+            aspect-ratio: 1.414 / 1;
+        }
+
         .graph-nodes.has-focus .magazine-node:not(.is-active) {
             opacity: 0.45;
         }
@@ -1003,7 +1013,7 @@
                     href="portfoliodesign.html"
                     class="magazine-node"
                     id="mag-1"
-                    data-x="180"
+                    data-x="170"
                     data-y="460"
                     data-phase="0.2"
                 >
@@ -1028,12 +1038,12 @@
                     </div>
                 </a>
 
-                <!-- Magazine 2 / Thesis: Steel Palate Series -->
+                <!-- Magazine 2 / Thesis: Steel Palate Series (Landscape Format) -->
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="magazine-node"
+                    class="magazine-node is-landscape"
                     id="mag-thesis"
                     data-x="530"
                     data-y="330"
@@ -1044,13 +1054,13 @@
                         <div class="magazine-cover">
                             <div class="cover-fallback" aria-hidden="true">
                                 <span class="cover-fallback-label">03</span>
-                                <svg viewBox="0 0 120 120" stroke-width="1">
-                                    <rect x="22" y="16" width="76" height="88" rx="2" stroke-opacity="0.4"/>
-                                    <line x1="36" y1="36" x2="84" y2="36" stroke-opacity="0.5"/>
-                                    <line x1="36" y1="48" x2="84" y2="48" stroke-opacity="0.35"/>
-                                    <line x1="36" y1="60" x2="84" y2="60" stroke-opacity="0.35"/>
-                                    <line x1="36" y1="72" x2="68" y2="72" stroke-opacity="0.35"/>
-                                    <circle cx="84" cy="72" r="3" fill="currentColor" fill-opacity="0.4" stroke="none"/>
+                                <svg viewBox="0 0 140 100" stroke-width="1">
+                                    <rect x="16" y="16" width="108" height="68" rx="2" stroke-opacity="0.4"/>
+                                    <line x1="28" y1="32" x2="112" y2="32" stroke-opacity="0.5"/>
+                                    <line x1="28" y1="44" x2="112" y2="44" stroke-opacity="0.35"/>
+                                    <line x1="28" y1="56" x2="112" y2="56" stroke-opacity="0.35"/>
+                                    <line x1="28" y1="68" x2="88" y2="68" stroke-opacity="0.35"/>
+                                    <circle cx="112" cy="68" r="3" fill="currentColor" fill-opacity="0.4" stroke="none"/>
                                 </svg>
                                 <span class="cover-fallback-label">STEEL PALATE SERIES</span>
                             </div>
@@ -1072,7 +1082,7 @@
                     href="https://pasta-magazine.vercel.app/"
                     class="magazine-node"
                     id="mag-3"
-                    data-x="880"
+                    data-x="890"
                     data-y="470"
                     data-phase="4.0"
                     aria-label="Parametric Pasta Generator — Food Design"
@@ -1102,7 +1112,7 @@
                 <div
                     class="video-node"
                     id="video-node-pasta"
-                    data-x="915"
+                    data-x="925"
                     data-y="130"
                     data-phase="4.3"
                     role="button"
@@ -1805,6 +1815,17 @@
             ========================================================= */
             const startTime = performance.now();
 
+            function getNodePerimeterOffset(state, ux, uy) {
+                const isLandscape = state.el.classList.contains('is-landscape');
+                const hw = isLandscape ? 170 : 132;
+                const hh = isLandscape ? 120 : 186.6;
+                const absUx = Math.abs(ux);
+                const absUy = Math.abs(uy);
+                const sx = absUx > 0.0001 ? hw / absUx : 9999;
+                const sy = absUy > 0.0001 ? hh / absUy : 9999;
+                return Math.min(sx, sy) + 6;
+            }
+
             function renderFrame(now) {
                 const t = (now - startTime) * 0.001;
 
@@ -1863,7 +1884,7 @@
                     if (!edge.fromState || !edge.toState) continue;
 
                     if (edge.type === 'video-to-mag') {
-                        // Connect bottom edge of video node to top edge of Pasta Magazine (PPE01)
+                        // Connect bottom edge of video node to top edge of Parametric Pasta Generator
                         const vx = edge.fromState.x;
                         const vy = edge.fromState.y + 39.5;
                         const mx = edge.toState.x + 35;
@@ -1889,8 +1910,8 @@
                         const len = Math.hypot(dx, dy) || 1;
                         const ux = dx / len;
                         const uy = dy / len;
-                        const r1 = 138;
-                        const r2 = 138;
+                        const r1 = getNodePerimeterOffset(edge.fromState, ux, uy);
+                        const r2 = getNodePerimeterOffset(edge.toState, -ux, -uy);
                         const ax = x1 + ux * r1;
                         const ay = y1 + uy * r1;
                         const bx = x2 - ux * r2;
