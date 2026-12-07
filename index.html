@@ -350,13 +350,18 @@
         }
 
         .magazine-node.is-landscape {
-            width: 340px;
-            margin-left: -170px;
-            margin-top: -138px;
+            width: 380px;
+            margin-left: -190px;
+            margin-top: -125px;
         }
 
         .magazine-node.is-landscape .book-tilt {
-            aspect-ratio: 1.414 / 1;
+            aspect-ratio: 16 / 9;
+        }
+
+        .magazine-node.is-landscape .magazine-cover img {
+            object-fit: contain;
+            background-color: var(--cover-bg);
         }
 
         .graph-nodes.has-focus .magazine-node:not(.is-active) {
@@ -1038,14 +1043,14 @@
                     </div>
                 </a>
 
-                <!-- Magazine 2 / Thesis: Steel Palate Series (Landscape Format) -->
+                <!-- Magazine 2 / Thesis: Steel Palate Series (Widescreen 16:9 Format) -->
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="magazine-node is-landscape"
                     id="mag-thesis"
-                    data-x="530"
+                    data-x="540"
                     data-y="330"
                     data-phase="2.2"
                     aria-label="Steel Palate Series — Thesis Project"
@@ -1054,13 +1059,13 @@
                         <div class="magazine-cover">
                             <div class="cover-fallback" aria-hidden="true">
                                 <span class="cover-fallback-label">03</span>
-                                <svg viewBox="0 0 140 100" stroke-width="1">
-                                    <rect x="16" y="16" width="108" height="68" rx="2" stroke-opacity="0.4"/>
-                                    <line x1="28" y1="32" x2="112" y2="32" stroke-opacity="0.5"/>
-                                    <line x1="28" y1="44" x2="112" y2="44" stroke-opacity="0.35"/>
-                                    <line x1="28" y1="56" x2="112" y2="56" stroke-opacity="0.35"/>
-                                    <line x1="28" y1="68" x2="88" y2="68" stroke-opacity="0.35"/>
-                                    <circle cx="112" cy="68" r="3" fill="currentColor" fill-opacity="0.4" stroke="none"/>
+                                <svg viewBox="0 0 160 90" stroke-width="1">
+                                    <rect x="14" y="14" width="132" height="62" rx="2" stroke-opacity="0.4"/>
+                                    <line x1="26" y1="28" x2="134" y2="28" stroke-opacity="0.5"/>
+                                    <line x1="26" y1="40" x2="134" y2="40" stroke-opacity="0.35"/>
+                                    <line x1="26" y1="52" x2="134" y2="52" stroke-opacity="0.35"/>
+                                    <line x1="26" y1="62" x2="108" y2="62" stroke-opacity="0.35"/>
+                                    <circle cx="134" cy="62" r="3" fill="currentColor" fill-opacity="0.4" stroke="none"/>
                                 </svg>
                                 <span class="cover-fallback-label">STEEL PALATE SERIES</span>
                             </div>
@@ -1082,7 +1087,7 @@
                     href="https://pasta-magazine.vercel.app/"
                     class="magazine-node"
                     id="mag-3"
-                    data-x="890"
+                    data-x="910"
                     data-y="470"
                     data-phase="4.0"
                     aria-label="Parametric Pasta Generator — Food Design"
@@ -1112,7 +1117,7 @@
                 <div
                     class="video-node"
                     id="video-node-pasta"
-                    data-x="925"
+                    data-x="945"
                     data-y="130"
                     data-phase="4.3"
                     role="button"
@@ -1207,7 +1212,6 @@
                     <span class="library-entry-type">Portfolio</span>
                 </div>
                 <div class="library-entry-title">INDUSTRIAL DESIGN</div>
-                <div class="library-entry-desc">Physical hardware, product architectures & spatial design prototypes.</div>
                 <div class="library-entry-actions">
                     <button type="button" class="library-action-btn" data-jump-node="mag-1">[ FOCUS ◉ ]</button>
                     <a href="portfoliodesign.html" class="library-action-btn">[ OPEN ↗ ]</a>
@@ -1221,7 +1225,6 @@
                     <span class="library-entry-type">Food Design</span>
                 </div>
                 <div class="library-entry-title">PARAMETRIC PASTA GENERATOR</div>
-                <div class="library-entry-desc">Parametric 3D pasta generator tool & interactive video demonstration.</div>
                 <div class="library-entry-actions">
                     <button type="button" class="library-action-btn" data-jump-node="mag-3">[ FOCUS ◉ ]</button>
                     <a href="https://pasta-magazine.vercel.app/" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
@@ -1235,7 +1238,6 @@
                     <span class="library-entry-type">Thesis Project</span>
                 </div>
                 <div class="library-entry-title">STEEL PALATE SERIES</div>
-                <div class="library-entry-desc">Master thesis project publication archived at Lund University Student Papers (PDF).</div>
                 <div class="library-entry-actions">
                     <button type="button" class="library-action-btn" data-jump-node="mag-thesis">[ FOCUS ◉ ]</button>
                     <a href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN PDF ↗ ]</a>
@@ -1817,8 +1819,8 @@
 
             function getNodePerimeterOffset(state, ux, uy) {
                 const isLandscape = state.el.classList.contains('is-landscape');
-                const hw = isLandscape ? 170 : 132;
-                const hh = isLandscape ? 120 : 186.6;
+                const hw = isLandscape ? 190 : 132;
+                const hh = isLandscape ? 107 : 186.6;
                 const absUx = Math.abs(ux);
                 const absUy = Math.abs(uy);
                 const sx = absUx > 0.0001 ? hw / absUx : 9999;
