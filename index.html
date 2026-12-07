@@ -502,14 +502,18 @@
             border-radius: 0;
             cursor: zoom-in;
             outline: none;
-            transition: transform 0.3s var(--ease-swiss);
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.22s var(--ease-swiss), transform 0.28s var(--ease-swiss);
         }
 
         .artwork-item.is-loaded {
             display: inline-flex;
+            opacity: 1;
+            transform: scale(1);
         }
 
-        .artwork-item:hover {
+        .artwork-item.is-loaded:hover {
             transform: scale(1.1);
         }
 
@@ -1555,6 +1559,31 @@
                 }
             });
 
+            /* =========================================================
+               8. HIGH-PERFORMANCE PARALLEL ARTWORKS LOADER
+            ========================================================= */
+            const ARTWORK_EXT_CANDIDATES = ['jpg', 'png', 'jpeg', 'webp'];
+
+            // Learn and cache discovered formats across artworks and page visits
+            let preferredExt = null;
+            let cachedUrls = {};
+            try {
+                preferredExt = sessionStorage.getItem('gp_art_pref_ext');
+                cachedUrls = JSON.parse(sessionStorage.getItem('gp_art_urls') || '{}');
+            } catch (_) {}
+
+            function saveCache() {
+                try {
+                    if (preferredExt) sessionStorage.setItem('gp_art_pref_ext', preferredExt);
+                    sessionStorage.setItem('gp_art_urls', JSON.stringify(cachedUrls));
+                } catch (_) {}
+            }
+
+            function getCandidateExts() {
+                if (!preferredExt) return ARTWORK_EXT_CANDIDATES;
+                return [preferredExt, ...ARTWORK_EXT_CANDIDATES.filter((x) => x !== preferredExt)];
+            }
+
             for (let n = 1; n <= ARTWORK_MAX_COUNT; n++) {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -1564,33 +1593,64 @@
                 const img = document.createElement('img');
                 img.alt = `Artwork ${n}`;
                 img.decoding = 'async';
+                img.loading = 'eager';
+                try { img.fetchPriority = 'high'; } catch (_) {}
 
-                let extIdx = 0;
-
-                img.addEventListener('load', () => {
-                    if (img.naturalWidth > 0) {
-                        btn.classList.add('is-loaded');
-                        artworksCluster.classList.add('has-artworks');
-                    }
-                });
-
-                img.addEventListener('error', () => {
-                    extIdx += 1;
-                    if (extIdx < ARTWORK_EXTS.length) {
-                        img.src = `artworks/${n}.${ARTWORK_EXTS[extIdx]}`;
-                    } else {
-                        btn.remove();
-                    }
-                });
+                btn.appendChild(img);
+                artworksCluster.appendChild(btn);
 
                 btn.addEventListener('click', () => {
                     if (performance.now() < suppressArtworkClickUntil) return;
                     openArtworkZoom(img.currentSrc || img.src, img.alt, btn);
                 });
 
-                btn.appendChild(img);
-                artworksCluster.appendChild(btn);
-                img.src = `artworks/${n}.${ARTWORK_EXTS[0]}`;
+                function activate(url, ext) {
+                    if (ext && !preferredExt) {
+                        preferredExt = ext;
+                        saveCache();
+                    }
+                    cachedUrls[n] = url;
+                    saveCache();
+
+                    img.src = url;
+                    btn.classList.add('is-loaded');
+                    artworksCluster.classList.add('has-artworks');
+                }
+
+                // If already discovered in this session, load immediately from memory with zero roundtrips
+                if (cachedUrls[n]) {
+                    activate(cachedUrls[n]);
+                    continue;
+                }
+
+                // Parallel probing: fetch candidate formats concurrently so we never wait for 404s
+                const exts = getCandidateExts();
+                let resolved = false;
+                let failedCount = 0;
+
+                exts.forEach((ext) => {
+                    const probe = new Image();
+                    probe.decoding = 'async';
+                    const testUrl = `artworks/${n}.${ext}`;
+
+                    probe.onload = () => {
+                        if (resolved) return;
+                        if (probe.naturalWidth > 0) {
+                            resolved = true;
+                            activate(testUrl, ext);
+                        }
+                    };
+
+                    probe.onerror = () => {
+                        if (resolved) return;
+                        failedCount++;
+                        if (failedCount === exts.length) {
+                            btn.remove();
+                        }
+                    };
+
+                    probe.src = testUrl;
+                });
             }
 
             requestAnimationFrame(renderFrame);
