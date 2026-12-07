@@ -2387,98 +2387,170 @@
             });
 
             /* =========================================================
-               8. HIGH-PERFORMANCE PARALLEL ARTWORKS LOADER
+               8. LIGHTNING-FAST ADAPTIVE ARTWORKS ENGINE
             ========================================================= */
-            const ARTWORK_EXT_CANDIDATES = ['jpg', 'png', 'jpeg', 'webp'];
+            const ARTWORK_STORAGE_KEY = 'gp_artworks_manifest_v2';
+            let activeArtworkUrls = [];
 
-            // Learn and cache discovered formats across artworks and page visits
-            let preferredExt = null;
-            let cachedUrls = {};
-            try {
-                preferredExt = sessionStorage.getItem('gp_art_pref_ext');
-                cachedUrls = JSON.parse(sessionStorage.getItem('gp_art_urls') || '{}');
-            } catch (_) {}
+            function renderArtworks(urls) {
+                if (!Array.isArray(urls) || urls.length === 0) return;
+                // Avoid redundant rebuild if exact same list is already mounted
+                if (activeArtworkUrls.length === urls.length && activeArtworkUrls.every((u, i) => u === urls[i])) {
+                    return;
+                }
+                activeArtworkUrls = [...urls];
 
-            function saveCache() {
-                try {
-                    if (preferredExt) sessionStorage.setItem('gp_art_pref_ext', preferredExt);
-                    sessionStorage.setItem('gp_art_urls', JSON.stringify(cachedUrls));
-                } catch (_) {}
-            }
+                const fragment = document.createDocumentFragment();
+                urls.forEach((url, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'artwork-item';
+                    const numMatch = url.match(/(\d+)\.[^.]+$/);
+                    const labelNum = numMatch ? numMatch[1] : (idx + 1);
+                    btn.setAttribute('aria-label', `Inspect artwork ${labelNum}`);
 
-            function getCandidateExts() {
-                if (!preferredExt) return ARTWORK_EXT_CANDIDATES;
-                return [preferredExt, ...ARTWORK_EXT_CANDIDATES.filter((x) => x !== preferredExt)];
-            }
-
-            for (let n = 1; n <= ARTWORK_MAX_COUNT; n++) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'artwork-item';
-                btn.setAttribute('aria-label', `Inspect artwork ${n}`);
-
-                const img = document.createElement('img');
-                img.alt = `Artwork ${n}`;
-                img.decoding = 'async';
-                img.loading = 'eager';
-                try { img.fetchPriority = 'high'; } catch (_) {}
-
-                btn.appendChild(img);
-                artworksCluster.appendChild(btn);
-
-                btn.addEventListener('click', () => {
-                    if (performance.now() < suppressArtworkClickUntil) return;
-                    openArtworkZoom(img.currentSrc || img.src, img.alt, btn);
-                });
-
-                function activate(url, ext) {
-                    if (ext && !preferredExt) {
-                        preferredExt = ext;
-                        saveCache();
+                    const img = document.createElement('img');
+                    img.alt = `Artwork ${labelNum}`;
+                    img.decoding = 'async';
+                    if (idx < 12) {
+                        img.loading = 'eager';
+                        try { img.fetchPriority = 'high'; } catch (_) {}
+                    } else {
+                        img.loading = 'lazy';
                     }
-                    cachedUrls[n] = url;
-                    saveCache();
+
+                    const markLoaded = () => {
+                        btn.classList.add('is-loaded');
+                        artworksCluster.classList.add('has-artworks');
+                    };
+
+                    if (img.complete && img.naturalWidth > 0) {
+                        markLoaded();
+                    } else {
+                        img.onload = markLoaded;
+                    }
+
+                    img.onerror = () => {
+                        btn.remove();
+                    };
+
+                    btn.addEventListener('click', () => {
+                        if (performance.now() < suppressArtworkClickUntil) return;
+                        openArtworkZoom(img.currentSrc || img.src || url, img.alt, btn);
+                    });
+
+                    // Pre-decode on hover for instant zoom transition
+                    btn.addEventListener('pointerenter', () => {
+                        if (img.decode) {
+                            img.decode().catch(() => {});
+                        }
+                    }, { passive: true, once: true });
 
                     img.src = url;
-                    btn.classList.add('is-loaded');
-                    artworksCluster.classList.add('has-artworks');
-                }
-
-                // If already discovered in this session, load immediately from memory with zero roundtrips
-                if (cachedUrls[n]) {
-                    activate(cachedUrls[n]);
-                    continue;
-                }
-
-                // Parallel probing: fetch candidate formats concurrently so we never wait for 404s
-                const exts = getCandidateExts();
-                let resolved = false;
-                let failedCount = 0;
-
-                exts.forEach((ext) => {
-                    const probe = new Image();
-                    probe.decoding = 'async';
-                    const testUrl = `artworks/${n}.${ext}`;
-
-                    probe.onload = () => {
-                        if (resolved) return;
-                        if (probe.naturalWidth > 0) {
-                            resolved = true;
-                            activate(testUrl, ext);
-                        }
-                    };
-
-                    probe.onerror = () => {
-                        if (resolved) return;
-                        failedCount++;
-                        if (failedCount === exts.length) {
-                            btn.remove();
-                        }
-                    };
-
-                    probe.src = testUrl;
+                    btn.appendChild(img);
+                    fragment.appendChild(btn);
                 });
+
+                artworksCluster.innerHTML = '';
+                artworksCluster.appendChild(fragment);
+                artworksCluster.classList.add('has-artworks');
             }
+
+            // Level 0: 0ms Instant Cache Restoration from localStorage
+            try {
+                const cachedManifest = localStorage.getItem(ARTWORK_STORAGE_KEY);
+                if (cachedManifest) {
+                    const parsed = JSON.parse(cachedManifest);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        renderArtworks(parsed);
+                    }
+                }
+            } catch (_) {}
+
+            // Level 1 & 2: Instant Manifest Sync + Fast Adaptive Probing Fallback
+            async function initArtworksLoader() {
+                // Try 1: Dynamic Server-Side Instant Scanner
+                try {
+                    const res = await fetch('/api/artworks', { cache: 'no-cache' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
+                            renderArtworks(data.artworks);
+                            try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            return;
+                        }
+                    }
+                } catch (_) {}
+
+                // Try 2: Static manifest artworks.json
+                try {
+                    const res = await fetch('artworks.json', { cache: 'no-cache' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
+                            renderArtworks(data.artworks);
+                            try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            return;
+                        }
+                    }
+                } catch (_) {}
+
+                // Try 3: Fast Adaptive Probe Fallback (minimal requests, no blind flooding)
+                const candidates = ['jpg', 'png', 'jpeg', 'webp'];
+                let dominantExt = null;
+
+                for (const ext of candidates) {
+                    const testUrl = `artworks/1.${ext}`;
+                    const ok = await new Promise((resolve) => {
+                        const probe = new Image();
+                        probe.onload = () => resolve(true);
+                        probe.onerror = () => resolve(false);
+                        probe.src = testUrl;
+                    });
+                    if (ok) {
+                        dominantExt = ext;
+                        break;
+                    }
+                }
+
+                if (!dominantExt) return;
+
+                const discovered = [`artworks/1.${dominantExt}`];
+                let consecutiveFails = 0;
+                const batchSize = 4;
+
+                for (let start = 2; start <= 60; start += batchSize) {
+                    const batchPromises = [];
+                    for (let n = start; n < start + batchSize && n <= 60; n++) {
+                        const url = `artworks/${n}.${dominantExt}`;
+                        batchPromises.push(new Promise((resolve) => {
+                            const probe = new Image();
+                            probe.onload = () => resolve({ n, url, ok: true });
+                            probe.onerror = () => resolve({ n, url, ok: false });
+                            probe.src = url;
+                        }));
+                    }
+                    const results = await Promise.all(batchPromises);
+                    let foundInBatch = 0;
+                    for (const r of results) {
+                        if (r.ok) {
+                            discovered.push(r.url);
+                            consecutiveFails = 0;
+                            foundInBatch++;
+                        } else {
+                            consecutiveFails++;
+                        }
+                    }
+                    if (consecutiveFails >= 2 && foundInBatch === 0) break;
+                }
+
+                if (discovered.length > 0) {
+                    renderArtworks(discovered);
+                    try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(discovered)); } catch (_) {}
+                }
+            }
+
+            initArtworksLoader();
 
             requestAnimationFrame(renderFrame);
 
