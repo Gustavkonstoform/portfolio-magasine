@@ -615,6 +615,129 @@
             gap: 18px;
         }
 
+        /* =========================================================
+           FLOATING VIDEO NODE (ABOVE PASTA MAGAZINE / PPE01)
+        ========================================================= */
+        .video-node {
+            position: absolute;
+            width: 140px;
+            height: 79px;
+            margin-left: -70px;
+            margin-top: -39.5px;
+            transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0);
+            cursor: pointer;
+            outline: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            z-index: 4;
+            display: block;
+            transition: opacity 0.35s var(--ease-swiss);
+        }
+
+        .graph-nodes.has-focus .video-node:not(.is-active) {
+            opacity: 0.45;
+        }
+
+        .video-node.is-active {
+            z-index: 10;
+            opacity: 1;
+        }
+
+        .video-node:focus-visible {
+            outline: 1px solid var(--fg);
+            outline-offset: 6px;
+        }
+
+        .canvas-video-el {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: var(--cover-bg);
+            border: 1px solid var(--cover-border);
+            box-shadow: var(--shadow-rest);
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            transition: transform 0.4s var(--ease-swiss), box-shadow 0.4s var(--ease-swiss);
+        }
+
+        .video-node:hover .canvas-video-el,
+        .video-node.is-active .canvas-video-el {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* =========================================================
+           SWISS EXPANDED VIDEO LIGHTBOX
+        ========================================================= */
+        .video-lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 92;
+            background: var(--zoom-backdrop);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s var(--ease-swiss);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-lightbox-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .video-lightbox-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            cursor: zoom-out;
+        }
+
+        .video-lightbox-frame {
+            position: relative;
+            max-width: 90vw;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            cursor: default;
+            background: #000;
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+            border: 1px solid var(--cover-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-lightbox-player {
+            display: block;
+            max-width: 86vw;
+            max-height: 76vh;
+            width: 100%;
+            height: auto;
+            outline: none;
+            background: #000;
+        }
+
+        .video-lightbox-hud {
+            position: fixed;
+            top: 24px;
+            right: 40px;
+            z-index: 96;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
         @media (max-width: 768px) {
             header,
             footer {
@@ -631,9 +754,20 @@
             .footer-right {
                 gap: 6px;
             }
-            .artwork-zoom-hud {
+            .artwork-zoom-hud,
+            .video-lightbox-hud {
                 top: 16px;
                 right: 20px;
+                gap: 12px;
+            }
+            .video-lightbox-stage {
+                padding: 20px;
+            }
+            .video-node {
+                width: 120px;
+                height: 67.5px;
+                margin-left: -60px;
+                margin-top: -33.75px;
             }
         }
 
@@ -730,6 +864,28 @@
                     </div>
                 </a>
 
+                <!-- Floating Video Node above Pasta Magazine (PPE01) -->
+                <div
+                    class="video-node"
+                    id="video-node-pasta"
+                    data-x="580"
+                    data-y="90"
+                    data-phase="4.3"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Play Pasta Magazine Video"
+                >
+                    <video
+                        id="canvasPastaVideo"
+                        class="canvas-video-el"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="auto"
+                    ></video>
+                </div>
+
             </div>
 
             <div class="artworks-cluster" id="artworksCluster" aria-label="Artworks"></div>
@@ -753,6 +909,32 @@
         </div>
     </div>
 
+    <!-- Expanded Video Lightbox Overlay -->
+    <div
+        class="video-lightbox-overlay"
+        id="videoLightboxOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Pasta Magazine Video Player"
+        hidden
+    >
+        <div class="video-lightbox-stage" id="videoLightboxStage">
+            <div class="video-lightbox-frame" id="videoLightboxFrame">
+                <video
+                    id="lightboxVideo"
+                    class="video-lightbox-player"
+                    playsinline
+                    controls
+                    preload="auto"
+                ></video>
+            </div>
+        </div>
+        <div class="video-lightbox-hud">
+            <button type="button" class="ctrl-btn" id="videoRestartBtn">[ ↺ RESTART ]</button>
+            <button type="button" class="ctrl-btn" id="videoCloseBtn">[ CLOSE / ESC ]</button>
+        </div>
+    </div>
+
     <footer>
         <span class="footer-meta">ALL RIGHTS RESERVED © 2026</span>
         <div class="footer-controls">
@@ -770,13 +952,24 @@
         (() => {
             'use strict';
 
+            /* =========================================================
+               RESPONSIVE VIDEO SOURCES (DESKTOP VS. MOBILE)
+            ========================================================= */
+            const PASTA_VIDEO_DESKTOP = "https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4";
+            const PASTA_VIDEO_MOBILE = "https://raw.githubusercontent.com/Gustavkonstoform/PastaMagazine/main/demo-mobile.mp4";
+
+            function getActivePastaVideoSrc() {
+                const isMobile = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse) and (max-width: 1024px)').matches);
+                return isMobile ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
+            }
+
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const body = document.body;
             const graphViewport = document.getElementById('graphViewport');
             const graphWorld = document.getElementById('graphWorld');
             const graphEdgesSvg = document.getElementById('graphEdges');
             const graphNodesEl = document.getElementById('graphNodes');
-            const nodeEls = Array.from(document.querySelectorAll('.magazine-node'));
+            const nodeEls = Array.from(document.querySelectorAll('.magazine-node, .video-node'));
             const soundToggle = document.getElementById('soundToggle');
             const themeToggle = document.getElementById('themeToggle');
             const resetViewBtn = document.getElementById('resetViewBtn');
@@ -923,7 +1116,8 @@
             });
 
             const edgeSpecs = [
-                { from: 'mag-1', to: 'mag-3' }
+                { from: 'mag-1', to: 'mag-3', type: 'mag-to-mag' },
+                { from: 'video-node-pasta', to: 'mag-3', type: 'video-to-mag' }
             ];
 
             const edgeObjects = edgeSpecs.map((spec) => {
@@ -986,7 +1180,7 @@
             });
 
             graphViewport.addEventListener('wheel', (e) => {
-                if (artworkZoomState.isOpen) return;
+                if (artworkZoomState.isOpen || videoLightboxState.isOpen) return;
                 e.preventDefault();
 
                 // Snappier, faster zoom on wheel
@@ -1031,8 +1225,8 @@
             let lastTapY = 0;
 
             graphViewport.addEventListener('pointerdown', (e) => {
-                if (artworkZoomState.isOpen) return;
-                if (e.target.closest('.magazine-node')) return;
+                if (artworkZoomState.isOpen || videoLightboxState.isOpen) return;
+                if (e.target.closest('.magazine-node') || e.target.closest('.video-node')) return;
 
                 activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
 
@@ -1049,7 +1243,7 @@
                     velX = 0;
                     velY = 0;
 
-                    if (!e.target.closest('.artwork-item')) {
+                    if (!e.target.closest('.artwork-item') && !e.target.closest('.video-node')) {
                         graphViewport.classList.add('is-dragging');
                         try { graphViewport.setPointerCapture(e.pointerId); } catch (_) {}
                     }
@@ -1155,7 +1349,30 @@
                             cam.targetX += Math.max(-420, Math.min(420, velX * 120));
                             cam.targetY += Math.max(-420, Math.min(420, velY * 120));
                         }
-                    } else if (e && !e.target.closest('.magazine-node') && !e.target.closest('.artwork-item')) {
+                        // Mobile quick double-tap to zoom in / reset view
+                        const now = performance.now();
+                        if (now - lastTapTime < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 25) {
+                            if (cam.targetScale > 1.35) {
+                                cam.targetX = 0;
+                                cam.targetY = 0;
+                                cam.targetScale = getDefaultScale();
+                            } else {
+                                const cx = e.clientX - window.innerWidth * 0.5;
+                                const cy = e.clientY - window.innerHeight * 0.5;
+                                const nextScale = 1.85;
+                                const ratio = nextScale / cam.targetScale;
+                                cam.targetX = cx - (cx - cam.targetX) * ratio;
+                                cam.targetY = cy - (cy - cam.targetY) * ratio;
+                                cam.targetScale = nextScale;
+                            }
+                            AudioEngine.tick(920, 0.015, 0.035);
+                            lastTapTime = 0;
+                        } else {
+                            lastTapTime = now;
+                            lastTapX = e.clientX;
+                            lastTapY = e.clientY;
+                        }
+                    } else if (e && !e.target.closest('.magazine-node') && !e.target.closest('.artwork-item') && !e.target.closest('.video-node')) {
                         // Mobile quick double-tap to zoom in / reset view
                         const now = performance.now();
                         if (now - lastTapTime < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 25) {
@@ -1304,33 +1521,55 @@
                     }
                     n.currRx += (n.targetRx - n.currRx) * 0.16;
                     n.currRy += (n.targetRy - n.currRy) * 0.16;
-                    n.tiltEl.style.setProperty('--rx', `${n.currRx.toFixed(2)}deg`);
-                    n.tiltEl.style.setProperty('--ry', `${n.currRy.toFixed(2)}deg`);
+                    if (n.tiltEl) {
+                        n.tiltEl.style.setProperty('--rx', `${n.currRx.toFixed(2)}deg`);
+                        n.tiltEl.style.setProperty('--ry', `${n.currRy.toFixed(2)}deg`);
+                    }
                     n.el.style.setProperty('--nx', `${n.x.toFixed(2)}px`);
                     n.el.style.setProperty('--ny', `${n.y.toFixed(2)}px`);
                 }
 
                 for (let i = 0; i < edgeObjects.length; i++) {
                     const edge = edgeObjects[i];
-                    const x1 = edge.fromState.x;
-                    const y1 = edge.fromState.y;
-                    const x2 = edge.toState.x;
-                    const y2 = edge.toState.y;
+                    if (!edge.fromState || !edge.toState) continue;
 
-                    edge.line.setAttribute('x1', x1.toFixed(1));
-                    edge.line.setAttribute('y1', y1.toFixed(1));
-                    edge.line.setAttribute('x2', x2.toFixed(1));
-                    edge.line.setAttribute('y2', y2.toFixed(1));
+                    if (edge.type === 'video-to-mag') {
+                        // Connect bottom edge of video node to top edge of Pasta Magazine (PPE01)
+                        const vx = edge.fromState.x;
+                        const vy = edge.fromState.y + 39.5;
+                        const mx = edge.toState.x + 35;
+                        const my = edge.toState.y - 186.6;
 
-                    const dx = x2 - x1;
-                    const dy = y2 - y1;
-                    const len = Math.hypot(dx, dy) || 1;
-                    const ux = dx / len;
-                    const uy = dy / len;
-                    edge.dotA.setAttribute('cx', (x1 + ux * 140).toFixed(1));
-                    edge.dotA.setAttribute('cy', (y1 + uy * 140).toFixed(1));
-                    edge.dotB.setAttribute('cx', (x2 - ux * 140).toFixed(1));
-                    edge.dotB.setAttribute('cy', (y2 - uy * 140).toFixed(1));
+                        edge.line.setAttribute('x1', vx.toFixed(1));
+                        edge.line.setAttribute('y1', vy.toFixed(1));
+                        edge.line.setAttribute('x2', mx.toFixed(1));
+                        edge.line.setAttribute('y2', my.toFixed(1));
+
+                        edge.dotA.setAttribute('cx', vx.toFixed(1));
+                        edge.dotA.setAttribute('cy', vy.toFixed(1));
+                        edge.dotB.setAttribute('cx', mx.toFixed(1));
+                        edge.dotB.setAttribute('cy', my.toFixed(1));
+                    } else {
+                        const x1 = edge.fromState.x;
+                        const y1 = edge.fromState.y;
+                        const x2 = edge.toState.x;
+                        const y2 = edge.toState.y;
+
+                        edge.line.setAttribute('x1', x1.toFixed(1));
+                        edge.line.setAttribute('y1', y1.toFixed(1));
+                        edge.line.setAttribute('x2', x2.toFixed(1));
+                        edge.line.setAttribute('y2', y2.toFixed(1));
+
+                        const dx = x2 - x1;
+                        const dy = y2 - y1;
+                        const len = Math.hypot(dx, dy) || 1;
+                        const ux = dx / len;
+                        const uy = dy / len;
+                        edge.dotA.setAttribute('cx', (x1 + ux * 140).toFixed(1));
+                        edge.dotA.setAttribute('cy', (y1 + uy * 140).toFixed(1));
+                        edge.dotB.setAttribute('cx', (x2 - ux * 140).toFixed(1));
+                        edge.dotB.setAttribute('cy', (y2 - uy * 140).toFixed(1));
+                    }
                 }
 
                 if (artworkZoomState.isOpen) {
@@ -1362,14 +1601,116 @@
             }
 
             /* =========================================================
-               8. FRAMELESS ARTWORKS CLUSTER (1..40, JPG -> PNG -> JPEG)
+               8. SWISS VIDEO LIGHTBOX CONTROLLER
             ========================================================= */
-            const artworksCluster = document.getElementById('artworksCluster');
-            const artworkZoomOverlay = document.getElementById('artworkZoomOverlay');
-            const artworkZoomStage = document.getElementById('artworkZoomStage');
-            const artworkZoomImg = document.getElementById('artworkZoomImg');
-            const artworkZoomLevel = document.getElementById('artworkZoomLevel');
-            const artworkZoomClose = document.getElementById('artworkZoomClose');
+            const videoLightboxOverlay = document.getElementById('videoLightboxOverlay');
+            const videoLightboxStage = document.getElementById('videoLightboxStage');
+            const videoLightboxFrame = document.getElementById('videoLightboxFrame');
+            const lightboxVideo = document.getElementById('lightboxVideo');
+            const videoRestartBtn = document.getElementById('videoRestartBtn');
+            const videoCloseBtn = document.getElementById('videoCloseBtn');
+            const videoNodePasta = document.getElementById('video-node-pasta');
+            const canvasPastaVideo = document.getElementById('canvasPastaVideo');
+
+            const videoLightboxState = {
+                isOpen: false
+            };
+
+            function openVideoLightbox() {
+                videoLightboxState.isOpen = true;
+                const activeSrc = getActivePastaVideoSrc();
+                if (lightboxVideo.src !== activeSrc) {
+                    lightboxVideo.src = activeSrc;
+                }
+                lightboxVideo.currentTime = 0;
+                videoLightboxOverlay.hidden = false;
+                requestAnimationFrame(() => {
+                    videoLightboxOverlay.classList.add('is-open');
+                });
+                lightboxVideo.play().catch(() => {});
+                videoCloseBtn.focus({ preventScroll: true });
+                AudioEngine.tick(880, 0.016, 0.038);
+            }
+
+            function closeVideoLightbox() {
+                if (!videoLightboxState.isOpen) return;
+                videoLightboxState.isOpen = false;
+                videoLightboxOverlay.classList.remove('is-open');
+                lightboxVideo.pause();
+                AudioEngine.tick(620, 0.014, 0.032);
+                setTimeout(() => {
+                    if (!videoLightboxState.isOpen) {
+                        videoLightboxOverlay.hidden = true;
+                    }
+                }, 240);
+                if (videoNodePasta) {
+                    videoNodePasta.focus({ preventScroll: true });
+                }
+            }
+
+            if (videoRestartBtn) {
+                videoRestartBtn.addEventListener('click', () => {
+                    lightboxVideo.currentTime = 0;
+                    lightboxVideo.play().catch(() => {});
+                    AudioEngine.tick(920, 0.015, 0.035);
+                });
+            }
+
+            if (videoCloseBtn) {
+                videoCloseBtn.addEventListener('click', closeVideoLightbox);
+            }
+
+            if (videoLightboxStage) {
+                videoLightboxStage.addEventListener('pointerdown', (e) => {
+                    if (e.target === videoLightboxStage) {
+                        closeVideoLightbox();
+                    }
+                });
+            }
+
+            if (videoLightboxFrame) {
+                videoLightboxFrame.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                });
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && videoLightboxState.isOpen) {
+                    e.preventDefault();
+                    closeVideoLightbox();
+                }
+            });
+
+            if (videoNodePasta) {
+                videoNodePasta.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openVideoLightbox();
+                });
+                videoNodePasta.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openVideoLightbox();
+                    }
+                });
+            }
+
+            // Canvas video auto-initialization & responsive sync
+            if (canvasPastaVideo) {
+                const initSrc = getActivePastaVideoSrc();
+                canvasPastaVideo.src = initSrc;
+                canvasPastaVideo.muted = true;
+                canvasPastaVideo.playsInline = true;
+                canvasPastaVideo.loop = true;
+                canvasPastaVideo.autoplay = true;
+                canvasPastaVideo.play().catch(() => {
+                    const kickPlay = () => {
+                        canvasPastaVideo.play().catch(() => {});
+                        window.removeEventListener('pointerdown', kickPlay);
+                    };
+                    window.addEventListener('pointerdown', kickPlay, { once: true });
+                });
+            }
 
             const ARTWORK_MAX_COUNT = 40;
             const ARTWORK_EXTS = ['jpg', 'png', 'jpeg'];
@@ -1697,6 +2038,17 @@
             window.addEventListener('resize', () => {
                 if (Math.abs(cam.targetX) < 4 && Math.abs(cam.targetY) < 4) {
                     cam.targetScale = getDefaultScale();
+                }
+                const activeSrc = getActivePastaVideoSrc();
+                if (canvasPastaVideo && canvasPastaVideo.getAttribute('src') !== activeSrc && canvasPastaVideo.src !== activeSrc) {
+                    canvasPastaVideo.src = activeSrc;
+                    canvasPastaVideo.play().catch(() => {});
+                }
+                if (videoLightboxState.isOpen && lightboxVideo && lightboxVideo.getAttribute('src') !== activeSrc && lightboxVideo.src !== activeSrc) {
+                    const currentTime = lightboxVideo.currentTime;
+                    lightboxVideo.src = activeSrc;
+                    lightboxVideo.currentTime = currentTime;
+                    lightboxVideo.play().catch(() => {});
                 }
             });
         })();
