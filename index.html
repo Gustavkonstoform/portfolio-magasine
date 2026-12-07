@@ -36,6 +36,7 @@
             --shadow-rest: 0 14px 32px rgba(17, 24, 39, 0.1);
             --shadow-hover: 0 30px 60px rgba(17, 24, 39, 0.22);
             --chrome-bg: rgba(243, 244, 246, 0.86);
+            --zoom-backdrop: rgba(243, 244, 246, 0.94);
             --mono: 'OCR A Extended', 'IBM Plex Mono', monospace;
             --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
@@ -57,6 +58,7 @@
             --shadow-rest: 0 18px 42px rgba(0, 0, 0, 0.55);
             --shadow-hover: 0 32px 68px rgba(0, 0, 0, 0.84);
             --chrome-bg: rgba(17, 17, 17, 0.86);
+            --zoom-backdrop: rgba(17, 17, 17, 0.95);
         }
 
         * {
@@ -435,6 +437,147 @@
             white-space: nowrap;
         }
 
+        /* =========================================================
+           FRAMELESS ARTWORKS CLUSTER ON CANVAS
+        ========================================================= */
+        .artworks-cluster {
+            position: absolute;
+            left: 300px;
+            top: 96px;
+            width: 600px;
+            z-index: 2;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 18px 18px;
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+
+        .artworks-cluster.has-artworks {
+            display: flex;
+        }
+
+        .artwork-item {
+            appearance: none;
+            display: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+            border-radius: 0;
+            cursor: zoom-in;
+            outline: none;
+            transition: transform 0.3s var(--ease-swiss);
+        }
+
+        .artwork-item.is-loaded {
+            display: inline-flex;
+        }
+
+        .artwork-item:hover {
+            transform: scale(1.06);
+        }
+
+        .artwork-item:focus-visible {
+            outline: 1px solid var(--fg);
+            outline-offset: 6px;
+        }
+
+        .artwork-item img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 104px;
+            max-height: 116px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+            border-radius: 0;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* =========================================================
+           BORDERLESS 1X–4X ARTWORK ZOOM OVERLAY
+        ========================================================= */
+        .artwork-zoom-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: var(--zoom-backdrop);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s var(--ease-swiss);
+        }
+
+        .artwork-zoom-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .artwork-zoom-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            cursor: zoom-out;
+        }
+
+        .artwork-zoom-img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 86vw;
+            max-height: 82vh;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+            border-radius: 0;
+            transform-origin: center center;
+            will-change: transform;
+            cursor: zoom-in;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .artwork-zoom-overlay.is-zoomed .artwork-zoom-stage {
+            cursor: grab;
+        }
+
+        .artwork-zoom-overlay.is-zoomed .artwork-zoom-img {
+            cursor: grab;
+        }
+
+        .artwork-zoom-overlay.is-panning .artwork-zoom-stage,
+        .artwork-zoom-overlay.is-panning .artwork-zoom-img {
+            cursor: grabbing;
+        }
+
+        .artwork-zoom-hud {
+            position: fixed;
+            top: 24px;
+            right: 40px;
+            z-index: 95;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
         @media (max-width: 768px) {
             header,
             footer {
@@ -447,6 +590,10 @@
             .footer-controls {
                 order: -1;
                 gap: 14px;
+            }
+            .artwork-zoom-hud {
+                top: 16px;
+                right: 20px;
             }
         }
 
@@ -488,8 +635,8 @@
                     href="portfoliodesign.html"
                     class="magazine-node"
                     id="mag-1"
-                    data-x="230"
-                    data-y="395"
+                    data-x="135"
+                    data-y="380"
                     data-phase="0.2"
                 >
                     <div class="book-tilt">
@@ -513,42 +660,13 @@
                     </div>
                 </a>
 
-                <!-- Magazine 2: Art Portfolio -->
-                <a
-                    href="artportfolio.html"
-                    class="magazine-node"
-                    id="mag-2"
-                    data-x="600"
-                    data-y="325"
-                    data-phase="2.1"
-                >
-                    <div class="book-tilt">
-                        <div class="magazine-cover">
-                            <div class="cover-fallback" aria-hidden="true">
-                                <span class="cover-fallback-label">02</span>
-                                <svg viewBox="0 0 120 120" stroke-width="1">
-                                    <rect x="24" y="16" width="72" height="88" stroke-opacity="0.35"/>
-                                    <path d="M32 92 C46 44, 74 44, 88 92"/>
-                                    <circle cx="60" cy="38" r="10"/>
-                                </svg>
-                                <span class="cover-fallback-label">ART PORTFOLIO</span>
-                            </div>
-                            <img src="images-art/art-1_2x.webp" alt="Art Portfolio Cover">
-                        </div>
-                    </div>
-                    <div class="magazine-info">
-                        <span class="magazine-title">ART PORTFOLIO</span>
-                        <span class="magazine-type">Fine Arts</span>
-                    </div>
-                </a>
-
-                <!-- Magazine 3: Pasta Magazine -->
+                <!-- Magazine 2: Pasta Magazine -->
                 <a
                     href="https://pasta-magazine.vercel.app/"
                     class="magazine-node"
                     id="mag-3"
-                    data-x="970"
-                    data-y="410"
+                    data-x="1065"
+                    data-y="380"
                     data-phase="4.0"
                 >
                     <div class="book-tilt">
@@ -573,8 +691,27 @@
                 </a>
 
             </div>
+
+            <div class="artworks-cluster" id="artworksCluster" aria-label="Artworks"></div>
         </div>
     </main>
+
+    <div
+        class="artwork-zoom-overlay"
+        id="artworkZoomOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Artwork zoom view"
+        hidden
+    >
+        <div class="artwork-zoom-stage" id="artworkZoomStage">
+            <img class="artwork-zoom-img" id="artworkZoomImg" alt="">
+        </div>
+        <div class="artwork-zoom-hud">
+            <button type="button" class="ctrl-btn" id="artworkZoomLevel" title="Reset artwork zoom">[ 1.0X ]</button>
+            <button type="button" class="ctrl-btn" id="artworkZoomClose">[ CLOSE / ESC ]</button>
+        </div>
+    </div>
 
     <footer>
         <span class="footer-meta">© 2026</span>
@@ -743,8 +880,6 @@
             });
 
             const edgeSpecs = [
-                { from: 'mag-1', to: 'mag-2' },
-                { from: 'mag-2', to: 'mag-3' },
                 { from: 'mag-1', to: 'mag-3' }
             ];
 
@@ -779,8 +914,8 @@
             function getDefaultScale() {
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
-                const fit = Math.min((vw - 80) / 1140, (vh - 140) / 680);
-                return Math.max(0.55, Math.min(1.06, fit));
+                const fit = Math.min((vw - 80) / 1240, (vh - 140) / 720);
+                return Math.max(0.5, Math.min(1.06, fit));
             }
 
             const cam = {
@@ -801,10 +936,11 @@
             });
 
             graphViewport.addEventListener('wheel', (e) => {
+                if (artworkZoomState.isOpen) return;
                 e.preventDefault();
 
                 const factor = Math.exp(-e.deltaY * 0.0014);
-                const nextScale = Math.min(2.2, Math.max(0.5, cam.targetScale * factor));
+                const nextScale = Math.min(3.5, Math.max(0.35, cam.targetScale * factor));
                 if (nextScale === cam.targetScale) return;
 
                 const cx = e.clientX - window.innerWidth * 0.5;
@@ -819,31 +955,50 @@
             }, { passive: false });
 
             let isDragging = false;
+            let didDragCanvas = false;
+            let suppressArtworkClickUntil = 0;
             let dragStartX = 0;
             let dragStartY = 0;
             let camStartX = 0;
             let camStartY = 0;
 
             graphViewport.addEventListener('pointerdown', (e) => {
+                if (artworkZoomState.isOpen) return;
                 if (e.button !== 0 || e.target.closest('.magazine-node')) return;
                 isDragging = true;
+                didDragCanvas = false;
                 dragStartX = e.clientX;
                 dragStartY = e.clientY;
                 camStartX = cam.targetX;
                 camStartY = cam.targetY;
-                graphViewport.classList.add('is-dragging');
-                graphViewport.setPointerCapture(e.pointerId);
+                if (!e.target.closest('.artwork-item')) {
+                    graphViewport.classList.add('is-dragging');
+                    graphViewport.setPointerCapture(e.pointerId);
+                }
             });
 
             window.addEventListener('pointermove', (e) => {
                 if (!isDragging) return;
-                cam.targetX = camStartX + (e.clientX - dragStartX);
-                cam.targetY = camStartY + (e.clientY - dragStartY);
+                const dx = e.clientX - dragStartX;
+                const dy = e.clientY - dragStartY;
+                if (!didDragCanvas && Math.hypot(dx, dy) > 5) {
+                    didDragCanvas = true;
+                    graphViewport.classList.add('is-dragging');
+                    try { graphViewport.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+                if (didDragCanvas) {
+                    cam.targetX = camStartX + dx;
+                    cam.targetY = camStartY + dy;
+                }
             }, { passive: true });
 
             function endDrag() {
                 if (!isDragging) return;
+                if (didDragCanvas) {
+                    suppressArtworkClickUntil = performance.now() + 180;
+                }
                 isDragging = false;
+                didDragCanvas = false;
                 graphViewport.classList.remove('is-dragging');
             }
             window.addEventListener('pointerup', endDrag);
@@ -970,7 +1125,258 @@
                     edge.dotB.setAttribute('cy', (y2 - uy * 140).toFixed(1));
                 }
 
+                if (artworkZoomState.isOpen) {
+                    const zoomLerp = reducedMotion ? 1 : 0.18;
+                    artworkZoomState.x += (artworkZoomState.targetX - artworkZoomState.x) * zoomLerp;
+                    artworkZoomState.y += (artworkZoomState.targetY - artworkZoomState.y) * zoomLerp;
+                    artworkZoomState.scale += (artworkZoomState.targetScale - artworkZoomState.scale) * zoomLerp;
+                    artworkZoomImg.style.transform =
+                        `translate3d(${artworkZoomState.x.toFixed(2)}px, ${artworkZoomState.y.toFixed(2)}px, 0) ` +
+                        `scale(${artworkZoomState.scale.toFixed(4)})`;
+                }
+
                 requestAnimationFrame(renderFrame);
+            }
+
+            /* =========================================================
+               8. FRAMELESS ARTWORKS CLUSTER (1..40, JPG -> PNG -> JPEG)
+            ========================================================= */
+            const artworksCluster = document.getElementById('artworksCluster');
+            const artworkZoomOverlay = document.getElementById('artworkZoomOverlay');
+            const artworkZoomStage = document.getElementById('artworkZoomStage');
+            const artworkZoomImg = document.getElementById('artworkZoomImg');
+            const artworkZoomLevel = document.getElementById('artworkZoomLevel');
+            const artworkZoomClose = document.getElementById('artworkZoomClose');
+
+            const ARTWORK_MAX_COUNT = 40;
+            const ARTWORK_EXTS = ['jpg', 'png', 'jpeg'];
+
+            const artworkZoomState = {
+                isOpen: false,
+                x: 0,
+                y: 0,
+                scale: 1,
+                targetX: 0,
+                targetY: 0,
+                targetScale: 1,
+                openerEl: null,
+                panning: false,
+                didPan: false,
+                downX: 0,
+                downY: 0,
+                startX: 0,
+                startY: 0
+            };
+
+            function clampZoomPan(tx, ty, scale) {
+                if (scale <= 1.01) return { x: 0, y: 0 };
+                const baseW = artworkZoomImg.clientWidth || window.innerWidth * 0.7;
+                const baseH = artworkZoomImg.clientHeight || window.innerHeight * 0.7;
+                const maxX = Math.max(0, (baseW * scale - window.innerWidth * 0.72) * 0.5 + 120);
+                const maxY = Math.max(0, (baseH * scale - window.innerHeight * 0.68) * 0.5 + 120);
+                return {
+                    x: Math.max(-maxX, Math.min(maxX, tx)),
+                    y: Math.max(-maxY, Math.min(maxY, ty))
+                };
+            }
+
+            function syncZoomHud() {
+                const zoomed = artworkZoomState.targetScale > 1.02;
+                artworkZoomOverlay.classList.toggle('is-zoomed', zoomed);
+                artworkZoomLevel.textContent = `[ ${artworkZoomState.targetScale.toFixed(1)}X ]`;
+            }
+
+            function setArtworkZoom(nextScale, anchorX = window.innerWidth * 0.5, anchorY = window.innerHeight * 0.5) {
+                const clampedScale = Math.min(4, Math.max(1, nextScale));
+                if (clampedScale <= 1.01) {
+                    artworkZoomState.targetScale = 1;
+                    artworkZoomState.targetX = 0;
+                    artworkZoomState.targetY = 0;
+                    syncZoomHud();
+                    return;
+                }
+
+                const cx = anchorX - window.innerWidth * 0.5;
+                const cy = anchorY - window.innerHeight * 0.5;
+                const ratio = clampedScale / artworkZoomState.targetScale;
+
+                const rawX = cx - (cx - artworkZoomState.targetX) * ratio;
+                const rawY = cy - (cy - artworkZoomState.targetY) * ratio;
+                const clamped = clampZoomPan(rawX, rawY, clampedScale);
+
+                artworkZoomState.targetScale = clampedScale;
+                artworkZoomState.targetX = clamped.x;
+                artworkZoomState.targetY = clamped.y;
+                syncZoomHud();
+            }
+
+            function openArtworkZoom(src, alt, openerEl) {
+                artworkZoomState.openerEl = openerEl || null;
+                artworkZoomState.x = 0;
+                artworkZoomState.y = 0;
+                artworkZoomState.scale = 1;
+                artworkZoomState.targetX = 0;
+                artworkZoomState.targetY = 0;
+                artworkZoomState.targetScale = 1;
+                artworkZoomState.isOpen = true;
+
+                artworkZoomImg.src = src;
+                artworkZoomImg.alt = alt || '';
+                artworkZoomImg.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+                syncZoomHud();
+
+                artworkZoomOverlay.hidden = false;
+                requestAnimationFrame(() => {
+                    artworkZoomOverlay.classList.add('is-open');
+                });
+                artworkZoomClose.focus({ preventScroll: true });
+                AudioEngine.tick(880, 0.016, 0.038);
+            }
+
+            function closeArtworkZoom() {
+                if (!artworkZoomState.isOpen) return;
+                artworkZoomState.isOpen = false;
+                artworkZoomState.panning = false;
+                artworkZoomOverlay.classList.remove('is-open', 'is-zoomed', 'is-panning');
+                AudioEngine.tick(620, 0.014, 0.032);
+
+                const opener = artworkZoomState.openerEl;
+                artworkZoomState.openerEl = null;
+
+                setTimeout(() => {
+                    if (!artworkZoomState.isOpen) {
+                        artworkZoomOverlay.hidden = true;
+                        artworkZoomImg.removeAttribute('src');
+                    }
+                }, 240);
+
+                if (opener && opener.isConnected) {
+                    opener.focus({ preventScroll: true });
+                }
+            }
+
+            artworkZoomImg.addEventListener('dragstart', (e) => e.preventDefault());
+
+            artworkZoomOverlay.addEventListener('wheel', (e) => {
+                if (!artworkZoomState.isOpen) return;
+                e.preventDefault();
+                e.stopPropagation();
+
+                const factor = Math.exp(-e.deltaY * 0.0018);
+                setArtworkZoom(artworkZoomState.targetScale * factor, e.clientX, e.clientY);
+                AudioEngine.zoomTick();
+            }, { passive: false });
+
+            artworkZoomStage.addEventListener('pointerdown', (e) => {
+                if (!artworkZoomState.isOpen || e.button !== 0) return;
+                artworkZoomState.panning = true;
+                artworkZoomState.didPan = false;
+                artworkZoomState.downX = e.clientX;
+                artworkZoomState.downY = e.clientY;
+                artworkZoomState.startX = artworkZoomState.targetX;
+                artworkZoomState.startY = artworkZoomState.targetY;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!artworkZoomState.isOpen || !artworkZoomState.panning) return;
+                const dx = e.clientX - artworkZoomState.downX;
+                const dy = e.clientY - artworkZoomState.downY;
+                if (!artworkZoomState.didPan && Math.hypot(dx, dy) > 5) {
+                    artworkZoomState.didPan = true;
+                    if (artworkZoomState.targetScale > 1.02) {
+                        artworkZoomOverlay.classList.add('is-panning');
+                    }
+                }
+                if (artworkZoomState.didPan && artworkZoomState.targetScale > 1.02) {
+                    const clamped = clampZoomPan(
+                        artworkZoomState.startX + dx,
+                        artworkZoomState.startY + dy,
+                        artworkZoomState.targetScale
+                    );
+                    artworkZoomState.targetX = clamped.x;
+                    artworkZoomState.targetY = clamped.y;
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!artworkZoomState.isOpen || !artworkZoomState.panning) return;
+                const moved = artworkZoomState.didPan;
+                artworkZoomState.panning = false;
+                artworkZoomState.didPan = false;
+                artworkZoomOverlay.classList.remove('is-panning');
+
+                if (moved || e.button !== 0) return;
+
+                if (e.target === artworkZoomImg) {
+                    if (artworkZoomState.targetScale < 1.35) {
+                        setArtworkZoom(2.4, e.clientX, e.clientY);
+                    } else if (artworkZoomState.targetScale < 3.2) {
+                        setArtworkZoom(4, e.clientX, e.clientY);
+                    } else {
+                        setArtworkZoom(1);
+                    }
+                    AudioEngine.tick(980, 0.012, 0.028);
+                } else if (e.target === artworkZoomStage) {
+                    closeArtworkZoom();
+                }
+            });
+
+            window.addEventListener('pointercancel', () => {
+                artworkZoomState.panning = false;
+                artworkZoomState.didPan = false;
+                artworkZoomOverlay.classList.remove('is-panning');
+            });
+
+            artworkZoomLevel.addEventListener('click', () => {
+                setArtworkZoom(artworkZoomState.targetScale > 1.05 ? 1 : 2.4);
+                AudioEngine.tick(820, 0.014, 0.03);
+            });
+
+            artworkZoomClose.addEventListener('click', closeArtworkZoom);
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && artworkZoomState.isOpen) {
+                    e.preventDefault();
+                    closeArtworkZoom();
+                }
+            });
+
+            for (let n = 1; n <= ARTWORK_MAX_COUNT; n++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'artwork-item';
+                btn.setAttribute('aria-label', `Inspect artwork ${n}`);
+
+                const img = document.createElement('img');
+                img.alt = `Artwork ${n}`;
+                img.decoding = 'async';
+
+                let extIdx = 0;
+
+                img.addEventListener('load', () => {
+                    if (img.naturalWidth > 0) {
+                        btn.classList.add('is-loaded');
+                        artworksCluster.classList.add('has-artworks');
+                    }
+                });
+
+                img.addEventListener('error', () => {
+                    extIdx += 1;
+                    if (extIdx < ARTWORK_EXTS.length) {
+                        img.src = `artworks/${n}.${ARTWORK_EXTS[extIdx]}`;
+                    } else {
+                        btn.remove();
+                    }
+                });
+
+                btn.addEventListener('click', () => {
+                    if (performance.now() < suppressArtworkClickUntil) return;
+                    openArtworkZoom(img.currentSrc || img.src, img.alt, btn);
+                });
+
+                btn.appendChild(img);
+                artworksCluster.appendChild(btn);
+                img.src = `artworks/${n}.${ARTWORK_EXTS[0]}`;
             }
 
             requestAnimationFrame(renderFrame);
