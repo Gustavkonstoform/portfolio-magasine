@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gustav Pregmark — Index</title>
-    <meta name="description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
+    <meta name="description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Engine, Steel Palate Series, Lyfta, and Artworks.">
     <meta property="og:title" content="Gustav Pregmark — Index">
-    <meta property="og:description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
+    <meta property="og:description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Engine, Steel Palate Series, Lyfta, and Artworks.">
     <meta property="og:type" content="website">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,7 @@
         }
 
         /* =========================================================
-           FULL-SHEET BACKGROUND PREVIEW LAYER (ON HOVER)
+           FULL-SHEET LIVE PREVIEW LAYER (PURE COLOR AT REST)
         ========================================================= */
         .bg-preview {
             position: absolute;
@@ -86,25 +86,11 @@
             z-index: 1;
             pointer-events: none;
             opacity: 0;
-            transition: opacity 0.26s var(--ease);
+            transition: opacity 0.24s var(--ease);
             background-color: var(--sheet-bg);
         }
 
         .bg-preview.is-visible {
-            opacity: 1;
-        }
-
-        .bg-preview-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 0.22s var(--ease);
-        }
-
-        .bg-preview-img.is-ready {
             opacity: 1;
         }
 
@@ -120,26 +106,25 @@
             transform-origin: top left;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.26s var(--ease);
+            transition: opacity 0.24s var(--ease);
         }
 
         .bg-preview-frame.is-ready {
             opacity: 1;
         }
 
-        /* Subtle wash so foreground text stays readable over any live page */
         .bg-preview-wash {
             position: absolute;
             inset: 0;
             background: linear-gradient(
                 90deg,
                 rgba(185, 202, 214, 0.88) 0%,
-                rgba(185, 202, 214, 0.28) 42%,
-                rgba(185, 202, 214, 0.22) 86%,
+                rgba(185, 202, 214, 0.25) 42%,
+                rgba(185, 202, 214, 0.2) 86%,
                 rgba(185, 202, 214, 0.82) 100%
             );
             opacity: 0;
-            transition: opacity 0.26s var(--ease);
+            transition: opacity 0.24s var(--ease);
         }
 
         .bg-preview.is-visible .bg-preview-wash {
@@ -294,7 +279,7 @@
         }
 
         /* =========================================================
-           OVERLAYS (ARTWORKS ARCHIVE + 1X–4X ZOOM + VIDEO)
+           OVERLAYS (ARTWORKS ARCHIVE + 1X–4X ZOOM)
         ========================================================= */
         .overlay {
             position: fixed;
@@ -394,23 +379,6 @@
         .overlay.is-zoomed .zoom-img { cursor: grab; }
         .overlay.is-panning .zoom-stage,
         .overlay.is-panning .zoom-img { cursor: grabbing; }
-
-        .video-stage {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .video-player {
-            max-width: 90vw;
-            max-height: 78vh;
-            width: auto;
-            height: auto;
-            background: #000;
-            outline: none;
-        }
     </style>
 </head>
 <body>
@@ -418,9 +386,8 @@
     <div class="frame">
         <main class="sheet" id="sheet" aria-label="Gustav Pregmark Index">
 
-            <!-- Full-Sheet Background Preview (Pure steel-blue at rest, swaps to page preview on hover) -->
+            <!-- Full-Sheet Live Preview (Pure steel-blue at rest, swaps to page preview on hover) -->
             <div class="bg-preview" id="bgPreview" aria-hidden="true">
-                <img class="bg-preview-img" id="bgPreviewImg" alt="">
                 <iframe
                     class="bg-preview-frame"
                     id="bgPreviewFrame"
@@ -438,8 +405,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-src="images/1_2x.webp"
-                    data-live="true"
+                    data-preview-url="https://portfolio.pregmark.com"
                 >
                     <span class="line-prefix">GP-01:</span>
                     <span>Industrial Design</span>
@@ -450,9 +416,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-src="images/drapery-cover.webp"
-                    data-exts="jpg,png,jpeg"
-                    data-live="true"
+                    data-preview-url="https://drapery.pregmark.com"
                 >
                     <span class="line-prefix">GP-02:</span>
                     <span>The Drapery Series</span>
@@ -463,8 +427,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-src="images-pasta/pasta-cover.webp"
-                    data-live="true"
+                    data-preview-url="https://ppe01.pregmark.com/#page=4"
                 >
                     <span class="line-prefix">GP-03:</span>
                     <span>PPE01 Pasta Engine</span>
@@ -475,8 +438,6 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-src="assets-thesis/thesis-cover.webp"
-                    data-exts="jpg,png,jpeg"
                 >
                     <span class="line-prefix">GP-04:</span>
                     <span>Steel Palate Series</span>
@@ -487,9 +448,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-src="lyfta-assets/lyfta-cover.webp"
-                    data-exts="jpg,png,jpeg"
-                    data-live="true"
+                    data-preview-url="https://lyfta.pregmark.com"
                 >
                     <span class="line-prefix">GP-05:</span>
                     <span>Lyfta</span>
@@ -498,25 +457,14 @@
                 <button
                     type="button"
                     class="index-line is-active-link"
-                    id="openVideoRow"
-                    data-src="images-pasta/pasta-cover.webp"
+                    id="openArtworksRow"
                 >
                     <span class="line-prefix">GP-06:</span>
-                    <span>PPE01 Demo Clip</span>
-                </button>
-
-                <button
-                    type="button"
-                    class="index-line is-active-link"
-                    id="openArtworksRow"
-                    data-src="artworks/1.jpg"
-                    data-exts="png,jpeg,webp"
-                >
-                    <span class="line-prefix">GP-07:</span>
                     <span>Artworks</span>
                 </button>
 
                 <!-- Unfinished Archival Lines -->
+                <span class="index-line is-empty" aria-hidden="true">GP-07:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-08:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-09:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-10:</span>
@@ -562,7 +510,7 @@
     <!-- Artworks Archive Overlay -->
     <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
         <div class="overlay-bar">
-            <span>GP-07: Artworks</span>
+            <span>GP-06: Artworks</span>
             <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
         </div>
         <div class="artworks-body">
@@ -583,29 +531,17 @@
         </div>
     </div>
 
-    <!-- Video Overlay -->
-    <div class="overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="PPE01 Demo Video" hidden>
-        <div class="overlay-bar">
-            <span>GP-06: PPE01 Demo Clip</span>
-            <button type="button" class="overlay-close" id="closeVideoBtn">close (esc)</button>
-        </div>
-        <div class="video-stage" id="videoStage">
-            <video id="lightboxVideo" class="video-player" playsinline controls preload="auto"></video>
-        </div>
-    </div>
-
     <script>
         (() => {
             'use strict';
 
             /* =========================================================
-               1. FULL-SHEET BACKGROUND PREVIEW ON HOVER
+               1. FULL-SHEET LIVE PAGE PREVIEW ON HOVER (NO COVER FALLBACKS)
             ========================================================= */
             const sheet = document.getElementById('sheet');
             const indexCol = document.getElementById('indexCol');
             const links = Array.from(document.querySelectorAll('.index-line.is-active-link'));
             const bgPreview = document.getElementById('bgPreview');
-            const bgPreviewImg = document.getElementById('bgPreviewImg');
             const bgPreviewFrame = document.getElementById('bgPreviewFrame');
 
             let previewToken = 0;
@@ -622,51 +558,27 @@
                 isHovering = true;
                 const token = ++previewToken;
 
-                sheet.classList.add('has-bg-preview');
                 indexCol.classList.add('is-hovering');
                 links.forEach((l) => l.classList.toggle('is-hovered', l === el));
 
-                bgPreview.classList.add('is-visible');
-                bgPreviewImg.classList.remove('is-ready');
-                bgPreviewFrame.classList.remove('is-ready');
                 clearTimeout(hoverTimer);
+                bgPreviewFrame.classList.remove('is-ready');
 
-                const href = el.getAttribute('href') || '';
-                const allowLive = el.dataset.live === 'true' && /^https?:\/\//i.test(href);
-
-                if (allowLive) {
-                    hoverTimer = setTimeout(() => {
-                        if (!isHovering || token !== previewToken) return;
-                        bgPreviewFrame.src = href;
-                    }, 110);
-                } else {
+                const previewUrl = el.dataset.previewUrl || '';
+                if (!previewUrl) {
+                    sheet.classList.remove('has-bg-preview');
+                    bgPreview.classList.remove('is-visible');
                     bgPreviewFrame.removeAttribute('src');
+                    return;
                 }
 
-                // Load cover image immediately as instant visual / fallback if iframe blocks
-                const src = el.dataset.src || '';
-                if (!src) return;
+                sheet.classList.add('has-bg-preview');
+                bgPreview.classList.add('is-visible');
 
-                const exts = (el.dataset.exts || '').split(',').map(s => s.trim()).filter(Boolean);
-                const base = src.replace(/\.[^/.]+$/, '');
-                const candidates = [src, ...exts.map(ext => `${base}.${ext}`)];
-                let idx = 0;
-
-                function tryNext() {
-                    if (token !== previewToken) return;
-                    if (idx >= candidates.length) return;
-                    const url = candidates[idx++];
-                    const probe = new Image();
-                    probe.onload = () => {
-                        if (token !== previewToken) return;
-                        bgPreviewImg.src = url;
-                        bgPreviewImg.classList.add('is-ready');
-                    };
-                    probe.onerror = tryNext;
-                    probe.src = url;
-                }
-
-                tryNext();
+                hoverTimer = setTimeout(() => {
+                    if (!isHovering || token !== previewToken) return;
+                    bgPreviewFrame.src = previewUrl;
+                }, 100);
             }
 
             function hideBgPreview() {
@@ -679,7 +591,6 @@
                 links.forEach((l) => l.classList.remove('is-hovered'));
 
                 bgPreview.classList.remove('is-visible');
-                bgPreviewImg.classList.remove('is-ready');
                 bgPreviewFrame.classList.remove('is-ready');
                 bgPreviewFrame.removeAttribute('src');
             }
@@ -692,45 +603,7 @@
             });
 
             /* =========================================================
-               2. VIDEO OVERLAY
-            ========================================================= */
-            const PASTA_VIDEO_DESKTOP = "https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4";
-            const PASTA_VIDEO_MOBILE = "https://raw.githubusercontent.com/Gustavkonstoform/PastaMagazine/main/demo-mobile.mp4";
-
-            const videoOverlay = document.getElementById('videoOverlay');
-            const lightboxVideo = document.getElementById('lightboxVideo');
-            const openVideoRow = document.getElementById('openVideoRow');
-            const closeVideoBtn = document.getElementById('closeVideoBtn');
-            const videoStage = document.getElementById('videoStage');
-            let videoOpen = false;
-
-            function openVideo() {
-                hideBgPreview();
-                videoOpen = true;
-                const src = window.innerWidth <= 768 ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
-                if (lightboxVideo.src !== src) lightboxVideo.src = src;
-                lightboxVideo.currentTime = 0;
-                videoOverlay.hidden = false;
-                requestAnimationFrame(() => videoOverlay.classList.add('is-open'));
-                lightboxVideo.play().catch(() => {});
-            }
-
-            function closeVideo() {
-                if (!videoOpen) return;
-                videoOpen = false;
-                videoOverlay.classList.remove('is-open');
-                lightboxVideo.pause();
-                setTimeout(() => { if (!videoOpen) videoOverlay.hidden = true; }, 220);
-            }
-
-            openVideoRow.addEventListener('click', openVideo);
-            closeVideoBtn.addEventListener('click', closeVideo);
-            videoStage.addEventListener('click', (e) => {
-                if (e.target === videoStage) closeVideo();
-            });
-
-            /* =========================================================
-               3. ARTWORKS OVERLAY + LOADER
+               2. ARTWORKS OVERLAY + LOADER
             ========================================================= */
             const artworksOverlay = document.getElementById('artworksOverlay');
             const artworksGrid = document.getElementById('artworksGrid');
@@ -865,7 +738,7 @@
             }
 
             /* =========================================================
-               4. ARTWORK 1X–4X ZOOM
+               3. ARTWORK 1X–4X ZOOM
             ========================================================= */
             const zoomOverlay = document.getElementById('artworkZoomOverlay');
             const zoomStage = document.getElementById('artworkZoomStage');
@@ -950,7 +823,6 @@
             window.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
                 if (z.open) closeZoom();
-                else if (videoOpen) closeVideo();
                 else if (artworksOpen) closeArtworks();
             });
         })();
