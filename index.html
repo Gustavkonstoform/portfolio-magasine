@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gustav Pregmark — Portfolio</title>
-    <meta name="description" content="Gustav Pregmark — Industrial Design, Fine Arts, and Parametric Pasta Generator.">
+    <meta name="description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
     <meta property="og:title" content="Gustav Pregmark — Portfolio">
-    <meta property="og:description" content="Gustav Pregmark — Industrial Design, Fine Arts, and Parametric Pasta Generator.">
+    <meta property="og:description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -283,16 +283,16 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 1580px;
-            height: 820px;
+            width: 1600px;
+            height: 920px;
             transform-origin: 0 0;
         }
 
         .graph-edges {
             position: absolute;
             inset: 0;
-            width: 1580px;
-            height: 820px;
+            width: 1600px;
+            height: 920px;
             overflow: visible;
             pointer-events: none;
             z-index: 1;
@@ -487,8 +487,8 @@
         ========================================================= */
         .artworks-cluster {
             position: absolute;
-            left: 1140px;
-            top: 410px;
+            left: 1150px;
+            top: 450px;
             width: 400px;
             transform: translateY(-50%);
             z-index: 2;
@@ -508,7 +508,9 @@
 
         .artwork-item {
             appearance: none;
-            display: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: transparent;
             border: none;
             box-shadow: none;
@@ -523,7 +525,6 @@
         }
 
         .artwork-item.is-loaded {
-            display: inline-flex;
             opacity: 1;
             transform: scale(1);
         }
@@ -1009,7 +1010,7 @@
 
     <main class="graph-viewport" id="graphViewport" aria-label="Projects Archive">
         <div class="graph-world" id="graphWorld">
-            <svg class="graph-edges" id="graphEdges" viewBox="0 0 1580 820" aria-hidden="true"></svg>
+            <svg class="graph-edges" id="graphEdges" viewBox="0 0 1600 920" aria-hidden="true"></svg>
 
             <div class="graph-nodes" id="graphNodes">
 
@@ -1019,7 +1020,7 @@
                     class="magazine-node"
                     id="mag-1"
                     data-x="170"
-                    data-y="460"
+                    data-y="435"
                     data-phase="0.2"
                 >
                     <div class="book-tilt">
@@ -1051,7 +1052,7 @@
                     class="magazine-node is-landscape"
                     id="mag-thesis"
                     data-x="540"
-                    data-y="330"
+                    data-y="225"
                     data-phase="2.2"
                     aria-label="Steel Palate Series — Thesis Project"
                 >
@@ -1082,15 +1083,17 @@
                     </div>
                 </a>
 
-                <!-- Magazine 3: Parametric Pasta Generator -->
+                <!-- Magazine 3: Parametric Pasta Generator (PPE01) -->
                 <a
-                    href="https://pasta-magazine.vercel.app/"
+                    href="https://ppe01.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="magazine-node"
                     id="mag-3"
                     data-x="910"
-                    data-y="470"
+                    data-y="480"
                     data-phase="4.0"
-                    aria-label="Parametric Pasta Generator — Food Design"
+                    aria-label="Parametric Pasta Generator (PPE01) — Food Design"
                 >
                     <div class="book-tilt">
                         <div class="magazine-cover">
@@ -1113,12 +1116,50 @@
                     </div>
                 </a>
 
+                <!-- Project 4: Lyfta -->
+                <a
+                    href="https://lyfta.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="magazine-node"
+                    id="mag-lyfta"
+                    data-x="555"
+                    data-y="635"
+                    data-phase="5.4"
+                    aria-label="Lyfta — Project"
+                >
+                    <div class="book-tilt">
+                        <div class="magazine-cover">
+                            <div class="cover-fallback" aria-hidden="true">
+                                <span class="cover-fallback-label">04</span>
+                                <svg viewBox="0 0 120 120" stroke-width="1">
+                                    <rect x="20" y="20" width="80" height="80" stroke-opacity="0.28"/>
+                                    <line x1="60" y1="88" x2="60" y2="32"/>
+                                    <polyline points="42,50 60,32 78,50"/>
+                                    <line x1="34" y1="88" x2="86" y2="88" stroke-opacity="0.5"/>
+                                    <circle cx="60" cy="32" r="2.5" fill="currentColor" stroke="none"/>
+                                </svg>
+                                <span class="cover-fallback-label">LYFTA</span>
+                            </div>
+                            <img
+                                src="images-lyfta/lyfta-cover.webp"
+                                alt="Lyfta Cover"
+                                data-fallback-exts="jpg,png,jpeg"
+                            >
+                        </div>
+                    </div>
+                    <div class="magazine-info">
+                        <span class="magazine-title">LYFTA</span>
+                        <span class="magazine-type">Project</span>
+                    </div>
+                </a>
+
                 <!-- Floating Video Node above Parametric Pasta Generator (PPE01) -->
                 <div
                     class="video-node"
                     id="video-node-pasta"
                     data-x="945"
-                    data-y="130"
+                    data-y="135"
                     data-phase="4.3"
                     role="button"
                     tabindex="0"
@@ -1198,7 +1239,7 @@
     >
         <div class="library-drawer-header">
             <div class="library-header-meta">
-                <span class="library-header-tag">INDEX // 01–03</span>
+                <span class="library-header-tag">INDEX // 01–04</span>
                 <span class="library-header-title">PUBLICATIONS & RESEARCH</span>
             </div>
             <button type="button" class="ctrl-btn" id="libraryCloseBtn" aria-label="Close index drawer">[ CLOSE / ESC ]</button>
@@ -1218,7 +1259,7 @@
                 </div>
             </div>
 
-            <!-- 02: Parametric Pasta Generator -->
+            <!-- 02: Parametric Pasta Generator (PPE01) -->
             <div class="library-entry">
                 <div class="library-entry-top">
                     <span class="library-entry-num">02</span>
@@ -1227,7 +1268,7 @@
                 <div class="library-entry-title">PARAMETRIC PASTA GENERATOR</div>
                 <div class="library-entry-actions">
                     <button type="button" class="library-action-btn" data-jump-node="mag-3">[ FOCUS ◉ ]</button>
-                    <a href="https://pasta-magazine.vercel.app/" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
+                    <a href="https://ppe01.pregmark.com" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
                 </div>
             </div>
 
@@ -1241,6 +1282,19 @@
                 <div class="library-entry-actions">
                     <button type="button" class="library-action-btn" data-jump-node="mag-thesis">[ FOCUS ◉ ]</button>
                     <a href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN PDF ↗ ]</a>
+                </div>
+            </div>
+
+            <!-- 04: Lyfta -->
+            <div class="library-entry">
+                <div class="library-entry-top">
+                    <span class="library-entry-num">04</span>
+                    <span class="library-entry-type">Project</span>
+                </div>
+                <div class="library-entry-title">LYFTA</div>
+                <div class="library-entry-actions">
+                    <button type="button" class="library-action-btn" data-jump-node="mag-lyfta">[ FOCUS ◉ ]</button>
+                    <a href="https://lyfta.pregmark.com" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
                 </div>
             </div>
         </div>
@@ -1426,8 +1480,8 @@
             /* =========================================================
                4. ARCHITECTURAL GRAPH & 1PX WIRES BETWEEN NODES
             ========================================================= */
-            const WORLD_W = 1580;
-            const WORLD_H = 820;
+            const WORLD_W = 1600;
+            const WORLD_H = 920;
             const SVG_NS = 'http://www.w3.org/2000/svg';
 
             const nodeMap = new Map();
@@ -1454,6 +1508,8 @@
             const edgeSpecs = [
                 { from: 'mag-1', to: 'mag-thesis', type: 'mag-to-mag' },
                 { from: 'mag-thesis', to: 'mag-3', type: 'mag-to-mag' },
+                { from: 'mag-1', to: 'mag-lyfta', type: 'mag-to-mag' },
+                { from: 'mag-lyfta', to: 'mag-3', type: 'mag-to-mag' },
                 { from: 'video-node-pasta', to: 'mag-3', type: 'video-to-mag' }
             ];
 
@@ -2389,7 +2445,7 @@
             /* =========================================================
                8. LIGHTNING-FAST ADAPTIVE ARTWORKS ENGINE
             ========================================================= */
-            const ARTWORK_STORAGE_KEY = 'gp_artworks_manifest_v2';
+            const ARTWORK_STORAGE_KEY = 'gp_artworks_manifest_v3';
             let activeArtworkUrls = [];
 
             function renderArtworks(urls) {
@@ -2412,24 +2468,15 @@
                     const img = document.createElement('img');
                     img.alt = `Artwork ${labelNum}`;
                     img.decoding = 'async';
-                    if (idx < 12) {
-                        img.loading = 'eager';
-                        try { img.fetchPriority = 'high'; } catch (_) {}
-                    } else {
-                        img.loading = 'lazy';
-                    }
+                    img.loading = 'eager';
+                    try { img.fetchPriority = 'high'; } catch (_) {}
 
                     const markLoaded = () => {
                         btn.classList.add('is-loaded');
                         artworksCluster.classList.add('has-artworks');
                     };
 
-                    if (img.complete && img.naturalWidth > 0) {
-                        markLoaded();
-                    } else {
-                        img.onload = markLoaded;
-                    }
-
+                    img.onload = markLoaded;
                     img.onerror = () => {
                         btn.remove();
                     };
@@ -2447,6 +2494,10 @@
                     }, { passive: true, once: true });
 
                     img.src = url;
+                    if (img.complete && img.naturalWidth > 0) {
+                        markLoaded();
+                    }
+
                     btn.appendChild(img);
                     fragment.appendChild(btn);
                 });
@@ -2458,6 +2509,8 @@
 
             // Level 0: 0ms Instant Cache Restoration from localStorage
             try {
+                localStorage.removeItem('gp_artworks_manifest_v1');
+                localStorage.removeItem('gp_artworks_manifest_v2');
                 const cachedManifest = localStorage.getItem(ARTWORK_STORAGE_KEY);
                 if (cachedManifest) {
                     const parsed = JSON.parse(cachedManifest);
@@ -2541,7 +2594,7 @@
                             consecutiveFails++;
                         }
                     }
-                    if (consecutiveFails >= 2 && foundInBatch === 0) break;
+                    if (consecutiveFails >= 6 && foundInBatch === 0) break;
                 }
 
                 if (discovered.length > 0) {
