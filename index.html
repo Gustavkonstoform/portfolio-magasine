@@ -11,30 +11,15 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gustav Pregmark — Works Index</title>
-    <meta name="description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
-    <meta property="og:title" content="Gustav Pregmark — Works Index">
-    <meta property="og:description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
-    <meta property="og:type" content="website">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #f8f8f6;
-            --fg: #1c1c1c;
-            --fg-muted: #5a5a5a;
-            --row-hover: rgba(28, 28, 28, 0.055);
-            --border: rgba(28, 28, 28, 0.14);
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            --frame-bg: #ffffff;
+            --sheet-bg: #b9cad6;
+            --ink: #0f1113;
+            --ink-muted: rgba(15, 17, 19, 0.55);
+            --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -47,12 +32,9 @@
         html, body {
             width: 100%;
             min-height: 100%;
-            background-color: var(--bg);
-            color: var(--fg);
+            background-color: var(--frame-bg);
+            color: var(--ink);
             font-family: var(--sans);
-            font-size: 13px;
-            line-height: 1.38;
-            letter-spacing: -0.01em;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -71,270 +53,248 @@
         }
 
         /* =========================================================
-           EXHIBITION SHEET LAYOUT
+           OUTER WHITE FRAME & STEEL-BLUE SHEET (LANDSCAPE DESKTOP)
         ========================================================= */
-        .sheet {
-            max-width: 1220px;
+        .frame {
+            width: 100%;
             min-height: 100dvh;
-            margin: 0 auto;
-            padding: 28px 36px 26px;
+            padding: clamp(14px, 2.2vw, 28px);
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 44px;
+            align-items: stretch;
+            justify-content: center;
         }
 
-        /* Top Column Header Bar */
-        .sheet-head {
+        .sheet {
+            width: 100%;
+            min-height: calc(100dvh - clamp(28px, 4.4vw, 56px));
+            background-color: var(--sheet-bg);
+            padding: clamp(20px, 2.8vw, 38px) clamp(20px, 3vw, 42px);
             display: grid;
-            grid-template-columns: 215px minmax(0, 1fr);
-            gap: 32px;
-            align-items: baseline;
-            font-size: 13px;
+            grid-template-columns: auto minmax(260px, 1fr) auto;
+            grid-template-rows: 1fr auto;
+            column-gap: clamp(24px, 4vw, 64px);
+            row-gap: 20px;
+            position: relative;
         }
 
-        .brand-mark {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 400;
-            letter-spacing: -0.01em;
-        }
-
-        .brand-glyph {
-            font-size: 11px;
-            letter-spacing: -0.06em;
-        }
-
-        .table-cols {
-            display: grid;
-            grid-template-columns: 52px minmax(170px, 1.35fr) minmax(150px, 1.15fr) minmax(130px, 1fr) 24px 52px;
-            gap: 12px;
-            align-items: baseline;
-        }
-
-        .table-cols .col-right {
-            text-align: right;
-        }
-
-        /* Main Two-Column Body */
-        .sheet-body {
-            display: grid;
-            grid-template-columns: 215px minmax(0, 1fr);
-            gap: 32px;
-            align-items: start;
-            flex: 1;
-        }
-
-        /* Left Sidebar (Intro + Legend Indexes) */
-        .sidebar {
+        /* =========================================================
+           LEFT COLUMN: DENSE CATALOGUE LINES
+        ========================================================= */
+        .index-col {
+            grid-column: 1;
+            grid-row: 1 / 3;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 36px;
-            font-size: 12.5px;
-            line-height: 1.36;
-        }
-
-        .sidebar-intro {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .sidebar-index-group {
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
-
-        .legend-block {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .legend-title {
-            margin-bottom: 6px;
-            font-weight: 400;
-        }
-
-        .legend-row {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 1fr);
-            gap: 6px;
-            align-items: baseline;
-        }
-
-        .legend-dot-row {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 1fr);
-            gap: 6px;
-            align-items: center;
-        }
-
-        /* Dots matching Nomen Nescio sheet */
-        .dot-filled,
-        .dot-hollow {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            vertical-align: middle;
-        }
-
-        .dot-filled {
-            background-color: var(--fg);
-        }
-
-        .dot-hollow {
-            border: 1px solid var(--fg);
-            background-color: transparent;
-        }
-
-        /* Right Dense Index Table */
-        .catalog-list {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .catalog-row {
-            padding: 4px 6px;
-            margin: 0 -6px;
-            border-radius: 2px;
-            transition: background-color 0.12s ease;
+            justify-content: flex-start;
+            font-size: clamp(17px, 2.15vw, 29px);
+            line-height: 1.18;
+            letter-spacing: -0.02em;
             font-variant-numeric: tabular-nums;
+            z-index: 3;
         }
 
-        .catalog-row:hover,
-        .catalog-row:focus-visible {
-            background-color: var(--row-hover);
+        .index-line {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.35em;
+            white-space: nowrap;
+            width: fit-content;
+            transition: opacity 0.16s ease, transform 0.2s var(--ease);
+        }
+
+        .index-line.is-active-link {
+            cursor: pointer;
+        }
+
+        .index-col.is-hovering .index-line.is-active-link:not(.is-hovered) {
+            opacity: 0.35;
+        }
+
+        .index-line.is-active-link:hover,
+        .index-line.is-active-link:focus-visible {
+            opacity: 1;
+            transform: translateX(4px);
             outline: none;
         }
 
-        .catalog-row .col-dot {
+        .index-line.is-empty {
+            color: var(--ink);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .line-prefix {
+            display: inline-block;
+        }
+
+        /* =========================================================
+           CENTER OPEN SPACE: PURE COLOR AT REST, PREVIEW ON HOVER
+        ========================================================= */
+        .preview-stage {
+            grid-column: 2;
+            grid-row: 1;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 220px;
+            pointer-events: none;
         }
 
-        .catalog-row .col-year {
-            text-align: right;
+        .preview-slot {
+            width: 100%;
+            height: 100%;
+            max-width: 560px;
+            max-height: 64vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.22s var(--ease), transform 0.26s var(--ease);
+            position: relative;
         }
 
-        .catalog-divider {
-            height: 14px;
+        .preview-slot.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Bottom 4-Column Footer */
-        .sheet-footer {
-            display: grid;
-            grid-template-columns: 215px minmax(0, 1fr) minmax(0, 1fr) auto;
-            gap: 32px;
-            align-items: baseline;
-            font-size: 12.5px;
-            padding-top: 12px;
+        .preview-slot img {
+            max-width: 100%;
+            max-height: 58vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.18s ease;
         }
 
-        .sheet-footer a:hover {
+        .preview-slot img.is-ready {
+            opacity: 1;
+        }
+
+        .preview-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+
+        .preview-fallback.is-shown {
+            opacity: 1;
+        }
+
+        .preview-fallback-title {
+            font-size: clamp(16px, 1.5vw, 22px);
+            letter-spacing: -0.02em;
+        }
+
+        .preview-fallback-sub {
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           BOTTOM-CENTER/RIGHT CONTACT BLOCK
+        ========================================================= */
+        .contact-block {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: end;
+            justify-self: start;
+            font-size: clamp(13px, 1.05vw, 15px);
+            line-height: 1.32;
+            letter-spacing: -0.01em;
+            z-index: 3;
+        }
+
+        .contact-block a {
+            display: block;
+        }
+
+        .contact-block a:hover {
             text-decoration: underline;
             text-underline-offset: 3px;
         }
 
         /* =========================================================
-           FLOATING HOVER PREVIEW (HIDDEN AT REST)
+           RIGHT EDGE: VERTICAL STACKED NAME
         ========================================================= */
-        .hover-preview {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 60;
-            width: 310px;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
-            padding: 10px;
-            pointer-events: none;
-            opacity: 0;
-            transform: translate3d(-9999px, -9999px, 0) scale(0.97);
-            transition: opacity 0.18s var(--ease);
+        .vertical-name {
+            grid-column: 3;
+            grid-row: 1 / 3;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-        }
-
-        .hover-preview.is-visible {
-            opacity: 1;
-        }
-
-        .hover-preview-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background: #efefec;
-            overflow: hidden;
-            display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            font-size: clamp(17px, 2.15vw, 29px);
+            line-height: 1.18;
+            letter-spacing: 0;
+            user-select: none;
+            z-index: 3;
         }
 
-        .hover-preview-stage img {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.16s ease;
-        }
-
-        .hover-preview-stage img.is-ready {
-            opacity: 1;
-        }
-
-        .hover-preview-fallback {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 12px;
-            font-size: 11px;
-            color: var(--fg-muted);
-        }
-
-        .hover-preview-fallback-center {
-            font-size: 13px;
-            color: var(--fg);
-            letter-spacing: -0.01em;
-        }
-
-        .hover-preview-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-size: 11px;
-            color: var(--fg-muted);
-            gap: 8px;
-        }
-
-        .hover-preview-title {
-            color: var(--fg);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .vertical-gap {
+            height: 1.18em;
         }
 
         /* =========================================================
-           OVERLAYS (ARTWORKS ARCHIVE + ZOOM + VIDEO)
+           MOBILE: PORTRAIT POSTER LAYOUT (EXACT REFERENCE FEEL)
+        ========================================================= */
+        @media (max-width: 860px) {
+            .frame {
+                padding: 14px;
+            }
+            .sheet {
+                min-height: calc(100dvh - 28px);
+                padding: 18px 16px;
+                grid-template-columns: 1fr auto;
+                grid-template-rows: 1fr auto;
+                column-gap: 12px;
+                row-gap: 24px;
+            }
+            .index-col {
+                grid-column: 1;
+                grid-row: 1 / 3;
+                font-size: clamp(15px, 4.4vw, 20px);
+                line-height: 1.24;
+            }
+            .preview-stage {
+                display: none;
+            }
+            .vertical-name {
+                grid-column: 2;
+                grid-row: 1;
+                font-size: clamp(15px, 4.4vw, 20px);
+                line-height: 1.24;
+            }
+            .contact-block {
+                grid-column: 1 / 3;
+                grid-row: 2;
+                justify-self: end;
+                text-align: left;
+                font-size: 13px;
+                padding-right: 12px;
+            }
+        }
+
+        /* =========================================================
+           OVERLAYS (ARTWORKS ARCHIVE + 1X–4X ZOOM + VIDEO)
         ========================================================= */
         .overlay {
             position: fixed;
             inset: 0;
             z-index: 90;
-            background: rgba(248, 248, 246, 0.98);
+            background: rgba(185, 202, 214, 0.98);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s var(--ease);
@@ -351,9 +311,8 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            padding: 24px 36px;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
+            padding: 22px 32px;
+            font-size: 14px;
         }
 
         .overlay-close:hover {
@@ -364,11 +323,11 @@
         .artworks-body {
             flex: 1;
             overflow-y: auto;
-            padding: 36px;
+            padding: 24px 32px 48px;
         }
 
         .artworks-grid {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -435,7 +394,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 32px;
+            padding: 24px;
         }
 
         .video-player {
@@ -446,271 +405,166 @@
             background: #000;
             outline: none;
         }
-
-        /* =========================================================
-           RESPONSIVE
-        ========================================================= */
-        @media (max-width: 920px) {
-            .sheet {
-                padding: 20px 18px 24px;
-                gap: 28px;
-            }
-            .sheet-head,
-            .sheet-body {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .sheet-head .table-cols {
-                display: none;
-            }
-            .table-cols {
-                grid-template-columns: 42px minmax(0, 1.3fr) minmax(0, 1fr) 20px 44px;
-            }
-            .col-medium {
-                display: none;
-            }
-            .sidebar {
-                order: 2;
-                gap: 20px;
-            }
-            .catalog-list {
-                order: 1;
-            }
-            .sheet-footer {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px 16px;
-            }
-            .hover-preview {
-                display: none;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <div class="sheet">
-        <!-- Top Header Row -->
-        <header class="sheet-head">
-            <a href="/" class="brand-mark">
-                <span class="brand-glyph" aria-hidden="true">|×|</span>
-                <span>Gustav Pregmark</span>
-            </a>
-            <div class="table-cols" aria-hidden="true">
-                <span>Ref.Nr</span>
-                <span>Project Name</span>
-                <span>Discipline / Scope</span>
-                <span class="col-medium">Format / Stack</span>
-                <span></span>
-                <span class="col-right">Year</span>
-            </div>
-        </header>
+    <div class="frame">
+        <main class="sheet" aria-label="Gustav Pregmark Index">
 
-        <!-- Main Sheet Body -->
-        <main class="sheet-body">
-            <!-- Left Sidebar: Intro + Index Legends -->
-            <aside class="sidebar">
-                <div class="sidebar-intro">
-                    <p>2024–2026</p>
-                    <p>
-                        Welcome to the digital archive of Gustav Pregmark.
-                        All works listed are industrial design projects,
-                        computational tools, and visual studies.
-                    </p>
-                    <p>
-                        Hover any entry to preview the project. Click any row
-                        to open the live presentation, web app, or publication.
-                    </p>
-                </div>
-
-                <div class="sidebar-index-group">
-                    <div class="legend-block">
-                        <div class="legend-title">Discipline Index</div>
-                        <div class="legend-row"><span>ID</span><span>Industrial Design</span></div>
-                        <div class="legend-row"><span>FD</span><span>Food Design</span></div>
-                        <div class="legend-row"><span>CMF</span><span>Color, Material, Finish</span></div>
-                        <div class="legend-row"><span>CAD</span><span>Parametric / 3D</span></div>
-                        <div class="legend-row"><span>FA</span><span>Fine Arts</span></div>
-                    </div>
-
-                    <div class="legend-block">
-                        <div class="legend-title">Format Index</div>
-                        <div class="legend-row"><span>APP</span><span>Interactive Web App</span></div>
-                        <div class="legend-row"><span>WEB</span><span>Portfolio / Exhibition</span></div>
-                        <div class="legend-row"><span>PDF</span><span>Thesis Publication</span></div>
-                        <div class="legend-row"><span>MOV</span><span>Demo Video Clip</span></div>
-                        <div class="legend-row"><span>ARC</span><span>Image Archive</span></div>
-                    </div>
-
-                    <div class="legend-block">
-                        <div class="legend-dot-row"><span><span class="dot-filled"></span></span><span>Live Site / App</span></div>
-                        <div class="legend-dot-row"><span><span class="dot-hollow"></span></span><span>Archive / Media</span></div>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Right Main Catalog List -->
-            <section class="catalog-list" id="catalogList" aria-label="Projects Catalogue">
+            <!-- Left Column: Active Projects + Unfinished Catalogue Lines -->
+            <nav class="index-col" id="indexCol" aria-label="Works">
                 <a
                     href="https://portfolio.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="table-cols catalog-row"
-                    data-preview-title="Industrial Design Portfolio"
-                    data-preview-host="portfolio.pregmark.com"
-                    data-preview-ref="101"
-                    data-preview-src="images/1_2x.webp"
+                    class="index-line is-active-link"
+                    data-title="Industrial Design"
+                    data-sub="portfolio.pregmark.com"
+                    data-src="images/1_2x.webp"
                 >
-                    <span>101</span>
+                    <span class="line-prefix">GP-01:</span>
                     <span>Industrial Design</span>
-                    <span>ID, CMF, CAD</span>
-                    <span class="col-medium">100% WEB</span>
-                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
-                    <span class="col-year">2026</span>
                 </a>
 
                 <a
                     href="https://drapery.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="table-cols catalog-row"
-                    data-preview-title="The Drapery Series — Georg Jensen"
-                    data-preview-host="drapery.pregmark.com"
-                    data-preview-ref="102"
-                    data-preview-src="images/drapery-cover.webp"
-                    data-preview-fallback-exts="jpg,png,jpeg"
+                    class="index-line is-active-link"
+                    data-title="The Drapery Series"
+                    data-sub="drapery.pregmark.com"
+                    data-src="images/drapery-cover.webp"
+                    data-exts="jpg,png,jpeg"
                 >
-                    <span>102</span>
+                    <span class="line-prefix">GP-02:</span>
                     <span>The Drapery Series</span>
-                    <span>ID, CMF, CAD</span>
-                    <span class="col-medium">100% APP</span>
-                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
-                    <span class="col-year">2024</span>
                 </a>
 
                 <a
                     href="https://ppe01.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="table-cols catalog-row"
-                    data-preview-title="Parametric Pasta Generator (PPE01)"
-                    data-preview-host="ppe01.pregmark.com"
-                    data-preview-ref="201"
-                    data-preview-src="images-pasta/pasta-cover.webp"
+                    class="index-line is-active-link"
+                    data-title="Parametric Pasta Engine"
+                    data-sub="ppe01.pregmark.com"
+                    data-src="images-pasta/pasta-cover.webp"
                 >
-                    <span>201</span>
-                    <span>Parametric Pasta Generator</span>
-                    <span>FD, CAD, ID</span>
-                    <span class="col-medium">100% APP</span>
-                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
-                    <span class="col-year">2026</span>
+                    <span class="line-prefix">GP-03:</span>
+                    <span>PPE01 Pasta Engine</span>
                 </a>
 
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="table-cols catalog-row"
-                    data-preview-title="Steel Palate Series — Thesis"
-                    data-preview-host="lup.lub.lu.se"
-                    data-preview-ref="202"
-                    data-preview-src="assets-thesis/thesis-cover.webp"
-                    data-preview-fallback-exts="jpg,png,jpeg"
+                    class="index-line is-active-link"
+                    data-title="Steel Palate Series"
+                    data-sub="Thesis Publication (PDF)"
+                    data-src="assets-thesis/thesis-cover.webp"
+                    data-exts="jpg,png,jpeg"
                 >
-                    <span>202</span>
+                    <span class="line-prefix">GP-04:</span>
                     <span>Steel Palate Series</span>
-                    <span>ID, FD, Thesis</span>
-                    <span class="col-medium">100% PDF</span>
-                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
-                    <span class="col-year">2025</span>
                 </a>
 
                 <a
                     href="https://lyfta.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="table-cols catalog-row"
-                    data-preview-title="Lyfta"
-                    data-preview-host="lyfta.pregmark.com"
-                    data-preview-ref="301"
-                    data-preview-src="lyfta-assets/lyfta-cover.webp"
-                    data-preview-fallback-exts="jpg,png,jpeg"
+                    class="index-line is-active-link"
+                    data-title="Lyfta"
+                    data-sub="lyfta.pregmark.com"
+                    data-src="lyfta-assets/lyfta-cover.webp"
+                    data-exts="jpg,png,jpeg"
                 >
-                    <span>301</span>
+                    <span class="line-prefix">GP-05:</span>
                     <span>Lyfta</span>
-                    <span>ID, Project</span>
-                    <span class="col-medium">100% WEB</span>
-                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
-                    <span class="col-year">2026</span>
                 </a>
 
-                <div class="catalog-divider" aria-hidden="true"></div>
-
                 <button
                     type="button"
-                    class="table-cols catalog-row"
+                    class="index-line is-active-link"
                     id="openVideoRow"
-                    data-preview-title="PPE01 — Demo Clip"
-                    data-preview-host="demo.mp4"
-                    data-preview-ref="401"
-                    data-preview-src="images-pasta/pasta-cover.webp"
+                    data-title="PPE01 Demo Clip"
+                    data-sub="Video"
+                    data-src="images-pasta/pasta-cover.webp"
                 >
-                    <span>401</span>
+                    <span class="line-prefix">GP-06:</span>
                     <span>PPE01 Demo Clip</span>
-                    <span>FD, CAD</span>
-                    <span class="col-medium">100% MOV</span>
-                    <span class="col-dot"><span class="dot-hollow" title="Media"></span></span>
-                    <span class="col-year">2026</span>
                 </button>
 
                 <button
                     type="button"
-                    class="table-cols catalog-row"
+                    class="index-line is-active-link"
                     id="openArtworksRow"
-                    data-preview-title="Artworks Archive"
-                    data-preview-host="artworks/"
-                    data-preview-ref="501"
-                    data-preview-src="artworks/1.jpg"
-                    data-preview-fallback-exts="png,jpeg,webp"
+                    data-title="Artworks"
+                    data-sub="Visual Archive"
+                    data-src="artworks/1.jpg"
+                    data-exts="png,jpeg,webp"
                 >
-                    <span>501</span>
+                    <span class="line-prefix">GP-07:</span>
                     <span>Artworks</span>
-                    <span>FA, Visual Studies</span>
-                    <span class="col-medium">100% ARC</span>
-                    <span class="col-dot"><span class="dot-hollow" title="Archive"></span></span>
-                    <span class="col-year">2024–</span>
                 </button>
-            </section>
-        </main>
 
-        <!-- Bottom 4-Column Footer -->
-        <footer class="sheet-footer">
-            <a href="https://pregmark.com">pregmark.com</a>
-            <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
-            <span>Lund, Sweden</span>
-            <span>© 2026 Gustav Pregmark</span>
-        </footer>
-    </div>
+                <!-- Unfinished Archival Lines (matching reference rhythm) -->
+                <span class="index-line is-empty" aria-hidden="true">GP-08:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-09:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-10:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-11:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-12:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-13:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-14:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-15:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-16:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-17:</span>
+                <span class="index-line is-empty" aria-hidden="true">GP-18:</span>
+            </nav>
 
-    <!-- Floating Hover Preview (Only visible while hovering a row) -->
-    <div class="hover-preview" id="hoverPreview" aria-hidden="true">
-        <div class="hover-preview-stage">
-            <div class="hover-preview-fallback">
-                <span id="hpRef">101</span>
-                <span class="hover-preview-fallback-center" id="hpFallbackTitle">Industrial Design</span>
-                <span id="hpFallbackHost">portfolio.pregmark.com</span>
+            <!-- Open Negative Space: Pure background at rest, Preview on hover -->
+            <div class="preview-stage" aria-hidden="true">
+                <div class="preview-slot" id="previewSlot">
+                    <img id="previewImg" alt="">
+                    <div class="preview-fallback" id="previewFallback">
+                        <span class="preview-fallback-title" id="previewFallbackTitle"></span>
+                        <span class="preview-fallback-sub" id="previewFallbackSub"></span>
+                    </div>
+                </div>
             </div>
-            <img id="hpImg" alt="">
-        </div>
-        <div class="hover-preview-meta">
-            <span class="hover-preview-title" id="hpTitle">Industrial Design</span>
-            <span id="hpHost">portfolio.pregmark.com</span>
-        </div>
+
+            <!-- Contact Info Bottom Right of Open Space -->
+            <footer class="contact-block">
+                <a href="https://pregmark.com">pregmark.com</a>
+                <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
+                <span>Lund, Sweden</span>
+            </footer>
+
+            <!-- Vertical Stacked Name Along Right Edge -->
+            <aside class="vertical-name" aria-label="Gustav Pregmark">
+                <span>G</span>
+                <span>U</span>
+                <span>S</span>
+                <span>T</span>
+                <span>A</span>
+                <span>V</span>
+                <span class="vertical-gap" aria-hidden="true"></span>
+                <span>P</span>
+                <span>R</span>
+                <span>E</span>
+                <span>G</span>
+                <span>M</span>
+                <span>A</span>
+                <span>R</span>
+                <span>K</span>
+            </aside>
+
+        </main>
     </div>
 
     <!-- Artworks Archive Overlay -->
     <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
         <div class="overlay-bar">
-            <span>501 — Artworks Archive</span>
+            <span>GP-07: Artworks</span>
             <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
         </div>
         <div class="artworks-body">
@@ -734,7 +588,7 @@
     <!-- Video Overlay -->
     <div class="overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="PPE01 Demo Video" hidden>
         <div class="overlay-bar">
-            <span>401 — PPE01 Demo Clip</span>
+            <span>GP-06: PPE01 Demo Clip</span>
             <button type="button" class="overlay-close" id="closeVideoBtn">close (esc)</button>
         </div>
         <div class="video-stage" id="videoStage">
@@ -747,100 +601,79 @@
             'use strict';
 
             /* =========================================================
-               1. FLOATING HOVER PREVIEW
+               1. NEGATIVE-SPACE HOVER PREVIEW
             ========================================================= */
-            const hoverPreview = document.getElementById('hoverPreview');
-            const hpImg = document.getElementById('hpImg');
-            const hpTitle = document.getElementById('hpTitle');
-            const hpHost = document.getElementById('hpHost');
-            const hpRef = document.getElementById('hpRef');
-            const hpFallbackTitle = document.getElementById('hpFallbackTitle');
-            const hpFallbackHost = document.getElementById('hpFallbackHost');
-            const rows = Array.from(document.querySelectorAll('.catalog-row'));
+            const indexCol = document.getElementById('indexCol');
+            const links = Array.from(document.querySelectorAll('.index-line.is-active-link'));
+            const previewSlot = document.getElementById('previewSlot');
+            const previewImg = document.getElementById('previewImg');
+            const previewFallback = document.getElementById('previewFallback');
+            const previewFallbackTitle = document.getElementById('previewFallbackTitle');
+            const previewFallbackSub = document.getElementById('previewFallbackSub');
 
-            let previewToken = 0;
-            let isHovering = false;
+            let loadToken = 0;
 
-            function positionPreview(clientX, clientY) {
-                const pad = 20;
-                const w = hoverPreview.offsetWidth || 310;
-                const h = hoverPreview.offsetHeight || 270;
-                let x = clientX + 24;
-                let y = clientY - h * 0.35;
+            function showPreview(el) {
+                const token = ++loadToken;
+                indexCol.classList.add('is-hovering');
+                links.forEach((l) => l.classList.toggle('is-hovered', l === el));
 
-                if (x + w + pad > window.innerWidth) {
-                    x = clientX - w - 24;
-                }
-                if (y + h + pad > window.innerHeight) {
-                    y = window.innerHeight - h - pad;
-                }
-                if (y < pad) y = pad;
-                if (x < pad) x = pad;
+                const title = el.dataset.title || '';
+                const sub = el.dataset.sub || '';
+                const src = el.dataset.src || '';
+                const exts = (el.dataset.exts || '').split(',').map(s => s.trim()).filter(Boolean);
 
-                hoverPreview.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-            }
+                previewFallbackTitle.textContent = title;
+                previewFallbackSub.textContent = sub;
+                previewImg.classList.remove('is-ready');
+                previewFallback.classList.remove('is-shown');
+                previewSlot.classList.add('is-visible');
 
-            function showPreview(row, e) {
-                isHovering = true;
-                const token = ++previewToken;
-                const title = row.dataset.previewTitle || '';
-                const host = row.dataset.previewHost || '';
-                const ref = row.dataset.previewRef || '';
-                const src = row.dataset.previewSrc || '';
-                const exts = (row.dataset.previewFallbackExts || '').split(',').map(s => s.trim()).filter(Boolean);
-
-                hpTitle.textContent = title;
-                hpHost.textContent = host;
-                hpRef.textContent = ref;
-                hpFallbackTitle.textContent = title;
-                hpFallbackHost.textContent = host;
-
-                hpImg.classList.remove('is-ready');
-
-                if (e && typeof e.clientX === 'number') {
-                    positionPreview(e.clientX, e.clientY);
-                } else {
-                    const r = row.getBoundingClientRect();
-                    positionPreview(r.right - 60, r.top);
+                if (!src) {
+                    previewFallback.classList.add('is-shown');
+                    return;
                 }
 
-                hoverPreview.classList.add('is-visible');
-
-                if (!src) return;
                 const base = src.replace(/\.[^/.]+$/, '');
                 const candidates = [src, ...exts.map(ext => `${base}.${ext}`)];
                 let idx = 0;
 
                 function tryNext() {
-                    if (token !== previewToken) return;
-                    if (idx >= candidates.length) return;
+                    if (token !== loadToken) return;
+                    if (idx >= candidates.length) {
+                        previewFallback.classList.add('is-shown');
+                        return;
+                    }
                     const url = candidates[idx++];
                     const probe = new Image();
                     probe.onload = () => {
-                        if (token !== previewToken) return;
-                        hpImg.src = url;
-                        hpImg.alt = title;
-                        hpImg.classList.add('is-ready');
+                        if (token !== loadToken) return;
+                        previewImg.src = url;
+                        previewImg.alt = title;
+                        previewFallback.classList.remove('is-shown');
+                        previewImg.classList.add('is-ready');
                     };
                     probe.onerror = tryNext;
                     probe.src = url;
                 }
+
                 tryNext();
             }
 
             function hidePreview() {
-                isHovering = false;
-                hoverPreview.classList.remove('is-visible');
+                ++loadToken;
+                indexCol.classList.remove('is-hovering');
+                links.forEach((l) => l.classList.remove('is-hovered'));
+                previewSlot.classList.remove('is-visible');
+                previewImg.classList.remove('is-ready');
+                previewFallback.classList.remove('is-shown');
             }
 
-            rows.forEach((row) => {
-                row.addEventListener('pointerenter', (e) => showPreview(row, e));
-                row.addEventListener('pointermove', (e) => {
-                    if (isHovering) positionPreview(e.clientX, e.clientY);
-                });
-                row.addEventListener('pointerleave', hidePreview);
-                row.addEventListener('focus', () => showPreview(row, null));
-                row.addEventListener('blur', hidePreview);
+            links.forEach((el) => {
+                el.addEventListener('pointerenter', () => showPreview(el));
+                el.addEventListener('pointerleave', hidePreview);
+                el.addEventListener('focus', () => showPreview(el));
+                el.addEventListener('blur', hidePreview);
             });
 
             /* =========================================================
@@ -1018,828 +851,6 @@
 
             /* =========================================================
                4. ARTWORK 1X–4X ZOOM
-            ========================================================= */
-            const zoomOverlay = document.getElementById('artworkZoomOverlay');
-            const zoomStage = document.getElementById('artworkZoomStage');
-            const zoomImg = document.getElementById('artworkZoomImg');
-            const zoomLevelBtn = document.getElementById('artworkZoomLevel');
-            const zoomCloseBtn = document.getElementById('artworkZoomClose');
-
-            const z = { open: false, scale: 1, x: 0, y: 0, down: false, moved: false, sx: 0, sy: 0, ox: 0, oy: 0 };
-
-            function applyZoom() {
-                zoomImg.style.transform = `translate3d(${z.x}px, ${z.y}px, 0) scale(${z.scale})`;
-                zoomLevelBtn.textContent = `${z.scale.toFixed(1)}x`;
-                zoomOverlay.classList.toggle('is-zoomed', z.scale > 1.02);
-            }
-
-            function openZoom(src, alt) {
-                z.open = true; z.scale = 1; z.x = 0; z.y = 0;
-                zoomImg.src = src;
-                zoomImg.alt = alt || '';
-                applyZoom();
-                zoomOverlay.hidden = false;
-                requestAnimationFrame(() => zoomOverlay.classList.add('is-open'));
-            }
-
-            function closeZoom() {
-                if (!z.open) return;
-                z.open = false;
-                zoomOverlay.classList.remove('is-open', 'is-zoomed', 'is-panning');
-                setTimeout(() => { if (!z.open) { zoomOverlay.hidden = true; zoomImg.removeAttribute('src'); } }, 220);
-            }
-
-            zoomCloseBtn.addEventListener('click', closeZoom);
-            zoomLevelBtn.addEventListener('click', () => {
-                z.scale = z.scale > 1.05 ? 1 : 2.2;
-                if (z.scale === 1) { z.x = 0; z.y = 0; }
-                applyZoom();
-            });
-
-            zoomOverlay.addEventListener('wheel', (e) => {
-                if (!z.open) return;
-                e.preventDefault();
-                z.scale = Math.min(4, Math.max(1, z.scale * Math.exp(-e.deltaY * 0.0018)));
-                if (z.scale <= 1.02) { z.scale = 1; z.x = 0; z.y = 0; }
-                applyZoom();
-            }, { passive: false });
-
-            zoomStage.addEventListener('pointerdown', (e) => {
-                if (!z.open || e.button !== 0) return;
-                z.down = true; z.moved = false;
-                z.sx = e.clientX; z.sy = e.clientY;
-                z.ox = z.x; z.oy = z.y;
-            });
-
-            window.addEventListener('pointermove', (e) => {
-                if (!z.open || !z.down) return;
-                const dx = e.clientX - z.sx;
-                const dy = e.clientY - z.sy;
-                if (Math.hypot(dx, dy) > 4) z.moved = true;
-                if (z.moved && z.scale > 1.02) {
-                    zoomOverlay.classList.add('is-panning');
-                    z.x = z.ox + dx;
-                    z.y = z.oy + dy;
-                    applyZoom();
-                }
-            }, { passive: true });
-
-            window.addEventListener('pointerup', (e) => {
-                if (!z.open || !z.down) return;
-                const moved = z.moved;
-                z.down = false; z.moved = false;
-                zoomOverlay.classList.remove('is-panning');
-                if (moved) return;
-                if (e.target === zoomImg) {
-                    z.scale = z.scale < 1.3 ? 2.2 : (z.scale < 3.2 ? 3.8 : 1);
-                    if (z.scale === 1) { z.x = 0; z.y = 0; }
-                    applyZoom();
-                } else if (e.target === zoomStage) {
-                    closeZoom();
-                }
-            });
-
-            window.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape') return;
-                if (z.open) closeZoom();
-                else if (videoOpen) closeVideo();
-                else if (artworksOpen) closeArtworks();
-            });
-        })();
-    </script>
-</body>
-</html>
-
-    <style>
-        :root {
-            --bg: #ffffff;
-            --fg: #111111;
-            --fg-muted: #666666;
-            --line: #e2e2e2;
-            --line-strong: #111111;
-            --row-hover: #f7f7f7;
-            --dot-live: #22c55e;
-            --dot-archive: #9ca3af;
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-            --ease: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background-color: var(--bg);
-            color: var(--fg);
-            font-family: var(--sans);
-            font-size: 15px;
-            line-height: 1.45;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-            color: inherit;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        /* =========================================================
-           PAGE SHELL & TOP BAR
-        ========================================================= */
-        .page {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 28px 40px 64px;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 24px;
-            font-size: 16px;
-            letter-spacing: -0.01em;
-        }
-
-        .brand {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            text-decoration-thickness: 1px;
-        }
-
-        .brand em {
-            font-style: italic;
-        }
-
-        .topnav {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .topnav a,
-        .topnav button {
-            transition: opacity 0.18s ease;
-        }
-
-        .topnav a:hover,
-        .topnav button:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .topnav-sep {
-            color: var(--fg-muted);
-            margin-right: 4px;
-        }
-
-        /* =========================================================
-           CATALOGUE INDEX TABLE
-        ========================================================= */
-        .index-wrap {
-            margin-top: clamp(96px, 20vh, 210px);
-            flex: 1;
-        }
-
-        .index-grid {
-            display: grid;
-            grid-template-columns: 92px minmax(0, 1.6fr) minmax(140px, 1fr) 130px 44px;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .index-head {
-            padding: 0 0 10px;
-            border-bottom: 1px solid var(--line);
-            font-size: 12px;
-            color: var(--fg-muted);
-            text-transform: lowercase;
-        }
-
-        .index-head span:last-child {
-            text-align: right;
-        }
-
-        .index-list {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .index-row {
-            padding: 15px 0;
-            border-bottom: 1px solid var(--line);
-            transition: background-color 0.15s ease;
-            text-align: left;
-            width: 100%;
-        }
-
-        .index-row:hover,
-        .index-row:focus-visible {
-            background-color: var(--row-hover);
-            outline: none;
-        }
-
-        .col-year {
-            font-variant-numeric: tabular-nums;
-            color: var(--fg);
-        }
-
-        .col-title {
-            font-weight: 400;
-            letter-spacing: -0.01em;
-        }
-
-        .index-row:hover .col-title {
-            font-style: italic;
-        }
-
-        .col-type {
-            color: var(--fg);
-        }
-
-        .col-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-        }
-
-        .status-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background-color: var(--dot-live);
-            flex-shrink: 0;
-        }
-
-        .status-dot.is-archive {
-            background-color: var(--dot-archive);
-        }
-
-        .col-open {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        .open-box {
-            width: 15px;
-            height: 15px;
-            border: 1px solid var(--fg);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            line-height: 1;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .index-row:hover .open-box,
-        .index-row:focus-visible .open-box {
-            background-color: var(--fg);
-            color: var(--bg);
-        }
-
-        /* =========================================================
-           MINIMAL FOOTER
-        ========================================================= */
-        .page-footer {
-            margin-top: 72px;
-            padding-top: 16px;
-            border-top: 1px solid var(--line);
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 16px;
-            font-size: 12px;
-            color: var(--fg-muted);
-            flex-wrap: wrap;
-        }
-
-        .page-footer a:hover {
-            color: var(--fg);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        /* =========================================================
-           OVERLAYS (ARTWORKS ARCHIVE + 1X–4X ZOOM + VIDEO)
-        ========================================================= */
-        .overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            background: rgba(255, 255, 255, 0.98);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.22s var(--ease);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .overlay.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .overlay-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 28px 40px;
-            border-bottom: 1px solid var(--line);
-            font-size: 14px;
-        }
-
-        .overlay-close:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .artworks-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 40px;
-        }
-
-        .artworks-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 28px;
-            align-items: center;
-        }
-
-        .artwork-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: zoom-in;
-            opacity: 0;
-            transition: opacity 0.25s ease, transform 0.25s var(--ease);
-        }
-
-        .artwork-item.is-loaded {
-            opacity: 1;
-        }
-
-        .artwork-item:hover {
-            transform: scale(1.03);
-        }
-
-        .artwork-item img {
-            display: block;
-            max-width: 100%;
-            max-height: 220px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .artworks-empty {
-            color: var(--fg-muted);
-            font-size: 14px;
-        }
-
-        /* Zoom Overlay */
-        .zoom-stage {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            touch-action: none;
-            cursor: zoom-out;
-        }
-
-        .zoom-img {
-            display: block;
-            max-width: 88vw;
-            max-height: 80vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            transform-origin: center center;
-            cursor: zoom-in;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .overlay.is-zoomed .zoom-stage,
-        .overlay.is-zoomed .zoom-img {
-            cursor: grab;
-        }
-
-        .overlay.is-panning .zoom-stage,
-        .overlay.is-panning .zoom-img {
-            cursor: grabbing;
-        }
-
-        /* Video Overlay */
-        .video-stage {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 32px;
-        }
-
-        .video-player {
-            max-width: 90vw;
-            max-height: 78vh;
-            width: auto;
-            height: auto;
-            background: #000;
-            outline: none;
-        }
-
-        /* =========================================================
-           MOBILE
-        ========================================================= */
-        @media (max-width: 768px) {
-            .page {
-                padding: 20px 18px 48px;
-            }
-            .topbar {
-                font-size: 15px;
-            }
-            .index-wrap {
-                margin-top: 64px;
-            }
-            .index-grid {
-                grid-template-columns: 58px minmax(0, 1fr) 86px 28px;
-                gap: 10px;
-            }
-            .col-type,
-            .index-head .col-type {
-                display: none;
-            }
-            .overlay-bar {
-                padding: 20px 18px;
-            }
-            .artworks-body {
-                padding: 24px 18px;
-            }
-            .artworks-grid {
-                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-                gap: 18px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="page">
-        <header class="topbar">
-            <a href="/" class="brand">Gustav <em>Pregmark</em> (Works)</a>
-            <nav class="topnav" aria-label="Primary">
-                <a href="#index">index</a><span class="topnav-sep">,</span>
-                <button type="button" id="openArtworksTop">artworks</button><span class="topnav-sep">,</span>
-                <a href="mailto:gustav@pregmark.com">contact</a>
-            </nav>
-        </header>
-
-        <main class="index-wrap" id="index" aria-label="Project Index">
-            <div class="index-grid index-head" aria-hidden="true">
-                <span>year</span>
-                <span>title</span>
-                <span class="col-type">type</span>
-                <span>status</span>
-                <span>open</span>
-            </div>
-
-            <div class="index-list">
-                <!-- 01: Industrial Design Portfolio -->
-                <a
-                    href="https://portfolio.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="index-grid index-row"
-                >
-                    <span class="col-year">2026</span>
-                    <span class="col-title">Industrial Design</span>
-                    <span class="col-type">portfolio</span>
-                    <span class="col-status"><span class="status-dot"></span>live</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
-                </a>
-
-                <!-- 02: The Drapery Series -->
-                <a
-                    href="https://drapery.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="index-grid index-row"
-                >
-                    <span class="col-year">2024</span>
-                    <span class="col-title">The Drapery Series</span>
-                    <span class="col-type">industrial design</span>
-                    <span class="col-status"><span class="status-dot"></span>live</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
-                </a>
-
-                <!-- 03: Parametric Pasta Generator (PPE01) -->
-                <a
-                    href="https://ppe01.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="index-grid index-row"
-                >
-                    <span class="col-year">2026</span>
-                    <span class="col-title">Parametric Pasta Generator (PPE01)</span>
-                    <span class="col-type">food design</span>
-                    <span class="col-status"><span class="status-dot"></span>live</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
-                </a>
-
-                <!-- 04: Steel Palate Series -->
-                <a
-                    href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="index-grid index-row"
-                >
-                    <span class="col-year">2025</span>
-                    <span class="col-title">Steel Palate Series</span>
-                    <span class="col-type">thesis project</span>
-                    <span class="col-status"><span class="status-dot"></span>pdf</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
-                </a>
-
-                <!-- 05: Lyfta -->
-                <a
-                    href="https://lyfta.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="index-grid index-row"
-                >
-                    <span class="col-year">2026</span>
-                    <span class="col-title">Lyfta</span>
-                    <span class="col-type">project</span>
-                    <span class="col-status"><span class="status-dot"></span>live</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
-                </a>
-
-                <!-- 06: PPE01 Demo Video -->
-                <button type="button" class="index-grid index-row" id="openVideoRow">
-                    <span class="col-year">2026</span>
-                    <span class="col-title">PPE01 — Demo Clip</span>
-                    <span class="col-type">video</span>
-                    <span class="col-status"><span class="status-dot is-archive"></span>clip</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">▶</span></span>
-                </button>
-
-                <!-- 07: Artworks Archive -->
-                <button type="button" class="index-grid index-row" id="openArtworksRow">
-                    <span class="col-year">2024–</span>
-                    <span class="col-title">Artworks</span>
-                    <span class="col-type">archive</span>
-                    <span class="col-status"><span class="status-dot is-archive"></span>archive</span>
-                    <span class="col-open"><span class="open-box" aria-hidden="true">+</span></span>
-                </button>
-            </div>
-        </main>
-
-        <footer class="page-footer">
-            <span>© 2026 Gustav Pregmark</span>
-            <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
-        </footer>
-    </div>
-
-    <!-- Artworks Archive Overlay -->
-    <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
-        <div class="overlay-bar">
-            <span>Artworks — Archive</span>
-            <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
-        </div>
-        <div class="artworks-body">
-            <div class="artworks-grid" id="artworksGrid">
-                <p class="artworks-empty" id="artworksStatus">Loading artworks…</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Artwork Zoom Overlay -->
-    <div class="overlay" id="artworkZoomOverlay" role="dialog" aria-modal="true" aria-label="Artwork Zoom" hidden>
-        <div class="overlay-bar">
-            <button type="button" id="artworkZoomLevel">1.0x</button>
-            <button type="button" class="overlay-close" id="artworkZoomClose">close (esc)</button>
-        </div>
-        <div class="zoom-stage" id="artworkZoomStage">
-            <img class="zoom-img" id="artworkZoomImg" alt="">
-        </div>
-    </div>
-
-    <!-- Video Overlay -->
-    <div class="overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="PPE01 Demo Video" hidden>
-        <div class="overlay-bar">
-            <span>PPE01 — Demo Clip</span>
-            <button type="button" class="overlay-close" id="closeVideoBtn">close (esc)</button>
-        </div>
-        <div class="video-stage" id="videoStage">
-            <video id="lightboxVideo" class="video-player" playsinline controls preload="auto"></video>
-        </div>
-    </div>
-
-    <script>
-        (() => {
-            'use strict';
-
-            /* =========================================================
-               VIDEO OVERLAY
-            ========================================================= */
-            const PASTA_VIDEO_DESKTOP = "https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4";
-            const PASTA_VIDEO_MOBILE = "https://raw.githubusercontent.com/Gustavkonstoform/PastaMagazine/main/demo-mobile.mp4";
-
-            function getVideoSrc() {
-                const isMobile = window.innerWidth <= 768;
-                return isMobile ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
-            }
-
-            const videoOverlay = document.getElementById('videoOverlay');
-            const lightboxVideo = document.getElementById('lightboxVideo');
-            const openVideoRow = document.getElementById('openVideoRow');
-            const closeVideoBtn = document.getElementById('closeVideoBtn');
-            const videoStage = document.getElementById('videoStage');
-            let videoOpen = false;
-
-            function openVideo() {
-                videoOpen = true;
-                const src = getVideoSrc();
-                if (lightboxVideo.src !== src) lightboxVideo.src = src;
-                lightboxVideo.currentTime = 0;
-                videoOverlay.hidden = false;
-                requestAnimationFrame(() => videoOverlay.classList.add('is-open'));
-                lightboxVideo.play().catch(() => {});
-            }
-
-            function closeVideo() {
-                if (!videoOpen) return;
-                videoOpen = false;
-                videoOverlay.classList.remove('is-open');
-                lightboxVideo.pause();
-                setTimeout(() => { if (!videoOpen) videoOverlay.hidden = true; }, 220);
-            }
-
-            openVideoRow.addEventListener('click', openVideo);
-            closeVideoBtn.addEventListener('click', closeVideo);
-            videoStage.addEventListener('click', (e) => {
-                if (e.target === videoStage) closeVideo();
-            });
-
-            /* =========================================================
-               ARTWORKS OVERLAY + LOADER
-            ========================================================= */
-            const artworksOverlay = document.getElementById('artworksOverlay');
-            const artworksGrid = document.getElementById('artworksGrid');
-            const artworksStatus = document.getElementById('artworksStatus');
-            const openArtworksTop = document.getElementById('openArtworksTop');
-            const openArtworksRow = document.getElementById('openArtworksRow');
-            const closeArtworksBtn = document.getElementById('closeArtworksBtn');
-
-            let artworksOpen = false;
-            let artworksLoaded = false;
-
-            function openArtworks() {
-                artworksOpen = true;
-                artworksOverlay.hidden = false;
-                requestAnimationFrame(() => artworksOverlay.classList.add('is-open'));
-                if (!artworksLoaded) {
-                    artworksLoaded = true;
-                    loadArtworks();
-                }
-            }
-
-            function closeArtworks() {
-                if (!artworksOpen) return;
-                artworksOpen = false;
-                artworksOverlay.classList.remove('is-open');
-                setTimeout(() => { if (!artworksOpen) artworksOverlay.hidden = true; }, 220);
-            }
-
-            openArtworksTop.addEventListener('click', openArtworks);
-            openArtworksRow.addEventListener('click', openArtworks);
-            closeArtworksBtn.addEventListener('click', closeArtworks);
-
-            function renderArtworks(urls) {
-                if (!Array.isArray(urls) || urls.length === 0) {
-                    artworksStatus.textContent = 'No artworks found.';
-                    return;
-                }
-                const frag = document.createDocumentFragment();
-                urls.forEach((url, idx) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'artwork-item';
-                    btn.setAttribute('aria-label', `Inspect artwork ${idx + 1}`);
-
-                    const img = document.createElement('img');
-                    img.alt = `Artwork ${idx + 1}`;
-                    img.decoding = 'async';
-                    img.loading = 'lazy';
-                    img.onload = () => btn.classList.add('is-loaded');
-                    img.onerror = () => btn.remove();
-                    img.src = url;
-
-                    btn.addEventListener('click', () => openZoom(img.currentSrc || url, img.alt));
-                    btn.appendChild(img);
-                    frag.appendChild(btn);
-                });
-                artworksGrid.innerHTML = '';
-                artworksGrid.appendChild(frag);
-            }
-
-            async function loadArtworks() {
-                const STORAGE_KEY = 'gp_artworks_manifest_v3';
-                try {
-                    const cached = localStorage.getItem(STORAGE_KEY);
-                    if (cached) {
-                        const parsed = JSON.parse(cached);
-                        if (Array.isArray(parsed) && parsed.length > 0) renderArtworks(parsed);
-                    }
-                } catch (_) {}
-
-                try {
-                    const res = await fetch('/api/artworks', { cache: 'no-cache' });
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
-                            renderArtworks(data.artworks);
-                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
-                            return;
-                        }
-                    }
-                } catch (_) {}
-
-                try {
-                    const res = await fetch('artworks.json', { cache: 'no-cache' });
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
-                            renderArtworks(data.artworks);
-                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
-                            return;
-                        }
-                    }
-                } catch (_) {}
-
-                const exts = ['jpg', 'png', 'jpeg', 'webp'];
-                let dominantExt = null;
-                for (const ext of exts) {
-                    const ok = await new Promise((resolve) => {
-                        const p = new Image();
-                        p.onload = () => resolve(true);
-                        p.onerror = () => resolve(false);
-                        p.src = `artworks/1.${ext}`;
-                    });
-                    if (ok) { dominantExt = ext; break; }
-                }
-
-                if (!dominantExt) {
-                    artworksStatus.textContent = 'No artworks found.';
-                    return;
-                }
-
-                const discovered = [`artworks/1.${dominantExt}`];
-                let misses = 0;
-                for (let n = 2; n <= 60; n++) {
-                    const url = `artworks/${n}.${dominantExt}`;
-                    const ok = await new Promise((resolve) => {
-                        const p = new Image();
-                        p.onload = () => resolve(true);
-                        p.onerror = () => resolve(false);
-                        p.src = url;
-                    });
-                    if (ok) {
-                        discovered.push(url);
-                        misses = 0;
-                    } else {
-                        misses++;
-                        if (misses >= 6) break;
-                    }
-                }
-
-                renderArtworks(discovered);
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(discovered)); } catch (_) {}
-            }
-
-            /* =========================================================
-               ARTWORK 1X–4X ZOOM
             ========================================================= */
             const zoomOverlay = document.getElementById('artworkZoomOverlay');
             const zoomStage = document.getElementById('artworkZoomStage');
