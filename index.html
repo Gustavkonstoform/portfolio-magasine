@@ -96,7 +96,7 @@
             row-gap: 20px;
             position: relative;
             overflow: hidden;
-            transition: background-color 0.35s var(--ease);
+            transition: background-color 1.1s var(--ease);
         }
 
         /* =========================================================
@@ -211,7 +211,7 @@
         }
 
         /* =========================================================
-           BOTTOM CONTACT & TONE SWITCHER BLOCK
+           BOTTOM CONTACT BLOCK
         ========================================================= */
         .contact-block {
             grid-column: 2;
@@ -240,26 +240,6 @@
         .contact-block a:hover {
             text-decoration: underline;
             text-underline-offset: 3px;
-        }
-
-        .tone-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 8px;
-            font-size: 12px;
-        }
-
-        .tone-btn {
-            font-size: 12px;
-            padding: 1px 4px;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.15s ease;
-        }
-
-        .tone-btn:hover,
-        .tone-btn.is-active {
-            border-bottom-color: var(--ink);
         }
 
         /* =========================================================
@@ -318,9 +298,6 @@
                 text-align: left;
                 font-size: 13px;
                 padding-right: 12px;
-            }
-            .tone-row {
-                justify-content: flex-start;
             }
         }
 
@@ -448,8 +425,6 @@
             <nav class="index-col" id="indexCol" aria-label="Works">
                 <a
                     href="https://portfolio.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     class="index-line is-active-link"
                     data-preview-url="https://portfolio.pregmark.com"
                 >
@@ -459,8 +434,6 @@
 
                 <a
                     href="https://drapery.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     class="index-line is-active-link"
                     data-preview-url="https://drapery.pregmark.com"
                 >
@@ -470,8 +443,6 @@
 
                 <a
                     href="https://ppe01.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     class="index-line is-active-link"
                     data-preview-url="https://ppe01.pregmark.com/#page=4"
                 >
@@ -481,8 +452,6 @@
 
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     class="index-line is-active-link"
                 >
                     <span class="line-prefix">file 04:</span>
@@ -491,8 +460,6 @@
 
                 <a
                     href="https://lyfta.pregmark.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     class="index-line is-active-link"
                     data-preview-url="https://lyfta.pregmark.com"
                 >
@@ -524,17 +491,11 @@
                 <span class="index-line is-empty" aria-hidden="true">file 18:</span>
             </nav>
 
-            <!-- Contact Info + Sheet Tone Switcher -->
+            <!-- Contact Info Bottom of Open Space -->
             <footer class="contact-block">
                 <a href="https://pregmark.com">pregmark.com</a>
                 <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
                 <span>Lund, Sweden</span>
-                <div class="tone-row" aria-label="Sheet color">
-                    <button type="button" class="tone-btn is-active" data-tone="blue">blue</button>
-                    <button type="button" class="tone-btn" data-tone="yellow">yellow</button>
-                    <button type="button" class="tone-btn" data-tone="green">green</button>
-                    <button type="button" class="tone-btn" data-tone="red">red</button>
-                </div>
             </footer>
 
             <!-- Vertical Stacked Name Along Right Edge -->
@@ -588,21 +549,21 @@
             'use strict';
 
             /* =========================================================
-               0. SHEET COLOR TONES (BLUE / YELLOW / GREEN / RED)
+               0. AUTO-CYCLING SHEET COLOR TONES (EVERY 5 SECONDS)
             ========================================================= */
-            const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
-            function setTone(tone) {
+            const TONES = ['blue', 'yellow', 'green', 'red'];
+            let toneIdx = 0;
+
+            function applyTone(tone) {
                 document.body.dataset.tone = tone;
-                toneBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tone === tone));
-                try { localStorage.setItem('gp_sheet_tone', tone); } catch (_) {}
             }
-            try {
-                const savedTone = localStorage.getItem('gp_sheet_tone');
-                if (savedTone && ['blue', 'yellow', 'green', 'red'].includes(savedTone)) {
-                    setTone(savedTone);
-                }
-            } catch (_) {}
-            toneBtns.forEach((b) => b.addEventListener('click', () => setTone(b.dataset.tone)));
+
+            applyTone(TONES[toneIdx]);
+
+            setInterval(() => {
+                toneIdx = (toneIdx + 1) % TONES.length;
+                applyTone(TONES[toneIdx]);
+            }, 5000);
 
             /* =========================================================
                1. FULL-SHEET LIVE PAGE PREVIEW (DESKTOP HOVER + MOBILE TAP)
@@ -679,7 +640,7 @@
                 el.addEventListener('focus', () => showBgPreview(el));
                 el.addEventListener('blur', hideBgPreview);
 
-                // On touch/mobile: first tap previews the page in the background, second tap opens it
+                // On touch/mobile: first tap previews the page in the background, second tap opens it in the same tab
                 el.addEventListener('click', (e) => {
                     if (!isTouchDevice() && e.pointerType !== 'touch') return;
                     const previewUrl = el.dataset.previewUrl || '';
@@ -692,9 +653,8 @@
                 });
             });
 
-            // Tap outside links on touch devices to clear preview
             sheet.addEventListener('pointerdown', (e) => {
-                if (isTouchDevice() && !e.target.closest('.index-line.is-active-link') && !e.target.closest('.tone-btn')) {
+                if (isTouchDevice() && !e.target.closest('.index-line.is-active-link')) {
                     hideBgPreview();
                 }
             });
