@@ -12,6 +12,1103 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gustav Pregmark — Works Index</title>
+    <meta name="description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
+    <meta property="og:title" content="Gustav Pregmark — Works Index">
+    <meta property="og:description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f8f8f6;
+            --fg: #1c1c1c;
+            --fg-muted: #5a5a5a;
+            --row-hover: rgba(28, 28, 28, 0.055);
+            --border: rgba(28, 28, 28, 0.14);
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans);
+            font-size: 13px;
+            line-height: 1.38;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        /* =========================================================
+           EXHIBITION SHEET LAYOUT
+        ========================================================= */
+        .sheet {
+            max-width: 1220px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 28px 36px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 44px;
+        }
+
+        /* Top Column Header Bar */
+        .sheet-head {
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 32px;
+            align-items: baseline;
+            font-size: 13px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-glyph {
+            font-size: 11px;
+            letter-spacing: -0.06em;
+        }
+
+        .table-cols {
+            display: grid;
+            grid-template-columns: 52px minmax(170px, 1.35fr) minmax(150px, 1.15fr) minmax(130px, 1fr) 24px 52px;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .table-cols .col-right {
+            text-align: right;
+        }
+
+        /* Main Two-Column Body */
+        .sheet-body {
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+            flex: 1;
+        }
+
+        /* Left Sidebar (Intro + Legend Indexes) */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 36px;
+            font-size: 12.5px;
+            line-height: 1.36;
+        }
+
+        .sidebar-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sidebar-index-group {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .legend-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .legend-title {
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .legend-row {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 6px;
+            align-items: baseline;
+        }
+
+        .legend-dot-row {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* Dots matching Nomen Nescio sheet */
+        .dot-filled,
+        .dot-hollow {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            vertical-align: middle;
+        }
+
+        .dot-filled {
+            background-color: var(--fg);
+        }
+
+        .dot-hollow {
+            border: 1px solid var(--fg);
+            background-color: transparent;
+        }
+
+        /* Right Dense Index Table */
+        .catalog-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .catalog-row {
+            padding: 4px 6px;
+            margin: 0 -6px;
+            border-radius: 2px;
+            transition: background-color 0.12s ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .catalog-row:hover,
+        .catalog-row:focus-visible {
+            background-color: var(--row-hover);
+            outline: none;
+        }
+
+        .catalog-row .col-dot {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .catalog-row .col-year {
+            text-align: right;
+        }
+
+        .catalog-divider {
+            height: 14px;
+        }
+
+        /* Bottom 4-Column Footer */
+        .sheet-footer {
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr) minmax(0, 1fr) auto;
+            gap: 32px;
+            align-items: baseline;
+            font-size: 12.5px;
+            padding-top: 12px;
+        }
+
+        .sheet-footer a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* =========================================================
+           FLOATING HOVER PREVIEW (HIDDEN AT REST)
+        ========================================================= */
+        .hover-preview {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 60;
+            width: 310px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+            padding: 10px;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(-9999px, -9999px, 0) scale(0.97);
+            transition: opacity 0.18s var(--ease);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hover-preview.is-visible {
+            opacity: 1;
+        }
+
+        .hover-preview-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #efefec;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hover-preview-stage img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.16s ease;
+        }
+
+        .hover-preview-stage img.is-ready {
+            opacity: 1;
+        }
+
+        .hover-preview-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            font-size: 11px;
+            color: var(--fg-muted);
+        }
+
+        .hover-preview-fallback-center {
+            font-size: 13px;
+            color: var(--fg);
+            letter-spacing: -0.01em;
+        }
+
+        .hover-preview-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 11px;
+            color: var(--fg-muted);
+            gap: 8px;
+        }
+
+        .hover-preview-title {
+            color: var(--fg);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================
+           OVERLAYS (ARTWORKS ARCHIVE + ZOOM + VIDEO)
+        ========================================================= */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(248, 248, 246, 0.98);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 24px 36px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .overlay-close:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .artworks-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 36px;
+        }
+
+        .artworks-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .artwork-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s var(--ease);
+        }
+
+        .artwork-item.is-loaded {
+            opacity: 1;
+        }
+
+        .artwork-item:hover {
+            transform: scale(1.03);
+        }
+
+        .artwork-item img {
+            display: block;
+            max-width: 100%;
+            max-height: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .zoom-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            cursor: zoom-out;
+        }
+
+        .zoom-img {
+            display: block;
+            max-width: 88vw;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transform-origin: center center;
+            cursor: zoom-in;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .overlay.is-zoomed .zoom-stage,
+        .overlay.is-zoomed .zoom-img { cursor: grab; }
+        .overlay.is-panning .zoom-stage,
+        .overlay.is-panning .zoom-img { cursor: grabbing; }
+
+        .video-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+
+        .video-player {
+            max-width: 90vw;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            background: #000;
+            outline: none;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 920px) {
+            .sheet {
+                padding: 20px 18px 24px;
+                gap: 28px;
+            }
+            .sheet-head,
+            .sheet-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .sheet-head .table-cols {
+                display: none;
+            }
+            .table-cols {
+                grid-template-columns: 42px minmax(0, 1.3fr) minmax(0, 1fr) 20px 44px;
+            }
+            .col-medium {
+                display: none;
+            }
+            .sidebar {
+                order: 2;
+                gap: 20px;
+            }
+            .catalog-list {
+                order: 1;
+            }
+            .sheet-footer {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 16px;
+            }
+            .hover-preview {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sheet">
+        <!-- Top Header Row -->
+        <header class="sheet-head">
+            <a href="/" class="brand-mark">
+                <span class="brand-glyph" aria-hidden="true">|×|</span>
+                <span>Gustav Pregmark</span>
+            </a>
+            <div class="table-cols" aria-hidden="true">
+                <span>Ref.Nr</span>
+                <span>Project Name</span>
+                <span>Discipline / Scope</span>
+                <span class="col-medium">Format / Stack</span>
+                <span></span>
+                <span class="col-right">Year</span>
+            </div>
+        </header>
+
+        <!-- Main Sheet Body -->
+        <main class="sheet-body">
+            <!-- Left Sidebar: Intro + Index Legends -->
+            <aside class="sidebar">
+                <div class="sidebar-intro">
+                    <p>2024–2026</p>
+                    <p>
+                        Welcome to the digital archive of Gustav Pregmark.
+                        All works listed are industrial design projects,
+                        computational tools, and visual studies.
+                    </p>
+                    <p>
+                        Hover any entry to preview the project. Click any row
+                        to open the live presentation, web app, or publication.
+                    </p>
+                </div>
+
+                <div class="sidebar-index-group">
+                    <div class="legend-block">
+                        <div class="legend-title">Discipline Index</div>
+                        <div class="legend-row"><span>ID</span><span>Industrial Design</span></div>
+                        <div class="legend-row"><span>FD</span><span>Food Design</span></div>
+                        <div class="legend-row"><span>CMF</span><span>Color, Material, Finish</span></div>
+                        <div class="legend-row"><span>CAD</span><span>Parametric / 3D</span></div>
+                        <div class="legend-row"><span>FA</span><span>Fine Arts</span></div>
+                    </div>
+
+                    <div class="legend-block">
+                        <div class="legend-title">Format Index</div>
+                        <div class="legend-row"><span>APP</span><span>Interactive Web App</span></div>
+                        <div class="legend-row"><span>WEB</span><span>Portfolio / Exhibition</span></div>
+                        <div class="legend-row"><span>PDF</span><span>Thesis Publication</span></div>
+                        <div class="legend-row"><span>MOV</span><span>Demo Video Clip</span></div>
+                        <div class="legend-row"><span>ARC</span><span>Image Archive</span></div>
+                    </div>
+
+                    <div class="legend-block">
+                        <div class="legend-dot-row"><span><span class="dot-filled"></span></span><span>Live Site / App</span></div>
+                        <div class="legend-dot-row"><span><span class="dot-hollow"></span></span><span>Archive / Media</span></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Main Catalog List -->
+            <section class="catalog-list" id="catalogList" aria-label="Projects Catalogue">
+                <a
+                    href="https://portfolio.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="table-cols catalog-row"
+                    data-preview-title="Industrial Design Portfolio"
+                    data-preview-host="portfolio.pregmark.com"
+                    data-preview-ref="101"
+                    data-preview-src="images/1_2x.webp"
+                >
+                    <span>101</span>
+                    <span>Industrial Design</span>
+                    <span>ID, CMF, CAD</span>
+                    <span class="col-medium">100% WEB</span>
+                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
+                    <span class="col-year">2026</span>
+                </a>
+
+                <a
+                    href="https://drapery.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="table-cols catalog-row"
+                    data-preview-title="The Drapery Series — Georg Jensen"
+                    data-preview-host="drapery.pregmark.com"
+                    data-preview-ref="102"
+                    data-preview-src="images/drapery-cover.webp"
+                    data-preview-fallback-exts="jpg,png,jpeg"
+                >
+                    <span>102</span>
+                    <span>The Drapery Series</span>
+                    <span>ID, CMF, CAD</span>
+                    <span class="col-medium">100% APP</span>
+                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
+                    <span class="col-year">2024</span>
+                </a>
+
+                <a
+                    href="https://ppe01.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="table-cols catalog-row"
+                    data-preview-title="Parametric Pasta Generator (PPE01)"
+                    data-preview-host="ppe01.pregmark.com"
+                    data-preview-ref="201"
+                    data-preview-src="images-pasta/pasta-cover.webp"
+                >
+                    <span>201</span>
+                    <span>Parametric Pasta Generator</span>
+                    <span>FD, CAD, ID</span>
+                    <span class="col-medium">100% APP</span>
+                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
+                    <span class="col-year">2026</span>
+                </a>
+
+                <a
+                    href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="table-cols catalog-row"
+                    data-preview-title="Steel Palate Series — Thesis"
+                    data-preview-host="lup.lub.lu.se"
+                    data-preview-ref="202"
+                    data-preview-src="assets-thesis/thesis-cover.webp"
+                    data-preview-fallback-exts="jpg,png,jpeg"
+                >
+                    <span>202</span>
+                    <span>Steel Palate Series</span>
+                    <span>ID, FD, Thesis</span>
+                    <span class="col-medium">100% PDF</span>
+                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
+                    <span class="col-year">2025</span>
+                </a>
+
+                <a
+                    href="https://lyfta.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="table-cols catalog-row"
+                    data-preview-title="Lyfta"
+                    data-preview-host="lyfta.pregmark.com"
+                    data-preview-ref="301"
+                    data-preview-src="lyfta-assets/lyfta-cover.webp"
+                    data-preview-fallback-exts="jpg,png,jpeg"
+                >
+                    <span>301</span>
+                    <span>Lyfta</span>
+                    <span>ID, Project</span>
+                    <span class="col-medium">100% WEB</span>
+                    <span class="col-dot"><span class="dot-filled" title="Live"></span></span>
+                    <span class="col-year">2026</span>
+                </a>
+
+                <div class="catalog-divider" aria-hidden="true"></div>
+
+                <button
+                    type="button"
+                    class="table-cols catalog-row"
+                    id="openVideoRow"
+                    data-preview-title="PPE01 — Demo Clip"
+                    data-preview-host="demo.mp4"
+                    data-preview-ref="401"
+                    data-preview-src="images-pasta/pasta-cover.webp"
+                >
+                    <span>401</span>
+                    <span>PPE01 Demo Clip</span>
+                    <span>FD, CAD</span>
+                    <span class="col-medium">100% MOV</span>
+                    <span class="col-dot"><span class="dot-hollow" title="Media"></span></span>
+                    <span class="col-year">2026</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="table-cols catalog-row"
+                    id="openArtworksRow"
+                    data-preview-title="Artworks Archive"
+                    data-preview-host="artworks/"
+                    data-preview-ref="501"
+                    data-preview-src="artworks/1.jpg"
+                    data-preview-fallback-exts="png,jpeg,webp"
+                >
+                    <span>501</span>
+                    <span>Artworks</span>
+                    <span>FA, Visual Studies</span>
+                    <span class="col-medium">100% ARC</span>
+                    <span class="col-dot"><span class="dot-hollow" title="Archive"></span></span>
+                    <span class="col-year">2024–</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- Bottom 4-Column Footer -->
+        <footer class="sheet-footer">
+            <a href="https://pregmark.com">pregmark.com</a>
+            <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
+            <span>Lund, Sweden</span>
+            <span>© 2026 Gustav Pregmark</span>
+        </footer>
+    </div>
+
+    <!-- Floating Hover Preview (Only visible while hovering a row) -->
+    <div class="hover-preview" id="hoverPreview" aria-hidden="true">
+        <div class="hover-preview-stage">
+            <div class="hover-preview-fallback">
+                <span id="hpRef">101</span>
+                <span class="hover-preview-fallback-center" id="hpFallbackTitle">Industrial Design</span>
+                <span id="hpFallbackHost">portfolio.pregmark.com</span>
+            </div>
+            <img id="hpImg" alt="">
+        </div>
+        <div class="hover-preview-meta">
+            <span class="hover-preview-title" id="hpTitle">Industrial Design</span>
+            <span id="hpHost">portfolio.pregmark.com</span>
+        </div>
+    </div>
+
+    <!-- Artworks Archive Overlay -->
+    <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
+        <div class="overlay-bar">
+            <span>501 — Artworks Archive</span>
+            <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
+        </div>
+        <div class="artworks-body">
+            <div class="artworks-grid" id="artworksGrid">
+                <p id="artworksStatus">Loading artworks…</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artwork Zoom Overlay -->
+    <div class="overlay" id="artworkZoomOverlay" role="dialog" aria-modal="true" aria-label="Artwork Zoom" hidden>
+        <div class="overlay-bar">
+            <button type="button" id="artworkZoomLevel">1.0x</button>
+            <button type="button" class="overlay-close" id="artworkZoomClose">close (esc)</button>
+        </div>
+        <div class="zoom-stage" id="artworkZoomStage">
+            <img class="zoom-img" id="artworkZoomImg" alt="">
+        </div>
+    </div>
+
+    <!-- Video Overlay -->
+    <div class="overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="PPE01 Demo Video" hidden>
+        <div class="overlay-bar">
+            <span>401 — PPE01 Demo Clip</span>
+            <button type="button" class="overlay-close" id="closeVideoBtn">close (esc)</button>
+        </div>
+        <div class="video-stage" id="videoStage">
+            <video id="lightboxVideo" class="video-player" playsinline controls preload="auto"></video>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* =========================================================
+               1. FLOATING HOVER PREVIEW
+            ========================================================= */
+            const hoverPreview = document.getElementById('hoverPreview');
+            const hpImg = document.getElementById('hpImg');
+            const hpTitle = document.getElementById('hpTitle');
+            const hpHost = document.getElementById('hpHost');
+            const hpRef = document.getElementById('hpRef');
+            const hpFallbackTitle = document.getElementById('hpFallbackTitle');
+            const hpFallbackHost = document.getElementById('hpFallbackHost');
+            const rows = Array.from(document.querySelectorAll('.catalog-row'));
+
+            let previewToken = 0;
+            let isHovering = false;
+
+            function positionPreview(clientX, clientY) {
+                const pad = 20;
+                const w = hoverPreview.offsetWidth || 310;
+                const h = hoverPreview.offsetHeight || 270;
+                let x = clientX + 24;
+                let y = clientY - h * 0.35;
+
+                if (x + w + pad > window.innerWidth) {
+                    x = clientX - w - 24;
+                }
+                if (y + h + pad > window.innerHeight) {
+                    y = window.innerHeight - h - pad;
+                }
+                if (y < pad) y = pad;
+                if (x < pad) x = pad;
+
+                hoverPreview.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+            }
+
+            function showPreview(row, e) {
+                isHovering = true;
+                const token = ++previewToken;
+                const title = row.dataset.previewTitle || '';
+                const host = row.dataset.previewHost || '';
+                const ref = row.dataset.previewRef || '';
+                const src = row.dataset.previewSrc || '';
+                const exts = (row.dataset.previewFallbackExts || '').split(',').map(s => s.trim()).filter(Boolean);
+
+                hpTitle.textContent = title;
+                hpHost.textContent = host;
+                hpRef.textContent = ref;
+                hpFallbackTitle.textContent = title;
+                hpFallbackHost.textContent = host;
+
+                hpImg.classList.remove('is-ready');
+
+                if (e && typeof e.clientX === 'number') {
+                    positionPreview(e.clientX, e.clientY);
+                } else {
+                    const r = row.getBoundingClientRect();
+                    positionPreview(r.right - 60, r.top);
+                }
+
+                hoverPreview.classList.add('is-visible');
+
+                if (!src) return;
+                const base = src.replace(/\.[^/.]+$/, '');
+                const candidates = [src, ...exts.map(ext => `${base}.${ext}`)];
+                let idx = 0;
+
+                function tryNext() {
+                    if (token !== previewToken) return;
+                    if (idx >= candidates.length) return;
+                    const url = candidates[idx++];
+                    const probe = new Image();
+                    probe.onload = () => {
+                        if (token !== previewToken) return;
+                        hpImg.src = url;
+                        hpImg.alt = title;
+                        hpImg.classList.add('is-ready');
+                    };
+                    probe.onerror = tryNext;
+                    probe.src = url;
+                }
+                tryNext();
+            }
+
+            function hidePreview() {
+                isHovering = false;
+                hoverPreview.classList.remove('is-visible');
+            }
+
+            rows.forEach((row) => {
+                row.addEventListener('pointerenter', (e) => showPreview(row, e));
+                row.addEventListener('pointermove', (e) => {
+                    if (isHovering) positionPreview(e.clientX, e.clientY);
+                });
+                row.addEventListener('pointerleave', hidePreview);
+                row.addEventListener('focus', () => showPreview(row, null));
+                row.addEventListener('blur', hidePreview);
+            });
+
+            /* =========================================================
+               2. VIDEO OVERLAY
+            ========================================================= */
+            const PASTA_VIDEO_DESKTOP = "https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4";
+            const PASTA_VIDEO_MOBILE = "https://raw.githubusercontent.com/Gustavkonstoform/PastaMagazine/main/demo-mobile.mp4";
+
+            const videoOverlay = document.getElementById('videoOverlay');
+            const lightboxVideo = document.getElementById('lightboxVideo');
+            const openVideoRow = document.getElementById('openVideoRow');
+            const closeVideoBtn = document.getElementById('closeVideoBtn');
+            const videoStage = document.getElementById('videoStage');
+            let videoOpen = false;
+
+            function openVideo() {
+                hidePreview();
+                videoOpen = true;
+                const src = window.innerWidth <= 768 ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
+                if (lightboxVideo.src !== src) lightboxVideo.src = src;
+                lightboxVideo.currentTime = 0;
+                videoOverlay.hidden = false;
+                requestAnimationFrame(() => videoOverlay.classList.add('is-open'));
+                lightboxVideo.play().catch(() => {});
+            }
+
+            function closeVideo() {
+                if (!videoOpen) return;
+                videoOpen = false;
+                videoOverlay.classList.remove('is-open');
+                lightboxVideo.pause();
+                setTimeout(() => { if (!videoOpen) videoOverlay.hidden = true; }, 220);
+            }
+
+            openVideoRow.addEventListener('click', openVideo);
+            closeVideoBtn.addEventListener('click', closeVideo);
+            videoStage.addEventListener('click', (e) => {
+                if (e.target === videoStage) closeVideo();
+            });
+
+            /* =========================================================
+               3. ARTWORKS OVERLAY + LOADER
+            ========================================================= */
+            const artworksOverlay = document.getElementById('artworksOverlay');
+            const artworksGrid = document.getElementById('artworksGrid');
+            const artworksStatus = document.getElementById('artworksStatus');
+            const openArtworksRow = document.getElementById('openArtworksRow');
+            const closeArtworksBtn = document.getElementById('closeArtworksBtn');
+
+            let artworksOpen = false;
+            let artworksLoaded = false;
+
+            function openArtworks() {
+                hidePreview();
+                artworksOpen = true;
+                artworksOverlay.hidden = false;
+                requestAnimationFrame(() => artworksOverlay.classList.add('is-open'));
+                if (!artworksLoaded) {
+                    artworksLoaded = true;
+                    loadArtworks();
+                }
+            }
+
+            function closeArtworks() {
+                if (!artworksOpen) return;
+                artworksOpen = false;
+                artworksOverlay.classList.remove('is-open');
+                setTimeout(() => { if (!artworksOpen) artworksOverlay.hidden = true; }, 220);
+            }
+
+            openArtworksRow.addEventListener('click', openArtworks);
+            closeArtworksBtn.addEventListener('click', closeArtworks);
+
+            function renderArtworks(urls) {
+                if (!Array.isArray(urls) || urls.length === 0) {
+                    artworksStatus.textContent = 'No artworks found.';
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                urls.forEach((url, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'artwork-item';
+                    btn.setAttribute('aria-label', `Inspect artwork ${idx + 1}`);
+
+                    const img = document.createElement('img');
+                    img.alt = `Artwork ${idx + 1}`;
+                    img.decoding = 'async';
+                    img.loading = 'lazy';
+                    img.onload = () => btn.classList.add('is-loaded');
+                    img.onerror = () => btn.remove();
+                    img.src = url;
+
+                    btn.addEventListener('click', () => openZoom(img.currentSrc || url, img.alt));
+                    btn.appendChild(img);
+                    frag.appendChild(btn);
+                });
+                artworksGrid.innerHTML = '';
+                artworksGrid.appendChild(frag);
+            }
+
+            async function loadArtworks() {
+                const STORAGE_KEY = 'gp_artworks_manifest_v3';
+                try {
+                    const cached = localStorage.getItem(STORAGE_KEY);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (Array.isArray(parsed) && parsed.length > 0) renderArtworks(parsed);
+                    }
+                } catch (_) {}
+
+                try {
+                    const res = await fetch('/api/artworks', { cache: 'no-cache' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
+                            renderArtworks(data.artworks);
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            return;
+                        }
+                    }
+                } catch (_) {}
+
+                try {
+                    const res = await fetch('artworks.json', { cache: 'no-cache' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
+                            renderArtworks(data.artworks);
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            return;
+                        }
+                    }
+                } catch (_) {}
+
+                const exts = ['jpg', 'png', 'jpeg', 'webp'];
+                let dominantExt = null;
+                for (const ext of exts) {
+                    const ok = await new Promise((resolve) => {
+                        const p = new Image();
+                        p.onload = () => resolve(true);
+                        p.onerror = () => resolve(false);
+                        p.src = `artworks/1.${ext}`;
+                    });
+                    if (ok) { dominantExt = ext; break; }
+                }
+
+                if (!dominantExt) {
+                    artworksStatus.textContent = 'No artworks found.';
+                    return;
+                }
+
+                const discovered = [`artworks/1.${dominantExt}`];
+                let misses = 0;
+                for (let n = 2; n <= 60; n++) {
+                    const url = `artworks/${n}.${dominantExt}`;
+                    const ok = await new Promise((resolve) => {
+                        const p = new Image();
+                        p.onload = () => resolve(true);
+                        p.onerror = () => resolve(false);
+                        p.src = url;
+                    });
+                    if (ok) {
+                        discovered.push(url);
+                        misses = 0;
+                    } else {
+                        misses++;
+                        if (misses >= 6) break;
+                    }
+                }
+
+                renderArtworks(discovered);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(discovered)); } catch (_) {}
+            }
+
+            /* =========================================================
+               4. ARTWORK 1X–4X ZOOM
+            ========================================================= */
+            const zoomOverlay = document.getElementById('artworkZoomOverlay');
+            const zoomStage = document.getElementById('artworkZoomStage');
+            const zoomImg = document.getElementById('artworkZoomImg');
+            const zoomLevelBtn = document.getElementById('artworkZoomLevel');
+            const zoomCloseBtn = document.getElementById('artworkZoomClose');
+
+            const z = { open: false, scale: 1, x: 0, y: 0, down: false, moved: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+
+            function applyZoom() {
+                zoomImg.style.transform = `translate3d(${z.x}px, ${z.y}px, 0) scale(${z.scale})`;
+                zoomLevelBtn.textContent = `${z.scale.toFixed(1)}x`;
+                zoomOverlay.classList.toggle('is-zoomed', z.scale > 1.02);
+            }
+
+            function openZoom(src, alt) {
+                z.open = true; z.scale = 1; z.x = 0; z.y = 0;
+                zoomImg.src = src;
+                zoomImg.alt = alt || '';
+                applyZoom();
+                zoomOverlay.hidden = false;
+                requestAnimationFrame(() => zoomOverlay.classList.add('is-open'));
+            }
+
+            function closeZoom() {
+                if (!z.open) return;
+                z.open = false;
+                zoomOverlay.classList.remove('is-open', 'is-zoomed', 'is-panning');
+                setTimeout(() => { if (!z.open) { zoomOverlay.hidden = true; zoomImg.removeAttribute('src'); } }, 220);
+            }
+
+            zoomCloseBtn.addEventListener('click', closeZoom);
+            zoomLevelBtn.addEventListener('click', () => {
+                z.scale = z.scale > 1.05 ? 1 : 2.2;
+                if (z.scale === 1) { z.x = 0; z.y = 0; }
+                applyZoom();
+            });
+
+            zoomOverlay.addEventListener('wheel', (e) => {
+                if (!z.open) return;
+                e.preventDefault();
+                z.scale = Math.min(4, Math.max(1, z.scale * Math.exp(-e.deltaY * 0.0018)));
+                if (z.scale <= 1.02) { z.scale = 1; z.x = 0; z.y = 0; }
+                applyZoom();
+            }, { passive: false });
+
+            zoomStage.addEventListener('pointerdown', (e) => {
+                if (!z.open || e.button !== 0) return;
+                z.down = true; z.moved = false;
+                z.sx = e.clientX; z.sy = e.clientY;
+                z.ox = z.x; z.oy = z.y;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!z.open || !z.down) return;
+                const dx = e.clientX - z.sx;
+                const dy = e.clientY - z.sy;
+                if (Math.hypot(dx, dy) > 4) z.moved = true;
+                if (z.moved && z.scale > 1.02) {
+                    zoomOverlay.classList.add('is-panning');
+                    z.x = z.ox + dx;
+                    z.y = z.oy + dy;
+                    applyZoom();
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!z.open || !z.down) return;
+                const moved = z.moved;
+                z.down = false; z.moved = false;
+                zoomOverlay.classList.remove('is-panning');
+                if (moved) return;
+                if (e.target === zoomImg) {
+                    z.scale = z.scale < 1.3 ? 2.2 : (z.scale < 3.2 ? 3.8 : 1);
+                    if (z.scale === 1) { z.x = 0; z.y = 0; }
+                    applyZoom();
+                } else if (e.target === zoomStage) {
+                    closeZoom();
+                }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (z.open) closeZoom();
+                else if (videoOpen) closeVideo();
+                else if (artworksOpen) closeArtworks();
+            });
+        })();
+    </script>
+</body>
+</html>
 
     <style>
         :root {
