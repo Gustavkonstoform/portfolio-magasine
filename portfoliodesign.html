@@ -62,7 +62,7 @@
 
         #book-wrapper {
             width: 100%;
-            height: 100vh;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -80,20 +80,20 @@
             touch-action: manipulation;
         }
 
-        /* DATOR: UPPSLAG (2 SIDOR) */
+        /* DATOR: UPPSLAG (2 SIDOR) — NÄRA FULLSCREEN */
         body.mode-spread #book-container {
-            height: 80vh !important;
-            width: calc(80vh * 1.406) !important;
-            max-width: 90vw !important;
-            max-height: calc(90vw / 1.406) !important;
+            height: 94vh !important;
+            width: calc(94vh * 1.406) !important;
+            max-width: 96vw !important;
+            max-height: calc(96vw / 1.406) !important;
         }
 
-        /* MOBIL: ENSTAKA SIDA (1 SIDA STÅENDE) */
+        /* MOBIL: ENSTAKA SIDA (1 SIDA STÅENDE) — NÄRA FULLSCREEN */
         body.mode-single #book-container {
-            height: 75vh !important;
-            width: calc(75vh * 0.703) !important;
-            max-width: 88vw !important;
-            max-height: calc(88vw / 0.703) !important;
+            height: 92dvh !important;
+            width: calc(92dvh * 0.703) !important;
+            max-width: 96vw !important;
+            max-height: calc(96vw / 0.703) !important;
         }
 
         #book {
@@ -139,39 +139,13 @@
             pointer-events: none;
         }
 
-        /* --- Länk till Library (Uppe till vänster) --- */
-        #back-lobby {
-            position: fixed;
-            top: 24px;
-            left: 28px;
-            z-index: 10000;
-            text-decoration: none;
-            color: #000000;
-            font-family: 'OCR A Extended', 'OCRA', 'Courier New', monospace;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            opacity: 0.7;
-            transition: opacity 0.3s ease, color 0.3s ease;
-        }
-
-        body.dark-theme #back-lobby {
-            color: #ffffff;
-        }
-
-        #back-lobby:hover {
-            opacity: 1;
-        }
-
         /* --- UI CONTROLS DESIGN (OCR A EXTENDED) --- */
         #ui-controls {
             position: fixed;
-            top: 24px;
-            right: 28px;
+            top: 20px;
+            right: 24px;
             display: flex;
             align-items: flex-start;
-            gap: 28px;
             z-index: 10000;
         }
 
@@ -248,14 +222,8 @@
         /* MOBILANPASSNING */
         @media (max-width: 768px) {
             #ui-controls {
-                top: 14px;
-                right: 14px;
-                gap: 18px;
-            }
-
-            #back-lobby {
-                top: 14px;
-                left: 14px;
+                top: 12px;
+                right: 12px;
             }
 
             .btn-label {
@@ -282,18 +250,8 @@
 </head>
 <body>
 
-    <!-- Länk till Library -->
-    <a href="index.html" id="back-lobby">← Library</a>
-
-    <!-- HÖGERHÖRNSKONTROLLER (MUSIC & THEME) -->
+    <!-- HÖGERHÖRNSKONTROLL (THEME) -->
     <div id="ui-controls">
-        <button id="toggle-music-btn" class="ui-icon-btn" title="Background Music">
-            <span class="btn-label">MUSIC</span>
-            <div class="toggle-track">
-                <div class="toggle-thumb"></div>
-            </div>
-        </button>
-
         <button id="toggle-theme-btn" class="ui-icon-btn" title="Background Theme">
             <span class="btn-label">THEME</span>
             <div class="toggle-track">
@@ -401,7 +359,6 @@
 
             const bookElement = document.getElementById('book');
             const toggleThemeBtn = document.getElementById('toggle-theme-btn');
-            const toggleMusicBtn = document.getElementById('toggle-music-btn');
 
             function isMobile() {
                 return window.innerWidth <= 768;
@@ -423,9 +380,9 @@
                 height: 842,
                 size: "stretch",
                 minWidth: 200,
-                maxWidth: 1200,
+                maxWidth: 2400,
                 minHeight: 300,
-                maxHeight: 1600,
+                maxHeight: 3200,
                 maxShadowOpacity: 0.4,
                 showCover: true,
                 drawShadow: true,
@@ -441,41 +398,6 @@
             toggleThemeBtn.addEventListener('click', () => {
                 document.body.classList.toggle('dark-theme');
                 toggleThemeBtn.classList.toggle('active');
-            });
-
-            // --- MUSIC (SLUMPAD SPELLISTA MED 5 LÅTAR) ---
-            const playlist = [
-                'audio/audio1.mp3',
-                'audio/audio2.mp3',
-                'audio/audio3.mp3',
-                'audio/audio4.mp3',
-                'audio/audio5.mp3'
-            ];
-
-            let currentTrackIndex = Math.floor(Math.random() * playlist.length);
-            const bgAudio = new Audio(playlist[currentTrackIndex]);
-            bgAudio.volume = 0.25;
-
-            bgAudio.addEventListener('ended', () => {
-                currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-                bgAudio.src = playlist[currentTrackIndex];
-                bgAudio.play().catch(err => console.log("Spelningsfel:", err));
-            });
-
-            toggleMusicBtn.addEventListener('click', () => {
-                if (bgAudio.paused) {
-                    currentTrackIndex = Math.floor(Math.random() * playlist.length);
-                    bgAudio.src = playlist[currentTrackIndex];
-
-                    bgAudio.play().then(() => {
-                        toggleMusicBtn.classList.add('active');
-                    }).catch(err => {
-                        console.log("Kunde inte spela musik:", err);
-                    });
-                } else {
-                    bgAudio.pause();
-                    toggleMusicBtn.classList.remove('active');
-                }
             });
 
             // --- PAPPERSLJUD ---
