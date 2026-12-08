@@ -100,7 +100,7 @@
         }
 
         /* =========================================================
-           FULL-SHEET LIVE PREVIEW LAYER (PURE COLOR AT REST)
+           FULL-SHEET LIVE PREVIEW LAYER (DESKTOP HOVER ONLY)
         ========================================================= */
         .bg-preview {
             position: absolute;
@@ -265,7 +265,7 @@
         }
 
         /* =========================================================
-           MOBILE: PORTRAIT POSTER LAYOUT + PREVIEW SUPPORT
+           MOBILE: PORTRAIT POSTER LAYOUT (NO PREVIEW)
         ========================================================= */
         @media (max-width: 860px) {
             .frame {
@@ -278,6 +278,9 @@
                 grid-template-rows: 1fr auto;
                 column-gap: 12px;
                 row-gap: 24px;
+            }
+            .bg-preview {
+                display: none;
             }
             .index-col {
                 grid-column: 1;
@@ -409,7 +412,7 @@
     <div class="frame">
         <main class="sheet" id="sheet" aria-label="Gustav Pregmark Index">
 
-            <!-- Full-Sheet Live Preview (Pure sheet color at rest, swaps to page preview on hover/tap) -->
+            <!-- Full-Sheet Live Preview (Pure sheet color at rest, swaps to page preview on desktop hover) -->
             <div class="bg-preview" id="bgPreview" aria-hidden="true">
                 <iframe
                     class="bg-preview-frame"
@@ -444,7 +447,7 @@
                 <a
                     href="https://ppe01.pregmark.com"
                     class="index-line is-active-link"
-                    data-preview-url="https://ppe01.pregmark.com/#page=4"
+                    data-preview-url="https://ppe01.pregmark.com"
                 >
                     <span class="line-prefix">file 03:</span>
                     <span>PPE01 Pasta Engine</span>
@@ -495,7 +498,7 @@
             <footer class="contact-block">
                 <a href="https://pregmark.com">pregmark.com</a>
                 <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
-                <span>Lund, Sweden</span>
+                <span>Helsinki, Finland</span>
             </footer>
 
             <!-- Vertical Stacked Name Along Right Edge -->
@@ -566,7 +569,7 @@
             }, 5000);
 
             /* =========================================================
-               1. FULL-SHEET LIVE PAGE PREVIEW (DESKTOP HOVER + MOBILE TAP)
+               1. FULL-SHEET LIVE PAGE PREVIEW (DESKTOP HOVER ONLY)
             ========================================================= */
             const sheet = document.getElementById('sheet');
             const indexCol = document.getElementById('indexCol');
@@ -577,10 +580,10 @@
             let previewToken = 0;
             let hoverTimer = null;
             let isHovering = false;
-            let activeMobileEl = null;
 
-            const isTouchDevice = () =>
-                window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            const supportsHoverPreview = () =>
+                window.innerWidth > 860 &&
+                (!window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 
             bgPreviewFrame.addEventListener('load', () => {
                 if (isHovering && bgPreviewFrame.getAttribute('src')) {
@@ -589,6 +592,7 @@
             });
 
             function showBgPreview(el) {
+                if (!supportsHoverPreview()) return;
                 isHovering = true;
                 const token = ++previewToken;
 
@@ -617,7 +621,6 @@
 
             function hideBgPreview() {
                 isHovering = false;
-                activeMobileEl = null;
                 ++previewToken;
                 clearTimeout(hoverTimer);
 
@@ -632,31 +635,19 @@
 
             links.forEach((el) => {
                 el.addEventListener('pointerenter', (e) => {
-                    if (e.pointerType !== 'touch') showBgPreview(el);
-                });
-                el.addEventListener('pointerleave', (e) => {
-                    if (e.pointerType !== 'touch') hideBgPreview();
-                });
-                el.addEventListener('focus', () => showBgPreview(el));
-                el.addEventListener('blur', hideBgPreview);
-
-                // On touch/mobile: first tap previews the page in the background, second tap opens it in the same tab
-                el.addEventListener('click', (e) => {
-                    if (!isTouchDevice() && e.pointerType !== 'touch') return;
-                    const previewUrl = el.dataset.previewUrl || '';
-                    if (!previewUrl) return;
-                    if (activeMobileEl !== el) {
-                        e.preventDefault();
-                        activeMobileEl = el;
+                    if (e.pointerType === 'mouse' && supportsHoverPreview()) {
                         showBgPreview(el);
                     }
                 });
-            });
-
-            sheet.addEventListener('pointerdown', (e) => {
-                if (isTouchDevice() && !e.target.closest('.index-line.is-active-link')) {
-                    hideBgPreview();
-                }
+                el.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType === 'mouse') {
+                        hideBgPreview();
+                    }
+                });
+                el.addEventListener('focus', () => {
+                    if (supportsHoverPreview()) showBgPreview(el);
+                });
+                el.addEventListener('blur', hideBgPreview);
             });
 
             /* =========================================================
