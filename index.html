@@ -18,7 +18,6 @@
             --frame-bg: #ffffff;
             --sheet-bg: #b9cad6;
             --ink: #0f1113;
-            --ink-muted: rgba(15, 17, 19, 0.55);
             --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -53,7 +52,7 @@
         }
 
         /* =========================================================
-           OUTER WHITE FRAME & STEEL-BLUE SHEET (LANDSCAPE DESKTOP)
+           OUTER WHITE FRAME & FULL-BLEED SHEET
         ========================================================= */
         .frame {
             width: 100%;
@@ -70,11 +69,81 @@
             background-color: var(--sheet-bg);
             padding: clamp(20px, 2.8vw, 38px) clamp(20px, 3vw, 42px);
             display: grid;
-            grid-template-columns: auto minmax(260px, 1fr) auto;
+            grid-template-columns: auto minmax(120px, 1fr) auto;
             grid-template-rows: 1fr auto;
             column-gap: clamp(24px, 4vw, 64px);
             row-gap: 20px;
             position: relative;
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           FULL-SHEET BACKGROUND PREVIEW LAYER (ON HOVER)
+        ========================================================= */
+        .bg-preview {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.26s var(--ease);
+            background-color: var(--sheet-bg);
+        }
+
+        .bg-preview.is-visible {
+            opacity: 1;
+        }
+
+        .bg-preview-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.22s var(--ease);
+        }
+
+        .bg-preview-img.is-ready {
+            opacity: 1;
+        }
+
+        .bg-preview-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 142.86%;
+            height: 142.86%;
+            border: 0;
+            background: #ffffff;
+            transform: scale(0.7);
+            transform-origin: top left;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.26s var(--ease);
+        }
+
+        .bg-preview-frame.is-ready {
+            opacity: 1;
+        }
+
+        /* Subtle wash so foreground text stays readable over any live page */
+        .bg-preview-wash {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(185, 202, 214, 0.88) 0%,
+                rgba(185, 202, 214, 0.28) 42%,
+                rgba(185, 202, 214, 0.22) 86%,
+                rgba(185, 202, 214, 0.82) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.26s var(--ease);
+        }
+
+        .bg-preview.is-visible .bg-preview-wash {
+            opacity: 1;
         }
 
         /* =========================================================
@@ -90,6 +159,7 @@
             line-height: 1.18;
             letter-spacing: -0.02em;
             font-variant-numeric: tabular-nums;
+            position: relative;
             z-index: 3;
         }
 
@@ -107,7 +177,7 @@
         }
 
         .index-col.is-hovering .index-line.is-active-link:not(.is-hovered) {
-            opacity: 0.35;
+            opacity: 0.38;
         }
 
         .index-line.is-active-link:hover,
@@ -121,6 +191,11 @@
             color: var(--ink);
             pointer-events: none;
             user-select: none;
+            transition: opacity 0.16s ease;
+        }
+
+        .index-col.is-hovering .index-line.is-empty {
+            opacity: 0.35;
         }
 
         .line-prefix {
@@ -128,83 +203,7 @@
         }
 
         /* =========================================================
-           CENTER OPEN SPACE: PURE COLOR AT REST, PREVIEW ON HOVER
-        ========================================================= */
-        .preview-stage {
-            grid-column: 2;
-            grid-row: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            min-height: 220px;
-            pointer-events: none;
-        }
-
-        .preview-slot {
-            width: 100%;
-            height: 100%;
-            max-width: 560px;
-            max-height: 64vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.22s var(--ease), transform 0.26s var(--ease);
-            position: relative;
-        }
-
-        .preview-slot.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .preview-slot img {
-            max-width: 100%;
-            max-height: 58vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.18s ease;
-        }
-
-        .preview-slot img.is-ready {
-            opacity: 1;
-        }
-
-        .preview-fallback {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 6px;
-            opacity: 0;
-            transition: opacity 0.18s ease;
-        }
-
-        .preview-fallback.is-shown {
-            opacity: 1;
-        }
-
-        .preview-fallback-title {
-            font-size: clamp(16px, 1.5vw, 22px);
-            letter-spacing: -0.02em;
-        }
-
-        .preview-fallback-sub {
-            font-size: 13px;
-            color: var(--ink-muted);
-        }
-
-        /* =========================================================
-           BOTTOM-CENTER/RIGHT CONTACT BLOCK
+           BOTTOM CONTACT BLOCK
         ========================================================= */
         .contact-block {
             grid-column: 2;
@@ -214,7 +213,16 @@
             font-size: clamp(13px, 1.05vw, 15px);
             line-height: 1.32;
             letter-spacing: -0.01em;
+            position: relative;
             z-index: 3;
+            padding: 6px 10px;
+            margin: -6px -10px;
+            border-radius: 2px;
+            transition: background-color 0.22s var(--ease);
+        }
+
+        .sheet.has-bg-preview .contact-block {
+            background-color: rgba(185, 202, 214, 0.86);
         }
 
         .contact-block a {
@@ -240,6 +248,7 @@
             line-height: 1.18;
             letter-spacing: 0;
             user-select: none;
+            position: relative;
             z-index: 3;
         }
 
@@ -248,7 +257,7 @@
         }
 
         /* =========================================================
-           MOBILE: PORTRAIT POSTER LAYOUT (EXACT REFERENCE FEEL)
+           MOBILE: PORTRAIT POSTER LAYOUT
         ========================================================= */
         @media (max-width: 860px) {
             .frame {
@@ -267,9 +276,6 @@
                 grid-row: 1 / 3;
                 font-size: clamp(15px, 4.4vw, 20px);
                 line-height: 1.24;
-            }
-            .preview-stage {
-                display: none;
             }
             .vertical-name {
                 grid-column: 2;
@@ -410,7 +416,20 @@
 <body>
 
     <div class="frame">
-        <main class="sheet" aria-label="Gustav Pregmark Index">
+        <main class="sheet" id="sheet" aria-label="Gustav Pregmark Index">
+
+            <!-- Full-Sheet Background Preview (Pure steel-blue at rest, swaps to page preview on hover) -->
+            <div class="bg-preview" id="bgPreview" aria-hidden="true">
+                <img class="bg-preview-img" id="bgPreviewImg" alt="">
+                <iframe
+                    class="bg-preview-frame"
+                    id="bgPreviewFrame"
+                    title="Project live preview"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <div class="bg-preview-wash"></div>
+            </div>
 
             <!-- Left Column: Active Projects + Unfinished Catalogue Lines -->
             <nav class="index-col" id="indexCol" aria-label="Works">
@@ -419,9 +438,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-title="Industrial Design"
-                    data-sub="portfolio.pregmark.com"
                     data-src="images/1_2x.webp"
+                    data-live="true"
                 >
                     <span class="line-prefix">GP-01:</span>
                     <span>Industrial Design</span>
@@ -432,10 +450,9 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-title="The Drapery Series"
-                    data-sub="drapery.pregmark.com"
                     data-src="images/drapery-cover.webp"
                     data-exts="jpg,png,jpeg"
+                    data-live="true"
                 >
                     <span class="line-prefix">GP-02:</span>
                     <span>The Drapery Series</span>
@@ -446,9 +463,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-title="Parametric Pasta Engine"
-                    data-sub="ppe01.pregmark.com"
                     data-src="images-pasta/pasta-cover.webp"
+                    data-live="true"
                 >
                     <span class="line-prefix">GP-03:</span>
                     <span>PPE01 Pasta Engine</span>
@@ -459,8 +475,6 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-title="Steel Palate Series"
-                    data-sub="Thesis Publication (PDF)"
                     data-src="assets-thesis/thesis-cover.webp"
                     data-exts="jpg,png,jpeg"
                 >
@@ -473,10 +487,9 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
-                    data-title="Lyfta"
-                    data-sub="lyfta.pregmark.com"
                     data-src="lyfta-assets/lyfta-cover.webp"
                     data-exts="jpg,png,jpeg"
+                    data-live="true"
                 >
                     <span class="line-prefix">GP-05:</span>
                     <span>Lyfta</span>
@@ -486,8 +499,6 @@
                     type="button"
                     class="index-line is-active-link"
                     id="openVideoRow"
-                    data-title="PPE01 Demo Clip"
-                    data-sub="Video"
                     data-src="images-pasta/pasta-cover.webp"
                 >
                     <span class="line-prefix">GP-06:</span>
@@ -498,8 +509,6 @@
                     type="button"
                     class="index-line is-active-link"
                     id="openArtworksRow"
-                    data-title="Artworks"
-                    data-sub="Visual Archive"
                     data-src="artworks/1.jpg"
                     data-exts="png,jpeg,webp"
                 >
@@ -507,7 +516,7 @@
                     <span>Artworks</span>
                 </button>
 
-                <!-- Unfinished Archival Lines (matching reference rhythm) -->
+                <!-- Unfinished Archival Lines -->
                 <span class="index-line is-empty" aria-hidden="true">GP-08:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-09:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-10:</span>
@@ -520,17 +529,6 @@
                 <span class="index-line is-empty" aria-hidden="true">GP-17:</span>
                 <span class="index-line is-empty" aria-hidden="true">GP-18:</span>
             </nav>
-
-            <!-- Open Negative Space: Pure background at rest, Preview on hover -->
-            <div class="preview-stage" aria-hidden="true">
-                <div class="preview-slot" id="previewSlot">
-                    <img id="previewImg" alt="">
-                    <div class="preview-fallback" id="previewFallback">
-                        <span class="preview-fallback-title" id="previewFallbackTitle"></span>
-                        <span class="preview-fallback-sub" id="previewFallbackSub"></span>
-                    </div>
-                </div>
-            </div>
 
             <!-- Contact Info Bottom Right of Open Space -->
             <footer class="contact-block">
@@ -601,57 +599,68 @@
             'use strict';
 
             /* =========================================================
-               1. NEGATIVE-SPACE HOVER PREVIEW
+               1. FULL-SHEET BACKGROUND PREVIEW ON HOVER
             ========================================================= */
+            const sheet = document.getElementById('sheet');
             const indexCol = document.getElementById('indexCol');
             const links = Array.from(document.querySelectorAll('.index-line.is-active-link'));
-            const previewSlot = document.getElementById('previewSlot');
-            const previewImg = document.getElementById('previewImg');
-            const previewFallback = document.getElementById('previewFallback');
-            const previewFallbackTitle = document.getElementById('previewFallbackTitle');
-            const previewFallbackSub = document.getElementById('previewFallbackSub');
+            const bgPreview = document.getElementById('bgPreview');
+            const bgPreviewImg = document.getElementById('bgPreviewImg');
+            const bgPreviewFrame = document.getElementById('bgPreviewFrame');
 
-            let loadToken = 0;
+            let previewToken = 0;
+            let hoverTimer = null;
+            let isHovering = false;
 
-            function showPreview(el) {
-                const token = ++loadToken;
+            bgPreviewFrame.addEventListener('load', () => {
+                if (isHovering && bgPreviewFrame.getAttribute('src')) {
+                    bgPreviewFrame.classList.add('is-ready');
+                }
+            });
+
+            function showBgPreview(el) {
+                isHovering = true;
+                const token = ++previewToken;
+
+                sheet.classList.add('has-bg-preview');
                 indexCol.classList.add('is-hovering');
                 links.forEach((l) => l.classList.toggle('is-hovered', l === el));
 
-                const title = el.dataset.title || '';
-                const sub = el.dataset.sub || '';
-                const src = el.dataset.src || '';
-                const exts = (el.dataset.exts || '').split(',').map(s => s.trim()).filter(Boolean);
+                bgPreview.classList.add('is-visible');
+                bgPreviewImg.classList.remove('is-ready');
+                bgPreviewFrame.classList.remove('is-ready');
+                clearTimeout(hoverTimer);
 
-                previewFallbackTitle.textContent = title;
-                previewFallbackSub.textContent = sub;
-                previewImg.classList.remove('is-ready');
-                previewFallback.classList.remove('is-shown');
-                previewSlot.classList.add('is-visible');
+                const href = el.getAttribute('href') || '';
+                const allowLive = el.dataset.live === 'true' && /^https?:\/\//i.test(href);
 
-                if (!src) {
-                    previewFallback.classList.add('is-shown');
-                    return;
+                if (allowLive) {
+                    hoverTimer = setTimeout(() => {
+                        if (!isHovering || token !== previewToken) return;
+                        bgPreviewFrame.src = href;
+                    }, 110);
+                } else {
+                    bgPreviewFrame.removeAttribute('src');
                 }
 
+                // Load cover image immediately as instant visual / fallback if iframe blocks
+                const src = el.dataset.src || '';
+                if (!src) return;
+
+                const exts = (el.dataset.exts || '').split(',').map(s => s.trim()).filter(Boolean);
                 const base = src.replace(/\.[^/.]+$/, '');
                 const candidates = [src, ...exts.map(ext => `${base}.${ext}`)];
                 let idx = 0;
 
                 function tryNext() {
-                    if (token !== loadToken) return;
-                    if (idx >= candidates.length) {
-                        previewFallback.classList.add('is-shown');
-                        return;
-                    }
+                    if (token !== previewToken) return;
+                    if (idx >= candidates.length) return;
                     const url = candidates[idx++];
                     const probe = new Image();
                     probe.onload = () => {
-                        if (token !== loadToken) return;
-                        previewImg.src = url;
-                        previewImg.alt = title;
-                        previewFallback.classList.remove('is-shown');
-                        previewImg.classList.add('is-ready');
+                        if (token !== previewToken) return;
+                        bgPreviewImg.src = url;
+                        bgPreviewImg.classList.add('is-ready');
                     };
                     probe.onerror = tryNext;
                     probe.src = url;
@@ -660,20 +669,26 @@
                 tryNext();
             }
 
-            function hidePreview() {
-                ++loadToken;
+            function hideBgPreview() {
+                isHovering = false;
+                ++previewToken;
+                clearTimeout(hoverTimer);
+
+                sheet.classList.remove('has-bg-preview');
                 indexCol.classList.remove('is-hovering');
                 links.forEach((l) => l.classList.remove('is-hovered'));
-                previewSlot.classList.remove('is-visible');
-                previewImg.classList.remove('is-ready');
-                previewFallback.classList.remove('is-shown');
+
+                bgPreview.classList.remove('is-visible');
+                bgPreviewImg.classList.remove('is-ready');
+                bgPreviewFrame.classList.remove('is-ready');
+                bgPreviewFrame.removeAttribute('src');
             }
 
             links.forEach((el) => {
-                el.addEventListener('pointerenter', () => showPreview(el));
-                el.addEventListener('pointerleave', hidePreview);
-                el.addEventListener('focus', () => showPreview(el));
-                el.addEventListener('blur', hidePreview);
+                el.addEventListener('pointerenter', () => showBgPreview(el));
+                el.addEventListener('pointerleave', hideBgPreview);
+                el.addEventListener('focus', () => showBgPreview(el));
+                el.addEventListener('blur', hideBgPreview);
             });
 
             /* =========================================================
@@ -690,7 +705,7 @@
             let videoOpen = false;
 
             function openVideo() {
-                hidePreview();
+                hideBgPreview();
                 videoOpen = true;
                 const src = window.innerWidth <= 768 ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
                 if (lightboxVideo.src !== src) lightboxVideo.src = src;
@@ -727,7 +742,7 @@
             let artworksLoaded = false;
 
             function openArtworks() {
-                hidePreview();
+                hideBgPreview();
                 artworksOpen = true;
                 artworksOverlay.hidden = false;
                 requestAnimationFrame(() => artworksOverlay.classList.add('is-open'));
