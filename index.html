@@ -135,15 +135,54 @@
             opacity: 1;
         }
 
+        .bg-preview-sheet {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(32px, 6vw, 96px);
+            opacity: 0;
+            transition: opacity 0.24s var(--ease);
+        }
+
+        .bg-preview-sheet.is-ready {
+            opacity: 1;
+        }
+
+        .bg-preview-note {
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--ink);
+        }
+
+        .bg-preview-note-code {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .bg-preview-note-title {
+            font-size: clamp(26px, 3.2vw, 48px);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+        }
+
+        .bg-preview-note-meta {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
         .bg-preview-wash {
             position: absolute;
             inset: 0;
             background: linear-gradient(
                 90deg,
-                rgba(var(--wash-rgb), 0.9) 0%,
+                rgba(var(--wash-rgb), 0.92) 0%,
                 rgba(var(--wash-rgb), 0.26) 42%,
                 rgba(var(--wash-rgb), 0.2) 86%,
-                rgba(var(--wash-rgb), 0.84) 100%
+                rgba(var(--wash-rgb), 0.86) 100%
             );
             opacity: 0;
             transition: opacity 0.24s var(--ease);
@@ -412,7 +451,7 @@
     <div class="frame">
         <main class="sheet" id="sheet" aria-label="Gustav Pregmark Index">
 
-            <!-- Full-Sheet Live Preview (Pure sheet color at rest, swaps to page preview on desktop hover) -->
+            <!-- Full-Sheet Preview Layer (Pure sheet color at rest) -->
             <div class="bg-preview" id="bgPreview" aria-hidden="true">
                 <iframe
                     class="bg-preview-frame"
@@ -421,6 +460,13 @@
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
+                <div class="bg-preview-sheet" id="bgPreviewSheet">
+                    <div class="bg-preview-note">
+                        <span class="bg-preview-note-code" id="bgNoteCode"></span>
+                        <div class="bg-preview-note-title" id="bgNoteTitle"></div>
+                        <span class="bg-preview-note-meta" id="bgNoteMeta"></span>
+                    </div>
+                </div>
                 <div class="bg-preview-wash"></div>
             </div>
 
@@ -430,6 +476,7 @@
                     href="https://portfolio.pregmark.com"
                     class="index-line is-active-link"
                     data-preview-url="https://portfolio.pregmark.com"
+                    data-preview-mode="live"
                 >
                     <span class="line-prefix">file 01:</span>
                     <span>Industrial Design</span>
@@ -439,6 +486,7 @@
                     href="https://drapery.pregmark.com"
                     class="index-line is-active-link"
                     data-preview-url="https://drapery.pregmark.com"
+                    data-preview-mode="live"
                 >
                     <span class="line-prefix">file 02:</span>
                     <span>The Drapery Series</span>
@@ -448,6 +496,10 @@
                     href="https://ppe01.pregmark.com"
                     class="index-line is-active-link"
                     data-preview-url="https://ppe01.pregmark.com"
+                    data-preview-mode="card"
+                    data-note-code="file 03"
+                    data-note-title="PPE01 — Parametric Pasta Engine"
+                    data-note-meta="ppe01.pregmark.com · Food Design"
                 >
                     <span class="line-prefix">file 03:</span>
                     <span>PPE01 Pasta Engine</span>
@@ -456,6 +508,10 @@
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
                     class="index-line is-active-link"
+                    data-preview-mode="card"
+                    data-note-code="file 04"
+                    data-note-title="Steel Palate Series"
+                    data-note-meta="Master Thesis Publication · PDF"
                 >
                     <span class="line-prefix">file 04:</span>
                     <span>Steel Palate Series</span>
@@ -465,6 +521,7 @@
                     href="https://lyfta.pregmark.com"
                     class="index-line is-active-link"
                     data-preview-url="https://lyfta.pregmark.com"
+                    data-preview-mode="live"
                 >
                     <span class="line-prefix">file 05:</span>
                     <span>Lyfta</span>
@@ -474,6 +531,10 @@
                     type="button"
                     class="index-line is-active-link"
                     id="openArtworksRow"
+                    data-preview-mode="card"
+                    data-note-code="file 06"
+                    data-note-title="Artworks"
+                    data-note-meta="Archive · Click to inspect"
                 >
                     <span class="line-prefix">file 06:</span>
                     <span>Artworks</span>
@@ -569,13 +630,17 @@
             }, 5000);
 
             /* =========================================================
-               1. FULL-SHEET LIVE PAGE PREVIEW (DESKTOP HOVER ONLY)
+               1. FULL-SHEET PREVIEW LAYER (DESKTOP HOVER ONLY)
             ========================================================= */
             const sheet = document.getElementById('sheet');
             const indexCol = document.getElementById('indexCol');
             const links = Array.from(document.querySelectorAll('.index-line.is-active-link'));
             const bgPreview = document.getElementById('bgPreview');
             const bgPreviewFrame = document.getElementById('bgPreviewFrame');
+            const bgPreviewSheet = document.getElementById('bgPreviewSheet');
+            const bgNoteCode = document.getElementById('bgNoteCode');
+            const bgNoteTitle = document.getElementById('bgNoteTitle');
+            const bgNoteMeta = document.getElementById('bgNoteMeta');
 
             let previewToken = 0;
             let hoverTimer = null;
@@ -601,22 +666,27 @@
 
                 clearTimeout(hoverTimer);
                 bgPreviewFrame.classList.remove('is-ready');
+                bgPreviewSheet.classList.remove('is-ready');
 
+                const mode = el.dataset.previewMode || 'live';
                 const previewUrl = el.dataset.previewUrl || '';
-                if (!previewUrl) {
-                    sheet.classList.remove('has-bg-preview');
-                    bgPreview.classList.remove('is-visible');
-                    bgPreviewFrame.removeAttribute('src');
-                    return;
-                }
 
                 sheet.classList.add('has-bg-preview');
                 bgPreview.classList.add('is-visible');
 
-                hoverTimer = setTimeout(() => {
-                    if (!isHovering || token !== previewToken) return;
-                    bgPreviewFrame.src = previewUrl;
-                }, 60);
+                if (mode === 'live' && previewUrl) {
+                    bgPreviewFrame.classList.add('is-ready');
+                    hoverTimer = setTimeout(() => {
+                        if (!isHovering || token !== previewToken) return;
+                        bgPreviewFrame.src = previewUrl;
+                    }, 60);
+                } else {
+                    bgPreviewFrame.removeAttribute('src');
+                    bgNoteCode.textContent = el.dataset.noteCode || '';
+                    bgNoteTitle.textContent = el.dataset.noteTitle || '';
+                    bgNoteMeta.textContent = el.dataset.noteMeta || '';
+                    bgPreviewSheet.classList.add('is-ready');
+                }
             }
 
             function hideBgPreview() {
@@ -630,6 +700,7 @@
 
                 bgPreview.classList.remove('is-visible');
                 bgPreviewFrame.classList.remove('is-ready');
+                bgPreviewSheet.classList.remove('is-ready');
                 bgPreviewFrame.removeAttribute('src');
             }
 
