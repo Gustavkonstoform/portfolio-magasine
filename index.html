@@ -17,9 +17,30 @@
         :root {
             --frame-bg: #ffffff;
             --sheet-bg: #b9cad6;
+            --wash-rgb: 185, 202, 214;
             --ink: #0f1113;
             --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body[data-tone="blue"] {
+            --sheet-bg: #b9cad6;
+            --wash-rgb: 185, 202, 214;
+        }
+
+        body[data-tone="yellow"] {
+            --sheet-bg: #ddd38c;
+            --wash-rgb: 221, 211, 140;
+        }
+
+        body[data-tone="green"] {
+            --sheet-bg: #9fc2ab;
+            --wash-rgb: 159, 194, 171;
+        }
+
+        body[data-tone="red"] {
+            --sheet-bg: #d69b9b;
+            --wash-rgb: 214, 155, 155;
         }
 
         * {
@@ -75,6 +96,7 @@
             row-gap: 20px;
             position: relative;
             overflow: hidden;
+            transition: background-color 0.35s var(--ease);
         }
 
         /* =========================================================
@@ -118,10 +140,10 @@
             inset: 0;
             background: linear-gradient(
                 90deg,
-                rgba(185, 202, 214, 0.88) 0%,
-                rgba(185, 202, 214, 0.25) 42%,
-                rgba(185, 202, 214, 0.2) 86%,
-                rgba(185, 202, 214, 0.82) 100%
+                rgba(var(--wash-rgb), 0.9) 0%,
+                rgba(var(--wash-rgb), 0.26) 42%,
+                rgba(var(--wash-rgb), 0.2) 86%,
+                rgba(var(--wash-rgb), 0.84) 100%
             );
             opacity: 0;
             transition: opacity 0.24s var(--ease);
@@ -151,7 +173,7 @@
         .index-line {
             display: inline-flex;
             align-items: baseline;
-            gap: 0.35em;
+            gap: 0.4em;
             white-space: nowrap;
             width: fit-content;
             transition: opacity 0.16s ease, transform 0.2s var(--ease);
@@ -166,7 +188,8 @@
         }
 
         .index-line.is-active-link:hover,
-        .index-line.is-active-link:focus-visible {
+        .index-line.is-active-link:focus-visible,
+        .index-line.is-hovered {
             opacity: 1;
             transform: translateX(4px);
             outline: none;
@@ -188,7 +211,7 @@
         }
 
         /* =========================================================
-           BOTTOM CONTACT BLOCK
+           BOTTOM CONTACT & TONE SWITCHER BLOCK
         ========================================================= */
         .contact-block {
             grid-column: 2;
@@ -207,7 +230,7 @@
         }
 
         .sheet.has-bg-preview .contact-block {
-            background-color: rgba(185, 202, 214, 0.86);
+            background-color: rgba(var(--wash-rgb), 0.88);
         }
 
         .contact-block a {
@@ -217,6 +240,26 @@
         .contact-block a:hover {
             text-decoration: underline;
             text-underline-offset: 3px;
+        }
+
+        .tone-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .tone-btn {
+            font-size: 12px;
+            padding: 1px 4px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s ease;
+        }
+
+        .tone-btn:hover,
+        .tone-btn.is-active {
+            border-bottom-color: var(--ink);
         }
 
         /* =========================================================
@@ -242,7 +285,7 @@
         }
 
         /* =========================================================
-           MOBILE: PORTRAIT POSTER LAYOUT
+           MOBILE: PORTRAIT POSTER LAYOUT + PREVIEW SUPPORT
         ========================================================= */
         @media (max-width: 860px) {
             .frame {
@@ -276,6 +319,9 @@
                 font-size: 13px;
                 padding-right: 12px;
             }
+            .tone-row {
+                justify-content: flex-start;
+            }
         }
 
         /* =========================================================
@@ -285,7 +331,7 @@
             position: fixed;
             inset: 0;
             z-index: 90;
-            background: rgba(185, 202, 214, 0.98);
+            background: rgba(var(--wash-rgb), 0.98);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s var(--ease);
@@ -381,12 +427,12 @@
         .overlay.is-panning .zoom-img { cursor: grabbing; }
     </style>
 </head>
-<body>
+<body data-tone="blue">
 
     <div class="frame">
         <main class="sheet" id="sheet" aria-label="Gustav Pregmark Index">
 
-            <!-- Full-Sheet Live Preview (Pure steel-blue at rest, swaps to page preview on hover) -->
+            <!-- Full-Sheet Live Preview (Pure sheet color at rest, swaps to page preview on hover/tap) -->
             <div class="bg-preview" id="bgPreview" aria-hidden="true">
                 <iframe
                     class="bg-preview-frame"
@@ -407,7 +453,7 @@
                     class="index-line is-active-link"
                     data-preview-url="https://portfolio.pregmark.com"
                 >
-                    <span class="line-prefix">GP-01:</span>
+                    <span class="line-prefix">file 01:</span>
                     <span>Industrial Design</span>
                 </a>
 
@@ -418,7 +464,7 @@
                     class="index-line is-active-link"
                     data-preview-url="https://drapery.pregmark.com"
                 >
-                    <span class="line-prefix">GP-02:</span>
+                    <span class="line-prefix">file 02:</span>
                     <span>The Drapery Series</span>
                 </a>
 
@@ -429,7 +475,7 @@
                     class="index-line is-active-link"
                     data-preview-url="https://ppe01.pregmark.com/#page=4"
                 >
-                    <span class="line-prefix">GP-03:</span>
+                    <span class="line-prefix">file 03:</span>
                     <span>PPE01 Pasta Engine</span>
                 </a>
 
@@ -439,7 +485,7 @@
                     rel="noopener noreferrer"
                     class="index-line is-active-link"
                 >
-                    <span class="line-prefix">GP-04:</span>
+                    <span class="line-prefix">file 04:</span>
                     <span>Steel Palate Series</span>
                 </a>
 
@@ -450,7 +496,7 @@
                     class="index-line is-active-link"
                     data-preview-url="https://lyfta.pregmark.com"
                 >
-                    <span class="line-prefix">GP-05:</span>
+                    <span class="line-prefix">file 05:</span>
                     <span>Lyfta</span>
                 </a>
 
@@ -459,30 +505,36 @@
                     class="index-line is-active-link"
                     id="openArtworksRow"
                 >
-                    <span class="line-prefix">GP-06:</span>
+                    <span class="line-prefix">file 06:</span>
                     <span>Artworks</span>
                 </button>
 
                 <!-- Unfinished Archival Lines -->
-                <span class="index-line is-empty" aria-hidden="true">GP-07:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-08:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-09:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-10:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-11:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-12:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-13:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-14:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-15:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-16:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-17:</span>
-                <span class="index-line is-empty" aria-hidden="true">GP-18:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 07:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 08:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 09:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 10:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 11:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 12:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 13:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 14:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 15:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 16:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 17:</span>
+                <span class="index-line is-empty" aria-hidden="true">file 18:</span>
             </nav>
 
-            <!-- Contact Info Bottom Right of Open Space -->
+            <!-- Contact Info + Sheet Tone Switcher -->
             <footer class="contact-block">
                 <a href="https://pregmark.com">pregmark.com</a>
                 <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
                 <span>Lund, Sweden</span>
+                <div class="tone-row" aria-label="Sheet color">
+                    <button type="button" class="tone-btn is-active" data-tone="blue">blue</button>
+                    <button type="button" class="tone-btn" data-tone="yellow">yellow</button>
+                    <button type="button" class="tone-btn" data-tone="green">green</button>
+                    <button type="button" class="tone-btn" data-tone="red">red</button>
+                </div>
             </footer>
 
             <!-- Vertical Stacked Name Along Right Edge -->
@@ -510,7 +562,7 @@
     <!-- Artworks Archive Overlay -->
     <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
         <div class="overlay-bar">
-            <span>GP-06: Artworks</span>
+            <span>file 06: Artworks</span>
             <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
         </div>
         <div class="artworks-body">
@@ -536,7 +588,24 @@
             'use strict';
 
             /* =========================================================
-               1. FULL-SHEET LIVE PAGE PREVIEW ON HOVER (NO COVER FALLBACKS)
+               0. SHEET COLOR TONES (BLUE / YELLOW / GREEN / RED)
+            ========================================================= */
+            const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
+            function setTone(tone) {
+                document.body.dataset.tone = tone;
+                toneBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tone === tone));
+                try { localStorage.setItem('gp_sheet_tone', tone); } catch (_) {}
+            }
+            try {
+                const savedTone = localStorage.getItem('gp_sheet_tone');
+                if (savedTone && ['blue', 'yellow', 'green', 'red'].includes(savedTone)) {
+                    setTone(savedTone);
+                }
+            } catch (_) {}
+            toneBtns.forEach((b) => b.addEventListener('click', () => setTone(b.dataset.tone)));
+
+            /* =========================================================
+               1. FULL-SHEET LIVE PAGE PREVIEW (DESKTOP HOVER + MOBILE TAP)
             ========================================================= */
             const sheet = document.getElementById('sheet');
             const indexCol = document.getElementById('indexCol');
@@ -547,6 +616,10 @@
             let previewToken = 0;
             let hoverTimer = null;
             let isHovering = false;
+            let activeMobileEl = null;
+
+            const isTouchDevice = () =>
+                window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
             bgPreviewFrame.addEventListener('load', () => {
                 if (isHovering && bgPreviewFrame.getAttribute('src')) {
@@ -578,11 +651,12 @@
                 hoverTimer = setTimeout(() => {
                     if (!isHovering || token !== previewToken) return;
                     bgPreviewFrame.src = previewUrl;
-                }, 100);
+                }, 60);
             }
 
             function hideBgPreview() {
                 isHovering = false;
+                activeMobileEl = null;
                 ++previewToken;
                 clearTimeout(hoverTimer);
 
@@ -596,10 +670,33 @@
             }
 
             links.forEach((el) => {
-                el.addEventListener('pointerenter', () => showBgPreview(el));
-                el.addEventListener('pointerleave', hideBgPreview);
+                el.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType !== 'touch') showBgPreview(el);
+                });
+                el.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType !== 'touch') hideBgPreview();
+                });
                 el.addEventListener('focus', () => showBgPreview(el));
                 el.addEventListener('blur', hideBgPreview);
+
+                // On touch/mobile: first tap previews the page in the background, second tap opens it
+                el.addEventListener('click', (e) => {
+                    if (!isTouchDevice() && e.pointerType !== 'touch') return;
+                    const previewUrl = el.dataset.previewUrl || '';
+                    if (!previewUrl) return;
+                    if (activeMobileEl !== el) {
+                        e.preventDefault();
+                        activeMobileEl = el;
+                        showBgPreview(el);
+                    }
+                });
+            });
+
+            // Tap outside links on touch devices to clear preview
+            sheet.addEventListener('pointerdown', (e) => {
+                if (isTouchDevice() && !e.target.closest('.index-line.is-active-link') && !e.target.closest('.tone-btn')) {
+                    hideBgPreview();
+                }
             });
 
             /* =========================================================
