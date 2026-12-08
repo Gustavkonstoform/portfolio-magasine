@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gustav Pregmark — Portfolio</title>
+    <title>Gustav Pregmark - works</title>
     <meta name="description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
-    <meta property="og:title" content="Gustav Pregmark — Portfolio">
+    <meta property="og:title" content="Gustav Pregmark - works">
     <meta property="og:description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -283,16 +283,16 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 1600px;
-            height: 920px;
+            width: 1580px;
+            height: 840px;
             transform-origin: 0 0;
         }
 
         .graph-edges {
             position: absolute;
             inset: 0;
-            width: 1600px;
-            height: 920px;
+            width: 1580px;
+            height: 840px;
             overflow: visible;
             pointer-events: none;
             z-index: 1;
@@ -337,7 +337,7 @@
             width: 264px;
             margin-left: -132px;
             margin-top: -198px;
-            transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0);
+            transform: translate(var(--nx, 0px), var(--ny, 0px));
             text-decoration: none;
             color: inherit;
             display: flex;
@@ -345,7 +345,6 @@
             gap: 12px;
             cursor: pointer;
             outline: none;
-            perspective: 1100px;
             transition: opacity 0.35s var(--ease-swiss);
         }
 
@@ -382,15 +381,10 @@
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1.414;
-            transform-style: preserve-3d;
-            transform: translate3d(0, var(--ty, 0px), var(--tz, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
-            transition: transform 0.38s var(--ease-swiss);
         }
 
-        .magazine-node.is-active .book-tilt {
-            --ty: -8px;
-            --tz: 20px;
-            --sc: 1.045;
+        .magazine-node.is-tilting .book-tilt {
+            transform-style: preserve-3d;
         }
 
         .magazine-cover {
@@ -415,8 +409,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: high-quality;
+            image-rendering: auto;
             transition: transform 0.45s var(--ease-swiss);
         }
 
@@ -487,8 +480,8 @@
         ========================================================= */
         .artworks-cluster {
             position: absolute;
-            left: 1150px;
-            top: 450px;
+            left: 1140px;
+            top: 420px;
             width: 400px;
             transform: translateY(-50%);
             z-index: 2;
@@ -641,7 +634,7 @@
             height: 79px;
             margin-left: -70px;
             margin-top: -39.5px;
-            transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0);
+            transform: translate(var(--nx, 0px), var(--ny, 0px));
             cursor: pointer;
             outline: none;
             background: transparent;
@@ -1010,7 +1003,7 @@
 
     <main class="graph-viewport" id="graphViewport" aria-label="Projects Archive">
         <div class="graph-world" id="graphWorld">
-            <svg class="graph-edges" id="graphEdges" viewBox="0 0 1600 920" aria-hidden="true"></svg>
+            <svg class="graph-edges" id="graphEdges" viewBox="0 0 1580 840" aria-hidden="true"></svg>
 
             <div class="graph-nodes" id="graphNodes">
 
@@ -1019,8 +1012,8 @@
                     href="portfoliodesign.html"
                     class="magazine-node"
                     id="mag-1"
-                    data-x="170"
-                    data-y="435"
+                    data-x="165"
+                    data-y="420"
                     data-phase="0.2"
                 >
                     <div class="book-tilt">
@@ -1051,8 +1044,8 @@
                     rel="noopener noreferrer"
                     class="magazine-node is-landscape"
                     id="mag-thesis"
-                    data-x="540"
-                    data-y="225"
+                    data-x="535"
+                    data-y="215"
                     data-phase="2.2"
                     aria-label="Steel Palate Series — Thesis Project"
                 >
@@ -1090,8 +1083,8 @@
                     rel="noopener noreferrer"
                     class="magazine-node"
                     id="mag-3"
-                    data-x="910"
-                    data-y="480"
+                    data-x="905"
+                    data-y="450"
                     data-phase="4.0"
                     aria-label="Parametric Pasta Generator (PPE01) — Food Design"
                 >
@@ -1123,8 +1116,8 @@
                     rel="noopener noreferrer"
                     class="magazine-node"
                     id="mag-lyfta"
-                    data-x="555"
-                    data-y="635"
+                    data-x="550"
+                    data-y="605"
                     data-phase="5.4"
                     aria-label="Lyfta — Project"
                 >
@@ -1142,7 +1135,7 @@
                                 <span class="cover-fallback-label">LYFTA</span>
                             </div>
                             <img
-                                src="images-lyfta/lyfta-cover.webp"
+                                src="lyfta-assets/lyfta-cover.webp"
                                 alt="Lyfta Cover"
                                 data-fallback-exts="jpg,png,jpeg"
                             >
@@ -1158,8 +1151,8 @@
                 <div
                     class="video-node"
                     id="video-node-pasta"
-                    data-x="945"
-                    data-y="135"
+                    data-x="940"
+                    data-y="130"
                     data-phase="4.3"
                     role="button"
                     tabindex="0"
@@ -1480,8 +1473,8 @@
             /* =========================================================
                4. ARCHITECTURAL GRAPH & 1PX WIRES BETWEEN NODES
             ========================================================= */
-            const WORLD_W = 1600;
-            const WORLD_H = 920;
+            const WORLD_W = 1580;
+            const WORLD_H = 840;
             const SVG_NS = 'http://www.w3.org/2000/svg';
 
             const nodeMap = new Map();
@@ -1499,7 +1492,11 @@
                     targetRx: 0,
                     targetRy: 0,
                     currRx: 0,
-                    currRy: 0
+                    currRy: 0,
+                    currTy: 0,
+                    currTz: 0,
+                    currSc: 1,
+                    isTilting: false
                 };
                 nodeMap.set(state.id, state);
                 return state;
@@ -1900,18 +1897,18 @@
                     cam.y += cdy * panLerp;
                     cam.scale += cds * zoomLerp;
                     graphWorld.style.transform =
-                        `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, 0) ` +
+                        `translate(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px) ` +
                         `scale(${cam.scale.toFixed(4)}) ` +
-                        `translate3d(${-WORLD_W * 0.5}px, ${-WORLD_H * 0.5}px, 0)`;
+                        `translate(${-WORLD_W * 0.5}px, ${-WORLD_H * 0.5}px)`;
                     cam.needsSettle = true;
                 } else if (cam.needsSettle) {
                     cam.x = cam.targetX;
                     cam.y = cam.targetY;
                     cam.scale = cam.targetScale;
                     graphWorld.style.transform =
-                        `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, 0) ` +
+                        `translate(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px) ` +
                         `scale(${cam.scale.toFixed(4)}) ` +
-                        `translate3d(${-WORLD_W * 0.5}px, ${-WORLD_H * 0.5}px, 0)`;
+                        `translate(${-WORLD_W * 0.5}px, ${-WORLD_H * 0.5}px)`;
                     cam.needsSettle = false;
                 }
 
@@ -1927,14 +1924,46 @@
                         n.x = n.baseX + Math.sin(t * 0.55 + n.phase) * (6 * driftWeight);
                         n.y = n.baseY + Math.cos(t * 0.48 + n.phase * 1.2) * (8 * driftWeight);
                     }
-                    n.currRx += (n.targetRx - n.currRx) * 0.16;
-                    n.currRy += (n.targetRy - n.currRy) * 0.16;
+
                     if (n.tiltEl) {
-                        n.tiltEl.style.setProperty('--rx', `${n.currRx.toFixed(2)}deg`);
-                        n.tiltEl.style.setProperty('--ry', `${n.currRy.toFixed(2)}deg`);
+                        const targetTy = n.active ? -8 : 0;
+                        const targetTz = n.active ? 20 : 0;
+                        const targetSc = n.active ? 1.045 : 1;
+
+                        n.currRx += (n.targetRx - n.currRx) * 0.16;
+                        n.currRy += (n.targetRy - n.currRy) * 0.16;
+                        n.currTy += (targetTy - n.currTy) * 0.18;
+                        n.currTz += (targetTz - n.currTz) * 0.18;
+                        n.currSc += (targetSc - n.currSc) * 0.18;
+
+                        const tilting = n.active ||
+                            Math.abs(n.currRx) > 0.03 ||
+                            Math.abs(n.currRy) > 0.03 ||
+                            Math.abs(n.currTy) > 0.05 ||
+                            Math.abs(n.currSc - 1) > 0.0005;
+
+                        if (tilting) {
+                            if (!n.isTilting) {
+                                n.isTilting = true;
+                                n.el.classList.add('is-tilting');
+                            }
+                            n.tiltEl.style.transform =
+                                `perspective(1100px) translate3d(0, ${n.currTy.toFixed(2)}px, ${n.currTz.toFixed(2)}px) ` +
+                                `rotateX(${n.currRx.toFixed(2)}deg) rotateY(${n.currRy.toFixed(2)}deg) scale(${n.currSc.toFixed(4)})`;
+                        } else if (n.isTilting) {
+                            n.isTilting = false;
+                            n.currRx = 0;
+                            n.currRy = 0;
+                            n.currTy = 0;
+                            n.currTz = 0;
+                            n.currSc = 1;
+                            n.el.classList.remove('is-tilting');
+                            n.tiltEl.style.transform = '';
+                        }
                     }
-                    n.el.style.setProperty('--nx', `${n.x.toFixed(2)}px`);
-                    n.el.style.setProperty('--ny', `${n.y.toFixed(2)}px`);
+
+                    n.el.style.setProperty('--nx', `${n.x.toFixed(1)}px`);
+                    n.el.style.setProperty('--ny', `${n.y.toFixed(1)}px`);
                 }
 
                 for (let i = 0; i < edgeObjects.length; i++) {
