@@ -3,60 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gustav Pregmark - works</title>
-    <meta name="description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
-    <meta property="og:title" content="Gustav Pregmark - works">
-    <meta property="og:description" content="Gustav Pregmark — Industrial Design, Fine Arts, Parametric Pasta Generator, and Lyfta.">
+    <title>Gustav Pregmark — Index</title>
+    <meta name="description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
+    <meta property="og:title" content="Gustav Pregmark — Index">
+    <meta property="og:description" content="Gustav Pregmark — Industrial Design, The Drapery Series, Parametric Pasta Generator, Steel Palate Series, Lyfta, and Artworks.">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
     <style>
-        @font-face {
-            font-family: 'OCR A Extended';
-            src: local('OCR A Extended'), local('OCRAExtended'), local('OCR-A');
-        }
-
         :root {
-            --bg: #f3f4f6;
-            --fg: #111827;
-            --fg-muted: rgba(17, 24, 39, 0.54);
-            --grid-line: rgba(17, 24, 39, 0.05);
-            --grid-cross: rgba(17, 24, 39, 0.16);
-            --watermark: #0000000b;
-            --hairline: rgba(17, 24, 39, 0.13);
-            --hairline-strong: rgba(17, 24, 39, 0.34);
-            --row-hover: rgba(17, 24, 39, 0.035);
-            --cover-bg: #e5e7eb;
-            --cover-border: rgba(17, 24, 39, 0.1);
-            --shadow-rest: 0 14px 32px rgba(17, 24, 39, 0.1);
-            --shadow-hover: 0 24px 52px rgba(17, 24, 39, 0.18);
-            --chrome-bg: rgba(243, 244, 246, 0.9);
-            --zoom-backdrop: rgba(243, 244, 246, 0.95);
-            --mono: 'OCR A Extended', 'IBM Plex Mono', monospace;
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        body.dark-theme {
-            --bg: #111111;
-            --fg: #ffffff;
-            --fg-muted: rgba(255, 255, 255, 0.54);
-            --grid-line: rgba(255, 255, 255, 0.04);
-            --grid-cross: rgba(255, 255, 255, 0.16);
-            --watermark: #ffffff0c;
-            --hairline: rgba(255, 255, 255, 0.13);
-            --hairline-strong: rgba(255, 255, 255, 0.34);
-            --row-hover: rgba(255, 255, 255, 0.04);
-            --cover-bg: #1b1b1b;
-            --cover-border: rgba(255, 255, 255, 0.12);
-            --shadow-rest: 0 18px 42px rgba(0, 0, 0, 0.55);
-            --shadow-hover: 0 28px 64px rgba(0, 0, 0, 0.8);
-            --chrome-bg: rgba(17, 17, 17, 0.9);
-            --zoom-backdrop: rgba(17, 17, 17, 0.95);
+            --bg: #ffffff;
+            --fg: #111111;
+            --fg-muted: #666666;
+            --line: #e2e2e2;
+            --line-strong: #111111;
+            --row-hover: #f7f7f7;
+            --dot-live: #22c55e;
+            --dot-archive: #9ca3af;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
@@ -68,546 +36,293 @@
         html, body {
             width: 100%;
             min-height: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
             background-color: var(--bg);
             color: var(--fg);
-            font-family: var(--mono);
-            position: relative;
-            transition: background-color 0.35s var(--ease-swiss), color 0.35s var(--ease-swiss);
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.45;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* =========================================================
-           ARCHITECTURAL GRID & CORNER CROSSHAIRS
-        ========================================================= */
-        .arch-grid {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            background-image:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 64px 64px;
-            background-position: center center;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .hud-crosshair {
-            position: fixed;
-            width: 11px;
-            height: 11px;
-            color: var(--grid-cross);
-            pointer-events: none;
-            z-index: 40;
-        }
-
-        .hud-crosshair::before,
-        .hud-crosshair::after {
-            content: '';
-            position: absolute;
-            background-color: currentColor;
-        }
-
-        .hud-crosshair::before {
-            left: 5px;
-            top: 0;
-            width: 1px;
-            height: 11px;
-        }
-
-        .hud-crosshair::after {
-            top: 5px;
-            left: 0;
-            width: 11px;
-            height: 1px;
-        }
-
-        .hud-crosshair.tl { top: 14px; left: 14px; }
-        .hud-crosshair.tr { top: 14px; right: 14px; }
-        .hud-crosshair.bl { bottom: 14px; left: 14px; }
-        .hud-crosshair.br { bottom: 14px; right: 14px; }
-
-        .view-watermark {
-            position: fixed;
-            right: 24px;
-            bottom: 58px;
-            font-family: var(--mono);
-            font-size: clamp(54px, 10vw, 150px);
-            font-weight: 400;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--watermark);
-            pointer-events: none;
-            white-space: nowrap;
-            z-index: 1;
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
         }
 
         /* =========================================================
-           HEADER & FOOTER
+           PAGE SHELL & TOP BAR
         ========================================================= */
-        header,
-        footer {
-            position: fixed;
-            left: 0;
-            right: 0;
-            z-index: 50;
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 40px 64px;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 22px 40px;
-            font-family: var(--mono);
-            text-transform: uppercase;
-            pointer-events: none;
+            align-items: baseline;
+            gap: 24px;
+            font-size: 16px;
+            letter-spacing: -0.01em;
         }
 
-        header {
-            top: 0;
-            font-size: 12px;
-            letter-spacing: 1px;
-            background: linear-gradient(to bottom, var(--chrome-bg) 0%, transparent 100%);
+        .brand {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
         }
 
-        footer {
-            bottom: 0;
-            font-size: 11px;
-            letter-spacing: 1px;
-            background: linear-gradient(to top, var(--chrome-bg) 0%, transparent 100%);
-            gap: 16px;
+        .brand em {
+            font-style: italic;
         }
 
-        header > *,
-        footer > * {
-            pointer-events: auto;
-        }
-
-        .brand-mark {
-            white-space: nowrap;
-        }
-
-        .footer-meta {
-            color: var(--fg-muted);
-            white-space: nowrap;
-        }
-
-        .footer-right {
+        .topnav {
             display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
-        .footer-email {
+        .topnav a,
+        .topnav button {
+            transition: opacity 0.18s ease;
+        }
+
+        .topnav a:hover,
+        .topnav button:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .topnav-sep {
             color: var(--fg-muted);
-            text-decoration: none;
-            font-family: var(--mono);
-            font-size: 11px;
-            letter-spacing: 0.5px;
-            transition: color 0.18s ease;
+            margin-right: 4px;
         }
 
-        .footer-email span {
+        /* =========================================================
+           CATALOGUE INDEX TABLE
+        ========================================================= */
+        .index-wrap {
+            margin-top: clamp(96px, 20vh, 210px);
+            flex: 1;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: 92px minmax(0, 1.6fr) minmax(140px, 1fr) 130px 44px;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .index-head {
+            padding: 0 0 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+            color: var(--fg-muted);
             text-transform: lowercase;
         }
 
-        .footer-email:hover,
-        .footer-email:focus-visible {
-            color: var(--fg);
+        .index-head span:last-child {
+            text-align: right;
         }
 
-        .footer-controls {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .ctrl-btn {
-            appearance: none;
-            background: none;
-            border: none;
-            color: var(--fg-muted);
-            font-family: var(--mono);
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            padding: 6px 2px;
-            white-space: nowrap;
-            transition: color 0.18s ease, transform 0.15s ease;
-        }
-
-        .ctrl-btn:hover,
-        .ctrl-btn:focus-visible,
-        .ctrl-btn.is-on {
-            color: var(--fg);
-        }
-
-        .ctrl-btn:active {
-            transform: translateY(1px);
-        }
-
-        .ctrl-btn:focus-visible,
-        .archive-row:focus-visible,
-        .preview-video-trigger:focus-visible,
-        .artwork-item:focus-visible,
-        .footer-email:focus-visible {
-            outline: 1px solid var(--fg);
-            outline-offset: 3px;
-        }
-
-        /* =========================================================
-           CALM ARCHIVE / FOLDER INDEX + HOVER PREVIEW LAYOUT
-        ========================================================= */
-        .archive-shell {
-            position: relative;
-            z-index: 10;
-            min-height: 100dvh;
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 86px 40px 84px;
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-            gap: 44px;
-            align-items: start;
-        }
-
-        .archive-index-col {
+        .index-list {
             display: flex;
             flex-direction: column;
         }
 
-        .archive-col-head {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 1.5fr) minmax(90px, 0.8fr) auto;
-            gap: 14px;
-            padding: 0 12px 12px;
-            border-bottom: 1px solid var(--hairline-strong);
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
+        .index-row {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+            transition: background-color 0.15s ease;
+            text-align: left;
+            width: 100%;
         }
 
-        .archive-list {
-            display: flex;
-            flex-direction: column;
-            border-bottom: 1px solid var(--hairline);
-        }
-
-        .archive-row {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 1.5fr) minmax(90px, 0.8fr) auto;
-            gap: 14px;
-            align-items: center;
-            padding: 16px 12px;
-            border-top: 1px solid var(--hairline);
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            transition: background-color 0.2s var(--ease-swiss), padding-left 0.22s var(--ease-swiss);
-        }
-
-        .archive-row:hover,
-        .archive-row:focus-visible,
-        .archive-row.is-selected {
+        .index-row:hover,
+        .index-row:focus-visible {
             background-color: var(--row-hover);
-            padding-left: 18px;
+            outline: none;
         }
 
-        .archive-idx {
-            font-size: 11px;
-            color: var(--fg-muted);
-            letter-spacing: 0.8px;
-        }
-
-        .archive-title {
-            font-size: 12px;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-            line-height: 1.35;
-        }
-
-        .archive-type {
-            font-size: 11px;
-            color: var(--fg-muted);
-            white-space: nowrap;
-        }
-
-        .archive-go {
-            font-size: 10px;
-            letter-spacing: 1px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-            white-space: nowrap;
-            transition: color 0.18s ease;
-        }
-
-        .archive-row:hover .archive-go,
-        .archive-row:focus-visible .archive-go,
-        .archive-row.is-selected .archive-go {
+        .col-year {
+            font-variant-numeric: tabular-nums;
             color: var(--fg);
         }
 
-        /* =========================================================
-           HOVER PREVIEW PANE (RIGHT COLUMN)
-        ========================================================= */
-        .archive-preview-col {
-            position: sticky;
-            top: 86px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
+        .col-title {
+            font-weight: 400;
+            letter-spacing: -0.01em;
         }
 
-        .preview-card {
-            border: 1px solid var(--hairline);
-            background: var(--chrome-bg);
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: var(--shadow-rest);
-            transition: border-color 0.25s var(--ease-swiss), box-shadow 0.3s var(--ease-swiss);
+        .index-row:hover .col-title {
+            font-style: italic;
         }
 
-        .preview-card:hover {
-            border-color: var(--hairline-strong);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .preview-meta-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-size: 10px;
-            letter-spacing: 1.1px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-        }
-
-        .preview-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background-color: var(--cover-bg);
-            border: 1px solid var(--cover-border);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .preview-stage img {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.25s var(--ease-swiss), transform 0.35s var(--ease-swiss);
-        }
-
-        .preview-stage img.is-ready {
-            opacity: 1;
-        }
-
-        .preview-stage img.img-missing {
-            opacity: 0;
-        }
-
-        .cover-fallback {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 16px;
-            color: var(--fg-muted);
-            background:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-
-        .cover-fallback svg {
-            width: 56%;
-            max-height: 110px;
-            align-self: center;
-            stroke: currentColor;
-            fill: none;
-            opacity: 0.7;
-        }
-
-        .cover-fallback-label {
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-        }
-
-        .preview-caption-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-        }
-
-        .preview-title {
-            font-size: 12px;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-        }
-
-        .preview-open-link {
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+        .col-type {
             color: var(--fg);
-            text-decoration: none;
-            border: 1px solid var(--hairline);
-            padding: 6px 10px;
-            white-space: nowrap;
-            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
         }
 
-        .preview-open-link:hover,
-        .preview-open-link:focus-visible {
-            background-color: var(--fg);
-            color: var(--bg);
-            border-color: var(--fg);
-        }
-
-        /* =========================================================
-           SECONDARY MODULES: PASTA VIDEO CLIP & ARTWORKS INDEX
-        ========================================================= */
-        .secondary-strip {
-            display: grid;
-            grid-template-columns: 156px minmax(0, 1fr);
-            gap: 18px;
-            align-items: start;
-            padding-top: 6px;
-        }
-
-        .preview-video-block {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .mini-label {
-            font-size: 10px;
-            letter-spacing: 1.1px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-        }
-
-        .preview-video-trigger {
-            appearance: none;
-            width: 156px;
-            aspect-ratio: 16 / 9;
-            padding: 0;
-            border: 1px solid var(--cover-border);
-            background-color: var(--cover-bg);
-            cursor: pointer;
-            overflow: hidden;
-            display: block;
-            box-shadow: var(--shadow-rest);
-            transition: transform 0.25s var(--ease-swiss), box-shadow 0.25s var(--ease-swiss);
-        }
-
-        .preview-video-trigger:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .canvas-video-el {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        .artworks-block {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .artworks-cluster {
-            display: none;
-            flex-wrap: wrap;
+        .col-status {
+            display: inline-flex;
             align-items: center;
-            gap: 8px 10px;
+            gap: 8px;
+            font-size: 14px;
         }
 
-        .artworks-cluster.has-artworks {
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: var(--dot-live);
+            flex-shrink: 0;
+        }
+
+        .status-dot.is-archive {
+            background-color: var(--dot-archive);
+        }
+
+        .col-open {
             display: flex;
+            justify-content: flex-end;
+            align-items: center;
         }
 
-        .artwork-item {
-            appearance: none;
+        .open-box {
+            width: 15px;
+            height: 15px;
+            border: 1px solid var(--fg);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: transparent;
-            border: none;
-            padding: 0;
+            font-size: 10px;
+            line-height: 1;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .index-row:hover .open-box,
+        .index-row:focus-visible .open-box {
+            background-color: var(--fg);
+            color: var(--bg);
+        }
+
+        /* =========================================================
+           MINIMAL FOOTER
+        ========================================================= */
+        .page-footer {
+            margin-top: 72px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--fg-muted);
+            flex-wrap: wrap;
+        }
+
+        .page-footer a:hover {
+            color: var(--fg);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* =========================================================
+           OVERLAYS (ARTWORKS ARCHIVE + 1X–4X ZOOM + VIDEO)
+        ========================================================= */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(255, 255, 255, 0.98);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 28px 40px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .overlay-close:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .artworks-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .artworks-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 28px;
+            align-items: center;
+        }
+
+        .artwork-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: zoom-in;
             opacity: 0;
-            transform: scale(0.96);
-            transition: opacity 0.22s var(--ease-swiss), transform 0.25s var(--ease-swiss);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease);
         }
 
         .artwork-item.is-loaded {
             opacity: 1;
-            transform: scale(1);
         }
 
-        .artwork-item.is-loaded:hover {
-            transform: scale(1.1);
+        .artwork-item:hover {
+            transform: scale(1.03);
         }
 
         .artwork-item img {
             display: block;
+            max-width: 100%;
+            max-height: 220px;
             width: auto;
             height: auto;
-            max-width: 44px;
-            max-height: 48px;
             object-fit: contain;
-            pointer-events: none;
-            user-select: none;
-            -webkit-user-drag: none;
         }
 
-        /* =========================================================
-           ARTWORK 1X–4X ZOOM OVERLAY
-        ========================================================= */
-        .artwork-zoom-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            background: var(--zoom-backdrop);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.24s var(--ease-swiss);
+        .artworks-empty {
+            color: var(--fg-muted);
+            font-size: 14px;
         }
 
-        .artwork-zoom-overlay.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .artwork-zoom-stage {
-            position: absolute;
-            inset: 0;
+        /* Zoom Overlay */
+        .zoom-stage {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -616,12 +331,12 @@
             cursor: zoom-out;
         }
 
-        .artwork-zoom-img {
+        .zoom-img {
             display: block;
+            max-width: 88vw;
+            max-height: 80vh;
             width: auto;
             height: auto;
-            max-width: 86vw;
-            max-height: 82vh;
             object-fit: contain;
             transform-origin: center center;
             cursor: zoom-in;
@@ -629,1345 +344,346 @@
             -webkit-user-drag: none;
         }
 
-        .artwork-zoom-overlay.is-zoomed .artwork-zoom-stage,
-        .artwork-zoom-overlay.is-zoomed .artwork-zoom-img {
+        .overlay.is-zoomed .zoom-stage,
+        .overlay.is-zoomed .zoom-img {
             cursor: grab;
         }
 
-        .artwork-zoom-overlay.is-panning .artwork-zoom-stage,
-        .artwork-zoom-overlay.is-panning .artwork-zoom-img {
+        .overlay.is-panning .zoom-stage,
+        .overlay.is-panning .zoom-img {
             cursor: grabbing;
         }
 
-        .artwork-zoom-hud,
-        .video-lightbox-hud {
-            position: fixed;
-            top: 22px;
-            right: 40px;
-            z-index: 96;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        /* =========================================================
-           VIDEO LIGHTBOX OVERLAY
-        ========================================================= */
-        .video-lightbox-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 92;
-            background: var(--zoom-backdrop);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.24s var(--ease-swiss);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-lightbox-overlay.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .video-lightbox-stage {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px;
-            cursor: zoom-out;
-        }
-
-        .video-lightbox-frame {
-            position: relative;
-            max-width: 90vw;
-            max-height: 80vh;
-            cursor: default;
-            background: #000;
-            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
-            border: 1px solid var(--cover-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-lightbox-player {
-            display: block;
-            max-width: 86vw;
-            max-height: 76vh;
-            width: 100%;
-            height: auto;
-            outline: none;
-            background: #000;
-        }
-
-        /* =========================================================
-           INDEX / LIBRARY DRAWER
-        ========================================================= */
-        .library-drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 85;
-            background: rgba(17, 24, 39, 0.28);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.26s var(--ease-swiss);
-        }
-
-        body.dark-theme .library-drawer-backdrop {
-            background: rgba(0, 0, 0, 0.45);
-        }
-
-        .library-drawer-backdrop.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .library-drawer {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: min(440px, 92vw);
-            z-index: 88;
-            background: var(--chrome-bg);
-            border-left: 1px solid var(--hairline-strong);
-            box-shadow: -18px 0 45px rgba(17, 24, 39, 0.12);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            display: flex;
-            flex-direction: column;
-            padding: 32px 36px;
-            font-family: var(--mono);
-            transform: translate3d(100%, 0, 0);
-            transition: transform 0.32s var(--ease-swiss);
-            overflow-y: auto;
-        }
-
-        .library-drawer.is-open {
-            transform: translate3d(0, 0, 0);
-        }
-
-        .library-drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-bottom: 22px;
-            border-bottom: 1px solid var(--hairline);
-            margin-bottom: 24px;
-            gap: 16px;
-        }
-
-        .library-header-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .library-header-tag {
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            color: var(--fg-muted);
-            text-transform: uppercase;
-        }
-
-        .library-header-title {
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--fg);
-        }
-
-        .library-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        /* Video Overlay */
+        .video-stage {
             flex: 1;
-        }
-
-        .library-entry {
-            border: 1px solid var(--hairline);
-            background: var(--bg);
-            padding: 18px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .library-entry:hover {
-            border-color: var(--hairline-strong);
-            transform: translateY(-1px);
-        }
-
-        .library-entry-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .library-entry-num {
-            font-size: 11px;
-            color: var(--fg-muted);
-            letter-spacing: 1px;
-        }
-
-        .library-entry-type {
-            font-size: 10px;
-            color: var(--fg-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .library-entry-title {
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--fg);
-        }
-
-        .library-entry-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-top: 4px;
+            justify-content: center;
+            padding: 32px;
         }
 
-        .library-action-btn {
-            appearance: none;
-            background: none;
-            border: 1px solid var(--hairline);
-            color: var(--fg);
-            font-family: var(--mono);
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 6px 10px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        .video-player {
+            max-width: 90vw;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            background: #000;
+            outline: none;
         }
 
-        .library-action-btn:hover,
-        .library-action-btn:focus-visible {
-            background-color: var(--fg);
-            color: var(--bg);
-            border-color: var(--fg);
-        }
-
-        .library-drawer-footer {
-            padding-top: 20px;
-            border-top: 1px solid var(--hairline);
-            margin-top: 24px;
-            font-size: 10px;
-            color: var(--fg-muted);
-            letter-spacing: 0.8px;
-            line-height: 1.5;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 960px) {
-            .archive-shell {
-                grid-template-columns: 1fr;
-                gap: 28px;
-                padding: 78px 24px 104px;
-            }
-            .archive-preview-col {
-                position: static;
-            }
-        }
-
+        /* =========================================================
+           MOBILE
+        ========================================================= */
         @media (max-width: 768px) {
-            header,
-            footer {
-                padding: 16px 20px;
+            .page {
+                padding: 20px 18px 48px;
             }
-            footer {
-                flex-direction: column;
-                gap: 8px;
+            .topbar {
+                font-size: 15px;
             }
-            .footer-controls {
-                order: -1;
-                gap: 14px;
+            .index-wrap {
+                margin-top: 64px;
             }
-            .footer-right {
-                gap: 6px;
+            .index-grid {
+                grid-template-columns: 58px minmax(0, 1fr) 86px 28px;
+                gap: 10px;
             }
-            .archive-col-head,
-            .archive-row {
-                grid-template-columns: 36px minmax(0, 1fr) auto;
-            }
-            .archive-type {
+            .col-type,
+            .index-head .col-type {
                 display: none;
             }
-            .secondary-strip {
-                grid-template-columns: 1fr;
+            .overlay-bar {
+                padding: 20px 18px;
             }
-            .artwork-zoom-hud,
-            .video-lightbox-hud {
-                top: 16px;
-                right: 20px;
-                gap: 12px;
+            .artworks-body {
+                padding: 24px 18px;
             }
-            .video-lightbox-stage {
-                padding: 20px;
-            }
-            .library-drawer {
-                width: 100vw;
-                padding: 24px 20px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
+            .artworks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 18px;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="arch-grid" aria-hidden="true"></div>
-    <span class="hud-crosshair tl" aria-hidden="true"></span>
-    <span class="hud-crosshair tr" aria-hidden="true"></span>
-    <span class="hud-crosshair bl" aria-hidden="true"></span>
-    <span class="hud-crosshair br" aria-hidden="true"></span>
+    <div class="page">
+        <header class="topbar">
+            <a href="/" class="brand">Gustav <em>Pregmark</em> (Works)</a>
+            <nav class="topnav" aria-label="Primary">
+                <a href="#index">index</a><span class="topnav-sep">,</span>
+                <button type="button" id="openArtworksTop">artworks</button><span class="topnav-sep">,</span>
+                <a href="mailto:gustav@pregmark.com">contact</a>
+            </nav>
+        </header>
 
-    <header>
-        <span class="brand-mark">GUSTAV PREGMARK</span>
-        <button
-            type="button"
-            class="ctrl-btn header-library-btn"
-            id="libraryToggleBtn"
-            aria-expanded="false"
-            aria-controls="libraryDrawer"
-        >[ INDEX / LIBRARY + ]</button>
-    </header>
-
-    <div class="view-watermark" aria-hidden="true">INDEX</div>
-
-    <main class="archive-shell" id="archiveMain" aria-label="Projects Index and Preview">
-        <section class="archive-index-col" aria-label="Projects Directory">
-            <div class="archive-col-head" aria-hidden="true">
-                <span>IDX</span>
-                <span>TITLE</span>
-                <span>TYPE</span>
-                <span>LINK</span>
+        <main class="index-wrap" id="index" aria-label="Project Index">
+            <div class="index-grid index-head" aria-hidden="true">
+                <span>year</span>
+                <span>title</span>
+                <span class="col-type">type</span>
+                <span>status</span>
+                <span>open</span>
             </div>
 
-            <nav class="archive-list" id="archiveList" aria-label="Works">
-                <!-- 01: Industrial Design -->
+            <div class="index-list">
+                <!-- 01: Industrial Design Portfolio -->
                 <a
                     href="https://portfolio.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="archive-row is-selected"
-                    id="row-mag-1"
-                    data-preview-index="0"
+                    class="index-grid index-row"
                 >
-                    <span class="archive-idx">01</span>
-                    <span class="archive-title">INDUSTRIAL DESIGN</span>
-                    <span class="archive-type">Portfolio</span>
-                    <span class="archive-go">[ OPEN ↗ ]</span>
+                    <span class="col-year">2026</span>
+                    <span class="col-title">Industrial Design</span>
+                    <span class="col-type">portfolio</span>
+                    <span class="col-status"><span class="status-dot"></span>live</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
                 </a>
 
-                <!-- 02: Parametric Pasta Generator -->
+                <!-- 02: The Drapery Series -->
+                <a
+                    href="https://drapery.pregmark.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="index-grid index-row"
+                >
+                    <span class="col-year">2024</span>
+                    <span class="col-title">The Drapery Series</span>
+                    <span class="col-type">industrial design</span>
+                    <span class="col-status"><span class="status-dot"></span>live</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
+                </a>
+
+                <!-- 03: Parametric Pasta Generator (PPE01) -->
                 <a
                     href="https://ppe01.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="archive-row"
-                    id="row-mag-3"
-                    data-preview-index="1"
+                    class="index-grid index-row"
                 >
-                    <span class="archive-idx">02</span>
-                    <span class="archive-title">PARAMETRIC PASTA GENERATOR</span>
-                    <span class="archive-type">Food Design</span>
-                    <span class="archive-go">[ OPEN ↗ ]</span>
+                    <span class="col-year">2026</span>
+                    <span class="col-title">Parametric Pasta Generator (PPE01)</span>
+                    <span class="col-type">food design</span>
+                    <span class="col-status"><span class="status-dot"></span>live</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
                 </a>
 
-                <!-- 03: Steel Palate Series -->
+                <!-- 04: Steel Palate Series -->
                 <a
                     href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="archive-row"
-                    id="row-mag-thesis"
-                    data-preview-index="2"
+                    class="index-grid index-row"
                 >
-                    <span class="archive-idx">03</span>
-                    <span class="archive-title">STEEL PALATE SERIES</span>
-                    <span class="archive-type">Thesis Project</span>
-                    <span class="archive-go">[ OPEN ↗ ]</span>
+                    <span class="col-year">2025</span>
+                    <span class="col-title">Steel Palate Series</span>
+                    <span class="col-type">thesis project</span>
+                    <span class="col-status"><span class="status-dot"></span>pdf</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
                 </a>
 
-                <!-- 04: Lyfta -->
+                <!-- 05: Lyfta -->
                 <a
                     href="https://lyfta.pregmark.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="archive-row"
-                    id="row-mag-lyfta"
-                    data-preview-index="3"
+                    class="index-grid index-row"
                 >
-                    <span class="archive-idx">04</span>
-                    <span class="archive-title">LYFTA</span>
-                    <span class="archive-type">Project</span>
-                    <span class="archive-go">[ OPEN ↗ ]</span>
+                    <span class="col-year">2026</span>
+                    <span class="col-title">Lyfta</span>
+                    <span class="col-type">project</span>
+                    <span class="col-status"><span class="status-dot"></span>live</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">↗</span></span>
                 </a>
-            </nav>
-        </section>
 
-        <aside class="archive-preview-col" aria-label="Hover Preview">
-            <div class="preview-card" id="previewCard">
-                <div class="preview-meta-top">
-                    <span id="previewCode">01 // PORTFOLIO</span>
-                    <span id="previewHost">portfolio.pregmark.com</span>
-                </div>
+                <!-- 06: PPE01 Demo Video -->
+                <button type="button" class="index-grid index-row" id="openVideoRow">
+                    <span class="col-year">2026</span>
+                    <span class="col-title">PPE01 — Demo Clip</span>
+                    <span class="col-type">video</span>
+                    <span class="col-status"><span class="status-dot is-archive"></span>clip</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">▶</span></span>
+                </button>
 
-                <div class="preview-stage" id="previewStage">
-                    <div class="cover-fallback" id="previewFallback" aria-hidden="true">
-                        <span class="cover-fallback-label" id="fallbackIdx">01</span>
-                        <svg viewBox="0 0 120 120" stroke-width="1">
-                            <rect x="16" y="16" width="88" height="88" stroke-opacity="0.35"/>
-                            <circle cx="60" cy="60" r="30"/>
-                            <line x1="16" y1="60" x2="104" y2="60" stroke-opacity="0.35"/>
-                            <line x1="60" y1="16" x2="60" y2="104" stroke-opacity="0.35"/>
-                        </svg>
-                        <span class="cover-fallback-label" id="fallbackTitle">INDUSTRIAL DESIGN</span>
-                    </div>
-                    <img id="previewImg" class="is-ready" src="images/1_2x.webp" alt="Portfolio Design Cover">
-                </div>
-
-                <div class="preview-caption-row">
-                    <span class="preview-title" id="previewTitle">INDUSTRIAL DESIGN</span>
-                    <a
-                        id="previewOpenBtn"
-                        href="https://portfolio.pregmark.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="preview-open-link"
-                    >[ OPEN ↗ ]</a>
-                </div>
+                <!-- 07: Artworks Archive -->
+                <button type="button" class="index-grid index-row" id="openArtworksRow">
+                    <span class="col-year">2024–</span>
+                    <span class="col-title">Artworks</span>
+                    <span class="col-type">archive</span>
+                    <span class="col-status"><span class="status-dot is-archive"></span>archive</span>
+                    <span class="col-open"><span class="open-box" aria-hidden="true">+</span></span>
+                </button>
             </div>
+        </main>
 
-            <div class="secondary-strip">
-                <div class="preview-video-block">
-                    <span class="mini-label">PPE01 // CLIP</span>
-                    <button
-                        type="button"
-                        class="preview-video-trigger"
-                        id="video-node-pasta"
-                        aria-label="Play Parametric Pasta Generator Video"
-                    >
-                        <video
-                            id="canvasPastaVideo"
-                            class="canvas-video-el"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                            preload="auto"
-                        ></video>
-                    </button>
-                </div>
+        <footer class="page-footer">
+            <span>© 2026 Gustav Pregmark</span>
+            <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
+        </footer>
+    </div>
 
-                <div class="artworks-block">
-                    <span class="mini-label">ARTWORKS</span>
-                    <div class="artworks-cluster" id="artworksCluster" aria-label="Artworks"></div>
-                </div>
-            </div>
-        </aside>
-    </main>
-
-    <!-- Artwork 1x-4x Zoom Overlay -->
-    <div
-        class="artwork-zoom-overlay"
-        id="artworkZoomOverlay"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Artwork zoom view"
-        hidden
-    >
-        <div class="artwork-zoom-stage" id="artworkZoomStage">
-            <img class="artwork-zoom-img" id="artworkZoomImg" alt="">
+    <!-- Artworks Archive Overlay -->
+    <div class="overlay" id="artworksOverlay" role="dialog" aria-modal="true" aria-label="Artworks Archive" hidden>
+        <div class="overlay-bar">
+            <span>Artworks — Archive</span>
+            <button type="button" class="overlay-close" id="closeArtworksBtn">close (esc)</button>
         </div>
-        <div class="artwork-zoom-hud">
-            <button type="button" class="ctrl-btn" id="artworkZoomLevel" title="Reset artwork zoom">[ 1.0X ]</button>
-            <button type="button" class="ctrl-btn" id="artworkZoomClose">[ CLOSE / ESC ]</button>
+        <div class="artworks-body">
+            <div class="artworks-grid" id="artworksGrid">
+                <p class="artworks-empty" id="artworksStatus">Loading artworks…</p>
+            </div>
         </div>
     </div>
 
-    <!-- Expanded Video Lightbox Overlay -->
-    <div
-        class="video-lightbox-overlay"
-        id="videoLightboxOverlay"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Parametric Pasta Generator Video Player"
-        hidden
-    >
-        <div class="video-lightbox-stage" id="videoLightboxStage">
-            <div class="video-lightbox-frame" id="videoLightboxFrame">
-                <video
-                    id="lightboxVideo"
-                    class="video-lightbox-player"
-                    playsinline
-                    controls
-                    preload="auto"
-                ></video>
-            </div>
+    <!-- Artwork Zoom Overlay -->
+    <div class="overlay" id="artworkZoomOverlay" role="dialog" aria-modal="true" aria-label="Artwork Zoom" hidden>
+        <div class="overlay-bar">
+            <button type="button" id="artworkZoomLevel">1.0x</button>
+            <button type="button" class="overlay-close" id="artworkZoomClose">close (esc)</button>
         </div>
-        <div class="video-lightbox-hud">
-            <button type="button" class="ctrl-btn" id="videoRestartBtn">[ ↺ RESTART ]</button>
-            <button type="button" class="ctrl-btn" id="videoCloseBtn">[ CLOSE / ESC ]</button>
+        <div class="zoom-stage" id="artworkZoomStage">
+            <img class="zoom-img" id="artworkZoomImg" alt="">
         </div>
     </div>
 
-    <!-- =========================================================
-         INDEX / LIBRARY DRAWER
-    ========================================================= -->
-    <div class="library-drawer-backdrop" id="libraryDrawerBackdrop" hidden></div>
-    <aside
-        class="library-drawer"
-        id="libraryDrawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Publications and Research Index"
-        hidden
-    >
-        <div class="library-drawer-header">
-            <div class="library-header-meta">
-                <span class="library-header-tag">INDEX // 01–04</span>
-                <span class="library-header-title">PUBLICATIONS & RESEARCH</span>
-            </div>
-            <button type="button" class="ctrl-btn" id="libraryCloseBtn" aria-label="Close index drawer">[ CLOSE / ESC ]</button>
+    <!-- Video Overlay -->
+    <div class="overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="PPE01 Demo Video" hidden>
+        <div class="overlay-bar">
+            <span>PPE01 — Demo Clip</span>
+            <button type="button" class="overlay-close" id="closeVideoBtn">close (esc)</button>
         </div>
-
-        <div class="library-list">
-            <div class="library-entry">
-                <div class="library-entry-top">
-                    <span class="library-entry-num">01</span>
-                    <span class="library-entry-type">Portfolio</span>
-                </div>
-                <div class="library-entry-title">INDUSTRIAL DESIGN</div>
-                <div class="library-entry-actions">
-                    <button type="button" class="library-action-btn" data-jump-index="0">[ PREVIEW ◉ ]</button>
-                    <a href="https://portfolio.pregmark.com" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
-                </div>
-            </div>
-
-            <div class="library-entry">
-                <div class="library-entry-top">
-                    <span class="library-entry-num">02</span>
-                    <span class="library-entry-type">Food Design</span>
-                </div>
-                <div class="library-entry-title">PARAMETRIC PASTA GENERATOR</div>
-                <div class="library-entry-actions">
-                    <button type="button" class="library-action-btn" data-jump-index="1">[ PREVIEW ◉ ]</button>
-                    <a href="https://ppe01.pregmark.com" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
-                </div>
-            </div>
-
-            <div class="library-entry">
-                <div class="library-entry-top">
-                    <span class="library-entry-num">03</span>
-                    <span class="library-entry-type">Thesis Project</span>
-                </div>
-                <div class="library-entry-title">STEEL PALATE SERIES</div>
-                <div class="library-entry-actions">
-                    <button type="button" class="library-action-btn" data-jump-index="2">[ PREVIEW ◉ ]</button>
-                    <a href="https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN PDF ↗ ]</a>
-                </div>
-            </div>
-
-            <div class="library-entry">
-                <div class="library-entry-top">
-                    <span class="library-entry-num">04</span>
-                    <span class="library-entry-type">Project</span>
-                </div>
-                <div class="library-entry-title">LYFTA</div>
-                <div class="library-entry-actions">
-                    <button type="button" class="library-action-btn" data-jump-index="3">[ PREVIEW ◉ ]</button>
-                    <a href="https://lyfta.pregmark.com" target="_blank" rel="noopener noreferrer" class="library-action-btn">[ OPEN ↗ ]</a>
-                </div>
-            </div>
+        <div class="video-stage" id="videoStage">
+            <video id="lightboxVideo" class="video-player" playsinline controls preload="auto"></video>
         </div>
-
-        <div class="library-drawer-footer">
-            HOVER OR SELECT A ROW TO PREVIEW, OR CLICK [ OPEN ↗ ] FOR DIRECT ACCESS
-        </div>
-    </aside>
-
-    <footer>
-        <span class="footer-meta">ALL RIGHTS RESERVED © 2026</span>
-        <div class="footer-controls">
-            <button type="button" class="ctrl-btn" id="soundToggle" aria-pressed="false">[ SOUND: OFF ]</button>
-            <button type="button" class="ctrl-btn" id="themeToggle" aria-pressed="false">[ THEME: LIGHT ]</button>
-            <button type="button" class="ctrl-btn" id="resetViewBtn">[ RESET VIEW ]</button>
-        </div>
-        <div class="footer-right">
-            <span class="footer-meta">CONTACT:</span>
-            <a href="mailto:gustav@pregmark.com" class="footer-email"><span>gustav@pregmark.com</span></a>
-        </div>
-    </footer>
+    </div>
 
     <script>
         (() => {
             'use strict';
 
             /* =========================================================
-               ITEMS & HOVER PREVIEW DATA
-            ========================================================= */
-            const ITEMS = [
-                {
-                    code: '01 // PORTFOLIO',
-                    idx: '01',
-                    title: 'INDUSTRIAL DESIGN',
-                    type: 'Portfolio',
-                    host: 'portfolio.pregmark.com',
-                    href: 'https://portfolio.pregmark.com',
-                    src: 'images/1_2x.webp',
-                    fallbackExts: [],
-                    alt: 'Portfolio Design Cover'
-                },
-                {
-                    code: '02 // FOOD DESIGN',
-                    idx: '02',
-                    title: 'PARAMETRIC PASTA GENERATOR',
-                    type: 'Food Design',
-                    host: 'ppe01.pregmark.com',
-                    href: 'https://ppe01.pregmark.com',
-                    src: 'images-pasta/pasta-cover.webp',
-                    fallbackExts: [],
-                    alt: 'Parametric Pasta Generator Cover'
-                },
-                {
-                    code: '03 // THESIS PROJECT',
-                    idx: '03',
-                    title: 'STEEL PALATE SERIES',
-                    type: 'Thesis Project',
-                    host: 'lup.lub.lu.se',
-                    href: 'https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9195706&fileOId=9195724',
-                    src: 'assets-thesis/thesis-cover.webp',
-                    fallbackExts: ['jpg', 'png', 'jpeg'],
-                    alt: 'Steel Palate Series Cover'
-                },
-                {
-                    code: '04 // PROJECT',
-                    idx: '04',
-                    title: 'LYFTA',
-                    type: 'Project',
-                    host: 'lyfta.pregmark.com',
-                    href: 'https://lyfta.pregmark.com',
-                    src: 'lyfta-assets/lyfta-cover.webp',
-                    fallbackExts: ['jpg', 'png', 'jpeg'],
-                    alt: 'Lyfta Cover'
-                }
-            ];
-
-            /* =========================================================
-               RESPONSIVE VIDEO SOURCES
+               VIDEO OVERLAY
             ========================================================= */
             const PASTA_VIDEO_DESKTOP = "https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4";
             const PASTA_VIDEO_MOBILE = "https://raw.githubusercontent.com/Gustavkonstoform/PastaMagazine/main/demo-mobile.mp4";
 
-            function getActivePastaVideoSrc() {
-                const isMobile = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse) and (max-width: 1024px)').matches);
+            function getVideoSrc() {
+                const isMobile = window.innerWidth <= 768;
                 return isMobile ? PASTA_VIDEO_MOBILE : PASTA_VIDEO_DESKTOP;
             }
 
-            const body = document.body;
-            const soundToggle = document.getElementById('soundToggle');
-            const themeToggle = document.getElementById('themeToggle');
-            const resetViewBtn = document.getElementById('resetViewBtn');
-
-            /* =========================================================
-               1. TACTILE WEB AUDIO FEEDBACK
-            ========================================================= */
-            const AudioEngine = (() => {
-                let ctx = null;
-                let enabled = false;
-                let lastZoomTick = 0;
-
-                try {
-                    enabled = localStorage.getItem('gp_clean_sound') === 'on';
-                } catch (_) {
-                    enabled = false;
-                }
-
-                function ensureContext() {
-                    if (!ctx) {
-                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        if (!AudioCtx) return null;
-                        ctx = new AudioCtx();
-                    }
-                    if (ctx.state === 'suspended') {
-                        ctx.resume().catch(() => {});
-                    }
-                    return ctx;
-                }
-
-                function tick(freq = 920, dur = 0.014, vol = 0.032) {
-                    if (!enabled) return;
-                    const ac = ensureContext();
-                    if (!ac) return;
-                    const now = ac.currentTime;
-
-                    const osc = ac.createOscillator();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 0.35, now + dur);
-
-                    const g = ac.createGain();
-                    g.gain.setValueAtTime(vol, now);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.004);
-
-                    osc.connect(g);
-                    g.connect(ac.destination);
-                    osc.start(now);
-                    osc.stop(now + dur + 0.006);
-                }
-
-                function zoomTick() {
-                    const nowMs = performance.now();
-                    if (nowMs - lastZoomTick < 75) return;
-                    lastZoomTick = nowMs;
-                    tick(1280, 0.009, 0.018);
-                }
-
-                function syncBtn() {
-                    soundToggle.textContent = enabled ? '[ SOUND: ON ]' : '[ SOUND: OFF ]';
-                    soundToggle.setAttribute('aria-pressed', String(enabled));
-                    soundToggle.classList.toggle('is-on', enabled);
-                }
-
-                function toggle() {
-                    enabled = !enabled;
-                    try { localStorage.setItem('gp_clean_sound', enabled ? 'on' : 'off'); } catch (_) {}
-                    syncBtn();
-                    if (enabled) {
-                        ensureContext();
-                        tick(720, 0.018, 0.045);
-                    }
-                }
-
-                syncBtn();
-                return { toggle, tick, zoomTick };
-            })();
-
-            soundToggle.addEventListener('click', () => AudioEngine.toggle());
-
-            /* =========================================================
-               2. THEME TOGGLE
-            ========================================================= */
-            function applyTheme(isDark, persist = true) {
-                body.classList.toggle('dark-theme', isDark);
-                themeToggle.textContent = isDark ? '[ THEME: DARK ]' : '[ THEME: LIGHT ]';
-                themeToggle.setAttribute('aria-pressed', String(isDark));
-                themeToggle.classList.toggle('is-on', isDark);
-                if (persist) {
-                    try { localStorage.setItem('gp_clean_theme', isDark ? 'dark' : 'light'); } catch (_) {}
-                }
-            }
-
-            try {
-                applyTheme(localStorage.getItem('gp_clean_theme') === 'dark', false);
-            } catch (_) {
-                applyTheme(false, false);
-            }
-
-            themeToggle.addEventListener('click', () => {
-                AudioEngine.tick(680, 0.018, 0.04);
-                applyTheme(!body.classList.contains('dark-theme'));
-            });
-
-            /* =========================================================
-               3. ARCHIVE LIST + HOVER PREVIEW CONTROLLER
-            ========================================================= */
-            const rows = Array.from(document.querySelectorAll('.archive-row'));
-            const previewCode = document.getElementById('previewCode');
-            const previewHost = document.getElementById('previewHost');
-            const previewImg = document.getElementById('previewImg');
-            const previewTitle = document.getElementById('previewTitle');
-            const previewOpenBtn = document.getElementById('previewOpenBtn');
-            const fallbackIdx = document.getElementById('fallbackIdx');
-            const fallbackTitle = document.getElementById('fallbackTitle');
-
-            let currentPreviewIdx = 0;
-            let loadToken = 0;
-
-            function setPreview(index, playSound = false) {
-                const item = ITEMS[index];
-                if (!item) return;
-
-                const changed = currentPreviewIdx !== index;
-                currentPreviewIdx = index;
-                const token = ++loadToken;
-
-                rows.forEach((r, i) => {
-                    r.classList.toggle('is-selected', i === index);
-                });
-
-                previewCode.textContent = item.code;
-                previewHost.textContent = item.host;
-                previewTitle.textContent = item.title;
-                previewOpenBtn.href = item.href;
-                fallbackIdx.textContent = item.idx;
-                fallbackTitle.textContent = item.title;
-
-                previewImg.classList.remove('is-ready', 'img-missing');
-                previewImg.alt = item.alt;
-
-                const basePath = item.src.replace(/\.[^/.]+$/, '');
-                const candidates = [item.src, ...item.fallbackExts.map(ext => `${basePath}.${ext}`)];
-                let attempt = 0;
-
-                function tryLoad() {
-                    if (token !== loadToken) return;
-                    if (attempt >= candidates.length) {
-                        previewImg.classList.add('img-missing');
-                        return;
-                    }
-                    const candidateUrl = candidates[attempt++];
-                    const probe = new Image();
-                    probe.onload = () => {
-                        if (token !== loadToken) return;
-                        previewImg.src = candidateUrl;
-                        previewImg.classList.remove('img-missing');
-                        requestAnimationFrame(() => {
-                            if (token === loadToken) {
-                                previewImg.classList.add('is-ready');
-                            }
-                        });
-                    };
-                    probe.onerror = tryLoad;
-                    probe.src = candidateUrl;
-                }
-
-                tryLoad();
-
-                if (changed && playSound) {
-                    AudioEngine.tick(1040, 0.011, 0.022);
-                }
-            }
-
-            rows.forEach((row) => {
-                const idx = parseInt(row.dataset.previewIndex, 10);
-                row.addEventListener('pointerenter', () => setPreview(idx, true));
-                row.addEventListener('focus', () => setPreview(idx, true));
-                row.addEventListener('click', () => AudioEngine.tick(640, 0.02, 0.045));
-            });
-
-            resetViewBtn.addEventListener('click', () => {
-                setPreview(0, false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                AudioEngine.tick(740, 0.02, 0.04);
-            });
-
-            // Initialize first item
-            setPreview(0, false);
-
-            /* =========================================================
-               4. VIDEO LIGHTBOX CONTROLLER
-            ========================================================= */
-            const videoLightboxOverlay = document.getElementById('videoLightboxOverlay');
-            const videoLightboxStage = document.getElementById('videoLightboxStage');
-            const videoLightboxFrame = document.getElementById('videoLightboxFrame');
+            const videoOverlay = document.getElementById('videoOverlay');
             const lightboxVideo = document.getElementById('lightboxVideo');
-            const videoRestartBtn = document.getElementById('videoRestartBtn');
-            const videoCloseBtn = document.getElementById('videoCloseBtn');
-            const videoNodePasta = document.getElementById('video-node-pasta');
-            const canvasPastaVideo = document.getElementById('canvasPastaVideo');
+            const openVideoRow = document.getElementById('openVideoRow');
+            const closeVideoBtn = document.getElementById('closeVideoBtn');
+            const videoStage = document.getElementById('videoStage');
+            let videoOpen = false;
 
-            const libraryDrawerState = { isOpen: false };
-            const videoLightboxState = { isOpen: false };
-
-            function openVideoLightbox() {
-                videoLightboxState.isOpen = true;
-                const activeSrc = getActivePastaVideoSrc();
-                if (lightboxVideo.src !== activeSrc) {
-                    lightboxVideo.src = activeSrc;
-                }
+            function openVideo() {
+                videoOpen = true;
+                const src = getVideoSrc();
+                if (lightboxVideo.src !== src) lightboxVideo.src = src;
                 lightboxVideo.currentTime = 0;
-                videoLightboxOverlay.hidden = false;
-                requestAnimationFrame(() => {
-                    videoLightboxOverlay.classList.add('is-open');
-                });
+                videoOverlay.hidden = false;
+                requestAnimationFrame(() => videoOverlay.classList.add('is-open'));
                 lightboxVideo.play().catch(() => {});
-                videoCloseBtn.focus({ preventScroll: true });
-                AudioEngine.tick(880, 0.016, 0.038);
             }
 
-            function closeVideoLightbox() {
-                if (!videoLightboxState.isOpen) return;
-                videoLightboxState.isOpen = false;
-                videoLightboxOverlay.classList.remove('is-open');
+            function closeVideo() {
+                if (!videoOpen) return;
+                videoOpen = false;
+                videoOverlay.classList.remove('is-open');
                 lightboxVideo.pause();
-                AudioEngine.tick(620, 0.014, 0.032);
-                setTimeout(() => {
-                    if (!videoLightboxState.isOpen) {
-                        videoLightboxOverlay.hidden = true;
-                    }
-                }, 240);
-                if (videoNodePasta) {
-                    videoNodePasta.focus({ preventScroll: true });
-                }
+                setTimeout(() => { if (!videoOpen) videoOverlay.hidden = true; }, 220);
             }
 
-            if (videoRestartBtn) {
-                videoRestartBtn.addEventListener('click', () => {
-                    lightboxVideo.currentTime = 0;
-                    lightboxVideo.play().catch(() => {});
-                    AudioEngine.tick(920, 0.015, 0.035);
-                });
-            }
-
-            if (videoCloseBtn) {
-                videoCloseBtn.addEventListener('click', closeVideoLightbox);
-            }
-
-            if (videoLightboxStage) {
-                videoLightboxStage.addEventListener('pointerdown', (e) => {
-                    if (e.target === videoLightboxStage) {
-                        closeVideoLightbox();
-                    }
-                });
-            }
-
-            if (videoLightboxFrame) {
-                videoLightboxFrame.addEventListener('pointerdown', (e) => {
-                    e.stopPropagation();
-                });
-            }
-
-            if (videoNodePasta) {
-                videoNodePasta.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    openVideoLightbox();
-                });
-            }
-
-            if (canvasPastaVideo) {
-                const initSrc = getActivePastaVideoSrc();
-                canvasPastaVideo.src = initSrc;
-                canvasPastaVideo.muted = true;
-                canvasPastaVideo.playsInline = true;
-                canvasPastaVideo.loop = true;
-                canvasPastaVideo.autoplay = true;
-                canvasPastaVideo.play().catch(() => {
-                    const kickPlay = () => {
-                        canvasPastaVideo.play().catch(() => {});
-                        window.removeEventListener('pointerdown', kickPlay);
-                    };
-                    window.addEventListener('pointerdown', kickPlay, { once: true });
-                });
-            }
-
-            /* =========================================================
-               5. INDEX / LIBRARY DRAWER CONTROLLER
-            ========================================================= */
-            const libraryToggleBtn = document.getElementById('libraryToggleBtn');
-            const libraryDrawer = document.getElementById('libraryDrawer');
-            const libraryDrawerBackdrop = document.getElementById('libraryDrawerBackdrop');
-            const libraryCloseBtn = document.getElementById('libraryCloseBtn');
-
-            function openLibraryDrawer() {
-                libraryDrawerState.isOpen = true;
-                libraryDrawer.hidden = false;
-                libraryDrawerBackdrop.hidden = false;
-                if (libraryToggleBtn) {
-                    libraryToggleBtn.setAttribute('aria-expanded', 'true');
-                    libraryToggleBtn.textContent = '[ INDEX / LIBRARY − ]';
-                }
-                requestAnimationFrame(() => {
-                    libraryDrawer.classList.add('is-open');
-                    libraryDrawerBackdrop.classList.add('is-open');
-                });
-                if (libraryCloseBtn) {
-                    libraryCloseBtn.focus({ preventScroll: true });
-                }
-                AudioEngine.tick(840, 0.015, 0.035);
-            }
-
-            function closeLibraryDrawer() {
-                if (!libraryDrawerState.isOpen) return;
-                libraryDrawerState.isOpen = false;
-                if (libraryToggleBtn) {
-                    libraryToggleBtn.setAttribute('aria-expanded', 'false');
-                    libraryToggleBtn.textContent = '[ INDEX / LIBRARY + ]';
-                }
-                libraryDrawer.classList.remove('is-open');
-                libraryDrawerBackdrop.classList.remove('is-open');
-                AudioEngine.tick(640, 0.014, 0.03);
-                setTimeout(() => {
-                    if (!libraryDrawerState.isOpen) {
-                        libraryDrawer.hidden = true;
-                        libraryDrawerBackdrop.hidden = true;
-                    }
-                }, 320);
-                if (libraryToggleBtn) {
-                    libraryToggleBtn.focus({ preventScroll: true });
-                }
-            }
-
-            if (libraryToggleBtn) {
-                libraryToggleBtn.addEventListener('click', () => {
-                    if (libraryDrawerState.isOpen) {
-                        closeLibraryDrawer();
-                    } else {
-                        openLibraryDrawer();
-                    }
-                });
-            }
-
-            if (libraryCloseBtn) {
-                libraryCloseBtn.addEventListener('click', closeLibraryDrawer);
-            }
-
-            if (libraryDrawerBackdrop) {
-                libraryDrawerBackdrop.addEventListener('click', closeLibraryDrawer);
-            }
-
-            document.querySelectorAll('[data-jump-index]').forEach((btn) => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const idx = parseInt(btn.getAttribute('data-jump-index'), 10);
-                    setPreview(idx, true);
-                    closeLibraryDrawer();
-                });
+            openVideoRow.addEventListener('click', openVideo);
+            closeVideoBtn.addEventListener('click', closeVideo);
+            videoStage.addEventListener('click', (e) => {
+                if (e.target === videoStage) closeVideo();
             });
 
             /* =========================================================
-               6. ARTWORK 1X–4X ZOOM OVERLAY
+               ARTWORKS OVERLAY + LOADER
             ========================================================= */
-            const artworkZoomOverlay = document.getElementById('artworkZoomOverlay');
-            const artworkZoomStage = document.getElementById('artworkZoomStage');
-            const artworkZoomImg = document.getElementById('artworkZoomImg');
-            const artworkZoomLevel = document.getElementById('artworkZoomLevel');
-            const artworkZoomClose = document.getElementById('artworkZoomClose');
-            const artworksCluster = document.getElementById('artworksCluster');
+            const artworksOverlay = document.getElementById('artworksOverlay');
+            const artworksGrid = document.getElementById('artworksGrid');
+            const artworksStatus = document.getElementById('artworksStatus');
+            const openArtworksTop = document.getElementById('openArtworksTop');
+            const openArtworksRow = document.getElementById('openArtworksRow');
+            const closeArtworksBtn = document.getElementById('closeArtworksBtn');
 
-            const artworkZoomState = {
-                isOpen: false,
-                x: 0,
-                y: 0,
-                scale: 1,
-                openerEl: null,
-                panning: false,
-                didPan: false,
-                downX: 0,
-                downY: 0,
-                startX: 0,
-                startY: 0
-            };
+            let artworksOpen = false;
+            let artworksLoaded = false;
 
-            function applyZoomTransform() {
-                artworkZoomImg.style.transform =
-                    `translate3d(${artworkZoomState.x.toFixed(2)}px, ${artworkZoomState.y.toFixed(2)}px, 0) ` +
-                    `scale(${artworkZoomState.scale.toFixed(4)})`;
-            }
-
-            function clampZoomPan(tx, ty, scale) {
-                if (scale <= 1.01) return { x: 0, y: 0 };
-                const baseW = artworkZoomImg.clientWidth || window.innerWidth * 0.7;
-                const baseH = artworkZoomImg.clientHeight || window.innerHeight * 0.7;
-                const maxX = Math.max(0, (baseW * scale - window.innerWidth * 0.72) * 0.5 + 120);
-                const maxY = Math.max(0, (baseH * scale - window.innerHeight * 0.68) * 0.5 + 120);
-                return {
-                    x: Math.max(-maxX, Math.min(maxX, tx)),
-                    y: Math.max(-maxY, Math.min(maxY, ty))
-                };
-            }
-
-            function syncZoomHud() {
-                const zoomed = artworkZoomState.scale > 1.02;
-                artworkZoomOverlay.classList.toggle('is-zoomed', zoomed);
-                artworkZoomLevel.textContent = `[ ${artworkZoomState.scale.toFixed(1)}X ]`;
-            }
-
-            function setArtworkZoom(nextScale, anchorX = window.innerWidth * 0.5, anchorY = window.innerHeight * 0.5) {
-                const clampedScale = Math.min(4, Math.max(1, nextScale));
-                if (clampedScale <= 1.01) {
-                    artworkZoomState.scale = 1;
-                    artworkZoomState.x = 0;
-                    artworkZoomState.y = 0;
-                    applyZoomTransform();
-                    syncZoomHud();
-                    return;
-                }
-
-                const cx = anchorX - window.innerWidth * 0.5;
-                const cy = anchorY - window.innerHeight * 0.5;
-                const ratio = clampedScale / artworkZoomState.scale;
-
-                const rawX = cx - (cx - artworkZoomState.x) * ratio;
-                const rawY = cy - (cy - artworkZoomState.y) * ratio;
-                const clamped = clampZoomPan(rawX, rawY, clampedScale);
-
-                artworkZoomState.scale = clampedScale;
-                artworkZoomState.x = clamped.x;
-                artworkZoomState.y = clamped.y;
-                applyZoomTransform();
-                syncZoomHud();
-            }
-
-            function openArtworkZoom(src, alt, openerEl) {
-                artworkZoomState.openerEl = openerEl || null;
-                artworkZoomState.x = 0;
-                artworkZoomState.y = 0;
-                artworkZoomState.scale = 1;
-                artworkZoomState.isOpen = true;
-
-                artworkZoomImg.src = src;
-                artworkZoomImg.alt = alt || '';
-                applyZoomTransform();
-                syncZoomHud();
-
-                artworkZoomOverlay.hidden = false;
-                requestAnimationFrame(() => {
-                    artworkZoomOverlay.classList.add('is-open');
-                });
-                artworkZoomClose.focus({ preventScroll: true });
-                AudioEngine.tick(880, 0.016, 0.038);
-            }
-
-            function closeArtworkZoom() {
-                if (!artworkZoomState.isOpen) return;
-                artworkZoomState.isOpen = false;
-                artworkZoomState.panning = false;
-                artworkZoomOverlay.classList.remove('is-open', 'is-zoomed', 'is-panning');
-                AudioEngine.tick(620, 0.014, 0.032);
-
-                const opener = artworkZoomState.openerEl;
-                artworkZoomState.openerEl = null;
-
-                setTimeout(() => {
-                    if (!artworkZoomState.isOpen) {
-                        artworkZoomOverlay.hidden = true;
-                        artworkZoomImg.removeAttribute('src');
-                    }
-                }, 240);
-
-                if (opener && opener.isConnected) {
-                    opener.focus({ preventScroll: true });
+            function openArtworks() {
+                artworksOpen = true;
+                artworksOverlay.hidden = false;
+                requestAnimationFrame(() => artworksOverlay.classList.add('is-open'));
+                if (!artworksLoaded) {
+                    artworksLoaded = true;
+                    loadArtworks();
                 }
             }
 
-            artworkZoomImg.addEventListener('dragstart', (e) => e.preventDefault());
-
-            artworkZoomOverlay.addEventListener('wheel', (e) => {
-                if (!artworkZoomState.isOpen) return;
-                e.preventDefault();
-                e.stopPropagation();
-
-                const factor = Math.exp(-e.deltaY * 0.0018);
-                setArtworkZoom(artworkZoomState.scale * factor, e.clientX, e.clientY);
-                AudioEngine.zoomTick();
-            }, { passive: false });
-
-            const modalPointers = new Map();
-            let modalPinchDist = 0;
-
-            artworkZoomStage.addEventListener('pointerdown', (e) => {
-                if (!artworkZoomState.isOpen || e.button !== 0) return;
-                modalPointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-
-                if (modalPointers.size === 1) {
-                    artworkZoomState.panning = true;
-                    artworkZoomState.didPan = false;
-                    artworkZoomState.downX = e.clientX;
-                    artworkZoomState.downY = e.clientY;
-                    artworkZoomState.startX = artworkZoomState.x;
-                    artworkZoomState.startY = artworkZoomState.y;
-                } else if (modalPointers.size === 2) {
-                    artworkZoomState.panning = false;
-                    artworkZoomState.didPan = true;
-                    const pts = Array.from(modalPointers.values());
-                    modalPinchDist = Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY);
-                }
-            });
-
-            window.addEventListener('pointermove', (e) => {
-                if (!artworkZoomState.isOpen || !modalPointers.has(e.pointerId)) return;
-                modalPointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-
-                if (modalPointers.size >= 2) {
-                    const pts = Array.from(modalPointers.values());
-                    const dist = Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY);
-                    const midX = (pts[0].clientX + pts[1].clientX) * 0.5;
-                    const midY = (pts[0].clientY + pts[1].clientY) * 0.5;
-
-                    if (modalPinchDist > 0 && dist > 0) {
-                        setArtworkZoom(artworkZoomState.scale * (dist / modalPinchDist), midX, midY);
-                        AudioEngine.zoomTick();
-                    }
-                    modalPinchDist = dist;
-                } else if (artworkZoomState.panning && modalPointers.size === 1) {
-                    const dx = e.clientX - artworkZoomState.downX;
-                    const dy = e.clientY - artworkZoomState.downY;
-                    if (!artworkZoomState.didPan && Math.hypot(dx, dy) > 5) {
-                        artworkZoomState.didPan = true;
-                        if (artworkZoomState.scale > 1.02) {
-                            artworkZoomOverlay.classList.add('is-panning');
-                        }
-                    }
-                    if (artworkZoomState.didPan && artworkZoomState.scale > 1.02) {
-                        const clamped = clampZoomPan(
-                            artworkZoomState.startX + dx,
-                            artworkZoomState.startY + dy,
-                            artworkZoomState.scale
-                        );
-                        artworkZoomState.x = clamped.x;
-                        artworkZoomState.y = clamped.y;
-                        applyZoomTransform();
-                    }
-                }
-            }, { passive: true });
-
-            function endModalPointer(e) {
-                if (e && e.pointerId && modalPointers.has(e.pointerId)) {
-                    modalPointers.delete(e.pointerId);
-                }
-                if (modalPointers.size < 2) {
-                    modalPinchDist = 0;
-                }
-
-                if (modalPointers.size === 0 && artworkZoomState.isOpen) {
-                    const moved = artworkZoomState.didPan;
-                    artworkZoomState.panning = false;
-                    artworkZoomState.didPan = false;
-                    artworkZoomOverlay.classList.remove('is-panning');
-
-                    if (moved || (e && e.button !== 0)) return;
-
-                    if (e && e.target === artworkZoomImg) {
-                        if (artworkZoomState.scale < 1.35) {
-                            setArtworkZoom(2.4, e.clientX, e.clientY);
-                        } else if (artworkZoomState.scale < 3.2) {
-                            setArtworkZoom(4, e.clientX, e.clientY);
-                        } else {
-                            setArtworkZoom(1);
-                        }
-                        AudioEngine.tick(980, 0.012, 0.028);
-                    } else if (e && e.target === artworkZoomStage) {
-                        closeArtworkZoom();
-                    }
-                }
+            function closeArtworks() {
+                if (!artworksOpen) return;
+                artworksOpen = false;
+                artworksOverlay.classList.remove('is-open');
+                setTimeout(() => { if (!artworksOpen) artworksOverlay.hidden = true; }, 220);
             }
 
-            window.addEventListener('pointerup', endModalPointer);
-            window.addEventListener('pointercancel', endModalPointer);
-
-            artworkZoomLevel.addEventListener('click', () => {
-                setArtworkZoom(artworkZoomState.scale > 1.05 ? 1 : 2.4);
-                AudioEngine.tick(820, 0.014, 0.03);
-            });
-
-            artworkZoomClose.addEventListener('click', closeArtworkZoom);
-
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    if (artworkZoomState.isOpen) {
-                        e.preventDefault();
-                        closeArtworkZoom();
-                    } else if (libraryDrawerState.isOpen) {
-                        e.preventDefault();
-                        closeLibraryDrawer();
-                    } else if (videoLightboxState.isOpen) {
-                        e.preventDefault();
-                        closeVideoLightbox();
-                    }
-                }
-            });
-
-            /* =========================================================
-               7. ARTWORKS LOADER
-            ========================================================= */
-            const ARTWORK_STORAGE_KEY = 'gp_artworks_manifest_v3';
-            let activeArtworkUrls = [];
+            openArtworksTop.addEventListener('click', openArtworks);
+            openArtworksRow.addEventListener('click', openArtworks);
+            closeArtworksBtn.addEventListener('click', closeArtworks);
 
             function renderArtworks(urls) {
-                if (!Array.isArray(urls) || urls.length === 0) return;
-                if (activeArtworkUrls.length === urls.length && activeArtworkUrls.every((u, i) => u === urls[i])) {
+                if (!Array.isArray(urls) || urls.length === 0) {
+                    artworksStatus.textContent = 'No artworks found.';
                     return;
                 }
-                activeArtworkUrls = [...urls];
-
-                const fragment = document.createDocumentFragment();
+                const frag = document.createDocumentFragment();
                 urls.forEach((url, idx) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'artwork-item';
-                    const numMatch = url.match(/(\d+)\.[^.]+$/);
-                    const labelNum = numMatch ? numMatch[1] : (idx + 1);
-                    btn.setAttribute('aria-label', `Inspect artwork ${labelNum}`);
+                    btn.setAttribute('aria-label', `Inspect artwork ${idx + 1}`);
 
                     const img = document.createElement('img');
-                    img.alt = `Artwork ${labelNum}`;
+                    img.alt = `Artwork ${idx + 1}`;
                     img.decoding = 'async';
-                    img.loading = 'eager';
-
-                    const markLoaded = () => {
-                        btn.classList.add('is-loaded');
-                        artworksCluster.classList.add('has-artworks');
-                    };
-
-                    img.onload = markLoaded;
+                    img.loading = 'lazy';
+                    img.onload = () => btn.classList.add('is-loaded');
                     img.onerror = () => btn.remove();
-
-                    btn.addEventListener('click', () => {
-                        openArtworkZoom(img.currentSrc || img.src || url, img.alt, btn);
-                    });
-
                     img.src = url;
-                    if (img.complete && img.naturalWidth > 0) {
-                        markLoaded();
-                    }
 
+                    btn.addEventListener('click', () => openZoom(img.currentSrc || url, img.alt));
                     btn.appendChild(img);
-                    fragment.appendChild(btn);
+                    frag.appendChild(btn);
                 });
-
-                artworksCluster.innerHTML = '';
-                artworksCluster.appendChild(fragment);
-                artworksCluster.classList.add('has-artworks');
+                artworksGrid.innerHTML = '';
+                artworksGrid.appendChild(frag);
             }
 
-            try {
-                localStorage.removeItem('gp_artworks_manifest_v1');
-                localStorage.removeItem('gp_artworks_manifest_v2');
-                const cachedManifest = localStorage.getItem(ARTWORK_STORAGE_KEY);
-                if (cachedManifest) {
-                    const parsed = JSON.parse(cachedManifest);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        renderArtworks(parsed);
+            async function loadArtworks() {
+                const STORAGE_KEY = 'gp_artworks_manifest_v3';
+                try {
+                    const cached = localStorage.getItem(STORAGE_KEY);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (Array.isArray(parsed) && parsed.length > 0) renderArtworks(parsed);
                     }
-                }
-            } catch (_) {}
+                } catch (_) {}
 
-            async function initArtworksLoader() {
                 try {
                     const res = await fetch('/api/artworks', { cache: 'no-cache' });
                     if (res.ok) {
                         const data = await res.json();
                         if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
                             renderArtworks(data.artworks);
-                            try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
                             return;
                         }
                     }
@@ -1979,80 +695,140 @@
                         const data = await res.json();
                         if (data && Array.isArray(data.artworks) && data.artworks.length > 0) {
                             renderArtworks(data.artworks);
-                            try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.artworks)); } catch (_) {}
                             return;
                         }
                     }
                 } catch (_) {}
 
-                const candidates = ['jpg', 'png', 'jpeg', 'webp'];
+                const exts = ['jpg', 'png', 'jpeg', 'webp'];
                 let dominantExt = null;
-
-                for (const ext of candidates) {
-                    const testUrl = `artworks/1.${ext}`;
+                for (const ext of exts) {
                     const ok = await new Promise((resolve) => {
-                        const probe = new Image();
-                        probe.onload = () => resolve(true);
-                        probe.onerror = () => resolve(false);
-                        probe.src = testUrl;
+                        const p = new Image();
+                        p.onload = () => resolve(true);
+                        p.onerror = () => resolve(false);
+                        p.src = `artworks/1.${ext}`;
                     });
-                    if (ok) {
-                        dominantExt = ext;
-                        break;
-                    }
+                    if (ok) { dominantExt = ext; break; }
                 }
 
-                if (!dominantExt) return;
+                if (!dominantExt) {
+                    artworksStatus.textContent = 'No artworks found.';
+                    return;
+                }
 
                 const discovered = [`artworks/1.${dominantExt}`];
-                let consecutiveFails = 0;
-                const batchSize = 4;
-
-                for (let start = 2; start <= 60; start += batchSize) {
-                    const batchPromises = [];
-                    for (let n = start; n < start + batchSize && n <= 60; n++) {
-                        const url = `artworks/${n}.${dominantExt}`;
-                        batchPromises.push(new Promise((resolve) => {
-                            const probe = new Image();
-                            probe.onload = () => resolve({ n, url, ok: true });
-                            probe.onerror = () => resolve({ n, url, ok: false });
-                            probe.src = url;
-                        }));
+                let misses = 0;
+                for (let n = 2; n <= 60; n++) {
+                    const url = `artworks/${n}.${dominantExt}`;
+                    const ok = await new Promise((resolve) => {
+                        const p = new Image();
+                        p.onload = () => resolve(true);
+                        p.onerror = () => resolve(false);
+                        p.src = url;
+                    });
+                    if (ok) {
+                        discovered.push(url);
+                        misses = 0;
+                    } else {
+                        misses++;
+                        if (misses >= 6) break;
                     }
-                    const results = await Promise.all(batchPromises);
-                    let foundInBatch = 0;
-                    for (const r of results) {
-                        if (r.ok) {
-                            discovered.push(r.url);
-                            consecutiveFails = 0;
-                            foundInBatch++;
-                        } else {
-                            consecutiveFails++;
-                        }
-                    }
-                    if (consecutiveFails >= 6 && foundInBatch === 0) break;
                 }
 
-                if (discovered.length > 0) {
-                    renderArtworks(discovered);
-                    try { localStorage.setItem(ARTWORK_STORAGE_KEY, JSON.stringify(discovered)); } catch (_) {}
-                }
+                renderArtworks(discovered);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(discovered)); } catch (_) {}
             }
 
-            initArtworksLoader();
+            /* =========================================================
+               ARTWORK 1X–4X ZOOM
+            ========================================================= */
+            const zoomOverlay = document.getElementById('artworkZoomOverlay');
+            const zoomStage = document.getElementById('artworkZoomStage');
+            const zoomImg = document.getElementById('artworkZoomImg');
+            const zoomLevelBtn = document.getElementById('artworkZoomLevel');
+            const zoomCloseBtn = document.getElementById('artworkZoomClose');
 
-            window.addEventListener('resize', () => {
-                const activeSrc = getActivePastaVideoSrc();
-                if (canvasPastaVideo && canvasPastaVideo.getAttribute('src') !== activeSrc && canvasPastaVideo.src !== activeSrc) {
-                    canvasPastaVideo.src = activeSrc;
-                    canvasPastaVideo.play().catch(() => {});
+            const z = { open: false, scale: 1, x: 0, y: 0, down: false, moved: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+
+            function applyZoom() {
+                zoomImg.style.transform = `translate3d(${z.x}px, ${z.y}px, 0) scale(${z.scale})`;
+                zoomLevelBtn.textContent = `${z.scale.toFixed(1)}x`;
+                zoomOverlay.classList.toggle('is-zoomed', z.scale > 1.02);
+            }
+
+            function openZoom(src, alt) {
+                z.open = true; z.scale = 1; z.x = 0; z.y = 0;
+                zoomImg.src = src;
+                zoomImg.alt = alt || '';
+                applyZoom();
+                zoomOverlay.hidden = false;
+                requestAnimationFrame(() => zoomOverlay.classList.add('is-open'));
+            }
+
+            function closeZoom() {
+                if (!z.open) return;
+                z.open = false;
+                zoomOverlay.classList.remove('is-open', 'is-zoomed', 'is-panning');
+                setTimeout(() => { if (!z.open) { zoomOverlay.hidden = true; zoomImg.removeAttribute('src'); } }, 220);
+            }
+
+            zoomCloseBtn.addEventListener('click', closeZoom);
+            zoomLevelBtn.addEventListener('click', () => {
+                z.scale = z.scale > 1.05 ? 1 : 2.2;
+                if (z.scale === 1) { z.x = 0; z.y = 0; }
+                applyZoom();
+            });
+
+            zoomOverlay.addEventListener('wheel', (e) => {
+                if (!z.open) return;
+                e.preventDefault();
+                z.scale = Math.min(4, Math.max(1, z.scale * Math.exp(-e.deltaY * 0.0018)));
+                if (z.scale <= 1.02) { z.scale = 1; z.x = 0; z.y = 0; }
+                applyZoom();
+            }, { passive: false });
+
+            zoomStage.addEventListener('pointerdown', (e) => {
+                if (!z.open || e.button !== 0) return;
+                z.down = true; z.moved = false;
+                z.sx = e.clientX; z.sy = e.clientY;
+                z.ox = z.x; z.oy = z.y;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!z.open || !z.down) return;
+                const dx = e.clientX - z.sx;
+                const dy = e.clientY - z.sy;
+                if (Math.hypot(dx, dy) > 4) z.moved = true;
+                if (z.moved && z.scale > 1.02) {
+                    zoomOverlay.classList.add('is-panning');
+                    z.x = z.ox + dx;
+                    z.y = z.oy + dy;
+                    applyZoom();
                 }
-                if (videoLightboxState.isOpen && lightboxVideo && lightboxVideo.getAttribute('src') !== activeSrc && lightboxVideo.src !== activeSrc) {
-                    const currentTime = lightboxVideo.currentTime;
-                    lightboxVideo.src = activeSrc;
-                    lightboxVideo.currentTime = currentTime;
-                    lightboxVideo.play().catch(() => {});
+            }, { passive: true });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!z.open || !z.down) return;
+                const moved = z.moved;
+                z.down = false; z.moved = false;
+                zoomOverlay.classList.remove('is-panning');
+                if (moved) return;
+                if (e.target === zoomImg) {
+                    z.scale = z.scale < 1.3 ? 2.2 : (z.scale < 3.2 ? 3.8 : 1);
+                    if (z.scale === 1) { z.x = 0; z.y = 0; }
+                    applyZoom();
+                } else if (e.target === zoomStage) {
+                    closeZoom();
                 }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (z.open) closeZoom();
+                else if (videoOpen) closeVideo();
+                else if (artworksOpen) closeArtworks();
             });
         })();
     </script>
