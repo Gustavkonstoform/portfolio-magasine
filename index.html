@@ -100,7 +100,7 @@
         }
 
         /* =========================================================
-           FULL-SHEET LIVE PREVIEW LAYER (DESKTOP HOVER ONLY)
+           FULL-SHEET PREVIEW LAYER (DESKTOP HOVER ONLY)
         ========================================================= */
         .bg-preview {
             position: absolute;
@@ -132,6 +132,21 @@
         }
 
         .bg-preview-frame.is-ready {
+            opacity: 1;
+        }
+
+        .bg-preview-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s var(--ease);
+        }
+
+        .bg-preview-video.is-ready {
             opacity: 1;
         }
 
@@ -460,6 +475,14 @@
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
+                <video
+                    class="bg-preview-video"
+                    id="bgPreviewVideo"
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                ></video>
                 <div class="bg-preview-sheet" id="bgPreviewSheet">
                     <div class="bg-preview-note">
                         <span class="bg-preview-note-code" id="bgNoteCode"></span>
@@ -495,11 +518,8 @@
                 <a
                     href="https://ppe01.pregmark.com"
                     class="index-line is-active-link"
-                    data-preview-url="https://ppe01.pregmark.com"
-                    data-preview-mode="card"
-                    data-note-code="file 03"
-                    data-note-title="PPE01 — Parametric Pasta Engine"
-                    data-note-meta="ppe01.pregmark.com · Food Design"
+                    data-preview-url="https://github.com/Gustavkonstoform/PastaMagazine/releases/download/v1/demo.mp4"
+                    data-preview-mode="video"
                 >
                     <span class="line-prefix">file 03:</span>
                     <span>PPE01 Pasta Engine</span>
@@ -637,6 +657,7 @@
             const links = Array.from(document.querySelectorAll('.index-line.is-active-link'));
             const bgPreview = document.getElementById('bgPreview');
             const bgPreviewFrame = document.getElementById('bgPreviewFrame');
+            const bgPreviewVideo = document.getElementById('bgPreviewVideo');
             const bgPreviewSheet = document.getElementById('bgPreviewSheet');
             const bgNoteCode = document.getElementById('bgNoteCode');
             const bgNoteTitle = document.getElementById('bgNoteTitle');
@@ -656,6 +677,12 @@
                 }
             });
 
+            bgPreviewVideo.addEventListener('loadeddata', () => {
+                if (isHovering && bgPreviewVideo.getAttribute('src')) {
+                    bgPreviewVideo.classList.add('is-ready');
+                }
+            });
+
             function showBgPreview(el) {
                 if (!supportsHoverPreview()) return;
                 isHovering = true;
@@ -666,6 +693,7 @@
 
                 clearTimeout(hoverTimer);
                 bgPreviewFrame.classList.remove('is-ready');
+                bgPreviewVideo.classList.remove('is-ready');
                 bgPreviewSheet.classList.remove('is-ready');
 
                 const mode = el.dataset.previewMode || 'live';
@@ -674,13 +702,28 @@
                 sheet.classList.add('has-bg-preview');
                 bgPreview.classList.add('is-visible');
 
-                if (mode === 'live' && previewUrl) {
+                if (mode === 'video' && previewUrl) {
+                    bgPreviewFrame.removeAttribute('src');
+                    hoverTimer = setTimeout(() => {
+                        if (!isHovering || token !== previewToken) return;
+                        if (bgPreviewVideo.getAttribute('src') !== previewUrl) {
+                            bgPreviewVideo.src = previewUrl;
+                        }
+                        bgPreviewVideo.currentTime = 0;
+                        bgPreviewVideo.classList.add('is-ready');
+                        bgPreviewVideo.play().catch(() => {});
+                    }, 60);
+                } else if (mode === 'live' && previewUrl) {
+                    bgPreviewVideo.pause();
+                    bgPreviewVideo.removeAttribute('src');
                     bgPreviewFrame.classList.add('is-ready');
                     hoverTimer = setTimeout(() => {
                         if (!isHovering || token !== previewToken) return;
                         bgPreviewFrame.src = previewUrl;
                     }, 60);
                 } else {
+                    bgPreviewVideo.pause();
+                    bgPreviewVideo.removeAttribute('src');
                     bgPreviewFrame.removeAttribute('src');
                     bgNoteCode.textContent = el.dataset.noteCode || '';
                     bgNoteTitle.textContent = el.dataset.noteTitle || '';
@@ -700,8 +743,11 @@
 
                 bgPreview.classList.remove('is-visible');
                 bgPreviewFrame.classList.remove('is-ready');
+                bgPreviewVideo.classList.remove('is-ready');
                 bgPreviewSheet.classList.remove('is-ready');
                 bgPreviewFrame.removeAttribute('src');
+                bgPreviewVideo.pause();
+                bgPreviewVideo.removeAttribute('src');
             }
 
             links.forEach((el) => {
