@@ -297,7 +297,7 @@
         }
 
         /* =========================================================
-           RIGHT EDGE: VERTICAL STACKED NAME
+           RIGHT EDGE: VERTICAL STACKED NAME & TOGGLE
         ========================================================= */
         .vertical-name {
             grid-column: 3;
@@ -312,10 +312,175 @@
             user-select: none;
             position: relative;
             z-index: 3;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            color: inherit;
+            font-family: inherit;
+            text-align: inherit;
+            transition: opacity 0.2s ease, transform 0.2s var(--ease);
+        }
+
+        .vertical-name:hover {
+            opacity: 0.8;
+            transform: translateX(-2px);
         }
 
         .vertical-gap {
             height: 1.18em;
+        }
+
+        .vertical-indicator {
+            font-size: 13px;
+            font-family: var(--sans);
+            letter-spacing: 0.04em;
+            opacity: 0.65;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            margin-top: 2em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           WORK WITH ME VIEW STYLES
+        ========================================================= */
+        .work-content {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+            display: none;
+            flex-direction: column;
+            gap: clamp(20px, 2.5vw, 36px);
+            overflow-y: auto;
+            padding-right: 16px;
+            padding-bottom: 24px;
+            z-index: 3;
+        }
+
+        .sheet.is-work-active .index-col {
+            display: none;
+        }
+
+        .sheet.is-work-active .work-content {
+            display: flex;
+        }
+
+        .sheet.is-work-active .bg-preview {
+            display: none !important;
+        }
+
+        .work-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 64ch;
+        }
+
+        .work-title {
+            font-size: clamp(22px, 2.8vw, 36px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+        }
+
+        .work-subhead {
+            font-size: clamp(15px, 1.5vw, 20px);
+            line-height: 1.35;
+            opacity: 0.88;
+        }
+
+        .work-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: clamp(14px, 1.15vw, 16px);
+            line-height: 1.55;
+            opacity: 0.84;
+            max-width: 64ch;
+        }
+
+        .work-top-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: clamp(24px, 3.5vw, 44px);
+            align-items: center;
+            border-top: 1px solid var(--ink);
+            padding-top: 18px;
+        }
+
+        .work-diagram-wrap {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 16 / 7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0;
+            background: transparent;
+            border: none;
+        }
+
+        @media (max-width: 860px) {
+            .work-top-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .work-diagram-wrap {
+                max-width: 100%;
+            }
+        }
+
+        .work-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: clamp(24px, 3vw, 40px);
+            margin-top: 4px;
+            max-width: 900px;
+        }
+
+        .work-card {
+            border-top: 1px solid var(--ink);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .work-card-num {
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.65;
+            letter-spacing: 0.02em;
+        }
+
+        .work-card-heading {
+            font-size: clamp(16px, 1.5vw, 19px);
+            font-weight: 500;
+            letter-spacing: -0.015em;
+        }
+
+        .work-card-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.82;
+        }
+
+        .work-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 6px;
+            width: fit-content;
+            transition: transform 0.2s var(--ease);
+        }
+
+        .work-card-btn:hover {
+            transform: translateX(4px);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         /* =========================================================
@@ -582,15 +747,75 @@
                 <span class="index-line is-empty" aria-hidden="true">file 18:</span>
             </nav>
 
+            <!-- Work With Me / Business View Content -->
+            <div class="work-content" id="workContent">
+                <div class="work-header">
+                    <h1 class="work-title">FOOD DESIGN & KITCHEN TOOLS</h1>
+                    <p class="work-subhead">I design both the tools used in professional kitchens and the food itself, connecting real kitchen needs with manufacturers.</p>
+                </div>
+                <div class="work-top-grid">
+                    <div class="work-intro">
+                        <p>I work with restaurants, test kitchens, and canteens to understand what slows them down, wears out, or is missing in daily use. Based on those findings, I design and prototype practical tools and food concepts.</p>
+                        <p>When a concept is ready and verified, I present it to kitchenware brands and manufacturers for production.</p>
+                    </div>
+                    <div class="work-diagram-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 300 110" width="100%" height="100%" fill="none" stroke="#0f1113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- 1. PROBLEM: Ett trassel -->
+                            <g transform="translate(10, 10)">
+                                <path d="M 15 50 Q 30 15 50 45 Q 70 75 45 60 Q 20 45 35 25 Q 55 5 65 35 Q 75 65 55 55"/>
+                            </g>
+
+                            <!-- Arrow 1 -->
+                            <path d="M 94 55 L 114 55"/>
+                            <path d="M 106 50 L 114 55 L 106 60"/>
+
+                            <!-- 2. FIXING IT: Trasslet rätas ut -->
+                            <g transform="translate(122, 10)">
+                                <path d="M 10 50 Q 25 25 40 55 Q 55 85 70 50"/>
+                                <path d="M 30 22 L 50 78" stroke-dasharray="2 2" opacity="0.5"/>
+                            </g>
+
+                            <!-- Arrow 2 -->
+                            <path d="M 200 55 L 220 55"/>
+                            <path d="M 212 50 L 220 55 L 212 60"/>
+
+                            <!-- 3. PRODUCING IT: Trasslet helt uträtat -->
+                            <g transform="translate(228, 10)">
+                                <line x1="10" y1="55" x2="70" y2="55"/>
+                                <circle cx="10" cy="55" r="2.5" fill="#0f1113"/>
+                                <circle cx="70" cy="55" r="2.5" fill="#0f1113"/>
+                                <line x1="25" y1="46" x2="25" y2="64" opacity="0.4"/>
+                                <line x1="40" y1="46" x2="40" y2="64" opacity="0.4"/>
+                                <line x1="55" y1="46" x2="55" y2="64" opacity="0.4"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="work-cards-grid">
+                    <div class="work-card">
+                        <span class="work-card-num">01 / For kitchens & chefs</span>
+                        <h2 class="work-card-heading">Working in a kitchen?</h2>
+                        <p class="work-card-desc">Short interviews (10 to 15 min) on what tools slow you down or need improvement. If we collaborate on a concept, you get to test early prototypes and be credited as a cocreator on the final product.</p>
+                        <a href="mailto:gustav@pregmark.com" class="work-card-btn">Book a talk →</a>
+                    </div>
+                    <div class="work-card">
+                        <span class="work-card-num">02 / For brands & manufacturers</span>
+                        <h2 class="work-card-heading">Looking for new product concepts?</h2>
+                        <p class="work-card-desc">I develop tools and food design ideas grounded in direct feedback from working kitchens. You receive clear CAD concepts and tested prototypes tailored to your range and production methods.<br><br>Available for licensing, collaborations, and product development.</p>
+                        <a href="mailto:gustav@pregmark.com" class="work-card-btn">Get in touch →</a>
+                    </div>
+                </div>
+            </div>
+
             <!-- Contact Info Bottom of Open Space -->
             <footer class="contact-block">
                 <a href="https://pregmark.com">pregmark.com</a>
                 <a href="mailto:gustav@pregmark.com">gustav@pregmark.com</a>
-                <span>Helsinki, Finland</span>
+                <span>Copenhagen / Malmö</span>
             </footer>
 
-            <!-- Vertical Stacked Name Along Right Edge -->
-            <aside class="vertical-name" aria-label="Gustav Pregmark">
+            <!-- Vertical Stacked Name / View Toggle Along Right Edge -->
+            <button type="button" class="vertical-name" id="viewToggleBtn" aria-label="Toggle Work With Me view">
                 <span>G</span>
                 <span>U</span>
                 <span>S</span>
@@ -606,7 +831,8 @@
                 <span>A</span>
                 <span>R</span>
                 <span>K</span>
-            </aside>
+                <span class="vertical-indicator" id="verticalIndicator">WORK WITH ME →</span>
+            </button>
 
         </main>
     </div>
@@ -996,6 +1222,32 @@
                 if (e.key !== 'Escape') return;
                 if (z.open) closeZoom();
                 else if (artworksOpen) closeArtworks();
+                else if (isWorkActive) {
+                    isWorkActive = false;
+                    sheet.classList.remove('is-work-active');
+                    verticalIndicator.textContent = 'WORK WITH ME →';
+                    viewToggleBtn.setAttribute('aria-label', 'Toggle Work With Me view');
+                }
+            });
+
+            /* =========================================================
+               4. VIEW TOGGLE (INDEX <-> WORK WITH ME)
+            ========================================================= */
+            const viewToggleBtn = document.getElementById('viewToggleBtn');
+            const verticalIndicator = document.getElementById('verticalIndicator');
+            let isWorkActive = false;
+
+            viewToggleBtn.addEventListener('click', () => {
+                isWorkActive = !isWorkActive;
+                sheet.classList.toggle('is-work-active', isWorkActive);
+                if (isWorkActive) {
+                    hideBgPreview();
+                    verticalIndicator.textContent = '← INDEX';
+                    viewToggleBtn.setAttribute('aria-label', 'Return to index view');
+                } else {
+                    verticalIndicator.textContent = 'WORK WITH ME →';
+                    viewToggleBtn.setAttribute('aria-label', 'Toggle Work With Me view');
+                }
             });
         })();
     </script>
